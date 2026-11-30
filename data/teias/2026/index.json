@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "source": "teias",
   "year": 2026,
-  "updatedAtUtc": "2026-11-29T16:29:41Z",
+  "updatedAtUtc": "2026-11-30T20:15:33Z",
   "availableDates": [
     "2026-01-01",
     "2026-01-02",
@@ -328,7 +328,10 @@
     "2026-11-21",
     "2026-11-22",
     "2026-11-23",
-    "2026-11-24"
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27"
   ],
   "excludedDates": [
     "2026-05-08",
@@ -5209,6 +5212,51 @@
         "minute": "teias/2026/11/20261124.minute.json",
         "hourly": "teias/2026/11/20261124.hourly.json",
         "meta": "teias/2026/11/20261124.meta.json"
+      }
+    },
+    "2026-11-25": {
+      "date": "2026-11-25",
+      "timezone": "Europe/Istanbul",
+      "status": "complete",
+      "qualityScore": 100,
+      "sha256": "1c6c4028912a6a063ab3bc5800b2c29e67573a1b1330e5bcca9a265ae5131ed0",
+      "expectedSamples": 86400,
+      "validSamples": 86400,
+      "files": {
+        "frequency": "teias/2026/11/20261125.frequency.i16",
+        "minute": "teias/2026/11/20261125.minute.json",
+        "hourly": "teias/2026/11/20261125.hourly.json",
+        "meta": "teias/2026/11/20261125.meta.json"
+      }
+    },
+    "2026-11-26": {
+      "date": "2026-11-26",
+      "timezone": "Europe/Istanbul",
+      "status": "complete",
+      "qualityScore": 100,
+      "sha256": "0e3b4e65d9f7c966184971be784893bcf9a125dc401c70d8a09ecc7974b24d08",
+      "expectedSamples": 86400,
+      "validSamples": 86400,
+      "files": {
+        "frequency": "teias/2026/11/20261126.frequency.i16",
+        "minute": "teias/2026/11/20261126.minute.json",
+        "hourly": "teias/2026/11/20261126.hourly.json",
+        "meta": "teias/2026/11/20261126.meta.json"
+      }
+    },
+    "2026-11-27": {
+      "date": "2026-11-27",
+      "timezone": "Europe/Istanbul",
+      "status": "complete",
+      "qualityScore": 100,
+      "sha256": "99c33384d923b2eff210d25090b7d79a88f6f2071ee4214d64e3e67ce42fb222",
+      "expectedSamples": 86400,
+      "validSamples": 86400,
+      "files": {
+        "frequency": "teias/2026/11/20261127.frequency.i16",
+        "minute": "teias/2026/11/20261127.minute.json",
+        "hourly": "teias/2026/11/20261127.hourly.json",
+        "meta": "teias/2026/11/20261127.meta.json"
       }
     }
   },
