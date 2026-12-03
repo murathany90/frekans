@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "source": "teias",
   "year": 2026,
-  "updatedAtUtc": "2026-12-02T04:29:32Z",
+  "updatedAtUtc": "2026-12-03T09:03:45Z",
   "availableDates": [
     "2026-01-01",
     "2026-01-02",
@@ -332,7 +332,9 @@
     "2026-11-25",
     "2026-11-26",
     "2026-11-27",
-    "2026-11-28"
+    "2026-11-28",
+    "2026-11-29",
+    "2026-11-30"
   ],
   "excludedDates": [
     "2026-05-08",
@@ -5273,6 +5275,36 @@
         "minute": "teias/2026/11/20261128.minute.json",
         "hourly": "teias/2026/11/20261128.hourly.json",
         "meta": "teias/2026/11/20261128.meta.json"
+      }
+    },
+    "2026-11-29": {
+      "date": "2026-11-29",
+      "timezone": "Europe/Istanbul",
+      "status": "complete",
+      "qualityScore": 100,
+      "sha256": "e36410f07d5c053bcd8d62da313ad30dce85f415c17716b72f8072133b2bd2bc",
+      "expectedSamples": 86400,
+      "validSamples": 86400,
+      "files": {
+        "frequency": "teias/2026/11/20261129.frequency.i16",
+        "minute": "teias/2026/11/20261129.minute.json",
+        "hourly": "teias/2026/11/20261129.hourly.json",
+        "meta": "teias/2026/11/20261129.meta.json"
+      }
+    },
+    "2026-11-30": {
+      "date": "2026-11-30",
+      "timezone": "Europe/Istanbul",
+      "status": "complete",
+      "qualityScore": 100,
+      "sha256": "e2257ee13cd8fe7be23b19874ae526ea64cb13978d634b5841ce2208a5cc9da2",
+      "expectedSamples": 86400,
+      "validSamples": 86400,
+      "files": {
+        "frequency": "teias/2026/11/20261130.frequency.i16",
+        "minute": "teias/2026/11/20261130.minute.json",
+        "hourly": "teias/2026/11/20261130.hourly.json",
+        "meta": "teias/2026/11/20261130.meta.json"
       }
     }
   },
