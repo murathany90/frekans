@@ -1,6 +1,6 @@
 # Storage Report
 
-- Data bytes: 802451990
+- Data bytes: 802452020
 - Data MiB: 765.28
 - Issue count: 0
 - Warning count: 3
@@ -11,6 +11,6 @@ None
 
 ## Warnings
 
+- Invalid day excluded from active manifest: teias 2026-05-10
 - Invalid day excluded from active manifest: teias 2026-05-09
 - Invalid day excluded from active manifest: teias 2026-05-08
-- Invalid day excluded from active manifest: teias 2026-05-10
