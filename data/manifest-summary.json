@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAtUtc": "2026-12-12T00:31:46Z",
+  "updatedAtUtc": "2026-12-12T00:43:13Z",
   "storage": {
     "type": "github-pages",
     "baseUrl": "./data"
@@ -15,7 +15,7 @@
       "label": "Netztransparenz",
       "timezone": "Europe/Berlin",
       "firstDate": "2024-01-01",
-      "latestDate": "2026-12-09",
+      "latestDate": "2026-12-10",
       "availableDates": [
         "2024-01-01",
         "2024-01-02",
@@ -1090,7 +1090,8 @@
         "2026-12-06",
         "2026-12-07",
         "2026-12-08",
-        "2026-12-09"
+        "2026-12-09",
+        "2026-12-10"
       ],
       "excludedDates": [],
       "status": "automatic_update"
