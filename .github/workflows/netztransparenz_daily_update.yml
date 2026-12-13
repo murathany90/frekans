@@ -115,7 +115,8 @@ jobs:
             args+=(--check-inventory)
           fi
           python scripts/fetch_netztransparenz.py "${args[@]}" --source "${SOURCE_INPUT:-auto}"
-          if [ "$DRY_RUN" != "true" ]; then
+          if [ "$DRY_RUN" != "true" ] && [ -n "$(git status --porcelain -- data/status.json)" ]; then
+            echo "checked=true" >> "$GITHUB_OUTPUT"
             python -c 'import json; print("partial=" + str(json.load(open("data/status.json"))["netztransparenz"]["status"] == "partial").lower())' >> "$GITHUB_OUTPUT"
             if [ "$GITHUB_REF" = "refs/heads/main" ]; then
               python scripts/retention_manager.py --apply
@@ -237,6 +238,7 @@ jobs:
         env:
           ISSUE_LABEL: automation/netztransparenz-update
           ISSUE_TITLE: Netztransparenz frekans veri güncelleme sorunu
+          COMMIT_OUTCOME: ${{ steps.commit.outcome }}
         uses: actions/github-script@v7
         with:
           script: |
@@ -262,7 +264,9 @@ jobs:
             } catch {}
             const netz = status.netztransparenz || {};
             // Publication lag ("not_yet_published") is successful. Failures here still need attention.
-            const error = netz.lastError || {};
+            const error = process.env.COMMIT_OUTCOME === "failure"
+              ? { step: "Commit data changes", category: "publication_failed", message: "Could not publish the validated update. See the workflow log." }
+              : netz.lastError || {};
             const body = [
               `Run time: ${netz.lastRunAt || new Date().toISOString()}`,
               `Error category: ${error.category || netz.status || "failed"}`,
@@ -287,7 +291,7 @@ jobs:
             }
 
       - name: Close issue on recovery
-        if: success() && steps.fetch.outputs.partial != 'true' && github.event.inputs.dry_run != 'true'
+        if: success() && steps.fetch.outputs.checked == 'true' && steps.fetch.outputs.partial != 'true' && github.event.inputs.dry_run != 'true'
         env:
           ISSUE_LABEL: automation/netztransparenz-update
           ISSUE_TITLE: Netztransparenz frekans veri güncelleme sorunu

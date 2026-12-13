@@ -42,6 +42,7 @@ for (const snippet of [
   "issues.createComment",
   "issues.update",
   "state: \"closed\"",
+  "steps.fetch.outputs.checked == 'true'",
   "data: update Netztransparenz frequency through",
 ]) {
   if (!workflow.includes(snippet)) {

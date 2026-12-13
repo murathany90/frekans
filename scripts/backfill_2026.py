@@ -25,8 +25,6 @@ def date_range(start: date, end: date):
 def run_teias_backfill(output_root: Path, request_delay: float = 0.25) -> dict:
     import time
 
-    entries = discover_teias_entries()
-    by_date = {entry.local_date: entry for entry in entries if entry.local_date.startswith("2026-")}
     end = min(date.today(), date(2026, 12, 31))
     report = {
         "source": "teias",
@@ -37,10 +35,13 @@ def run_teias_backfill(output_root: Path, request_delay: float = 0.25) -> dict:
         "notPublished": [],
         "failed": [],
     }
-    for index, day in enumerate(date_range(date(2026, 1, 1), end)):
-        iso = day.isoformat()
-        if is_expired(output_root, iso):
-            continue
+    dates = [day.isoformat() for day in date_range(date(2026, 1, 1), end)
+             if not is_expired(output_root, day.isoformat())]
+    if not dates:
+        return {**report, "finishedAtUtc": utc_now_iso(), "status": "retired"}
+    entries = discover_teias_entries()
+    by_date = {entry.local_date: entry for entry in entries if entry.local_date.startswith("2026-")}
+    for index, iso in enumerate(dates):
         entry = by_date.get(iso)
         if not entry:
             report["notPublished"].append(iso)
@@ -53,15 +54,17 @@ def run_teias_backfill(output_root: Path, request_delay: float = 0.25) -> dict:
             write_reports(report)
         time.sleep(request_delay)
     report["finishedAtUtc"] = utc_now_iso()
-    build_manifest(output_root)
-    write_status(
-        output_root,
-        {
-            "processed": report["processed"],
-            "missing": report["notPublished"],
-            "failed": [f"{item['date']}: {item['error']}" for item in report["failed"]],
-        },
-    )
+    if report["processed"]:
+        build_manifest(output_root)
+        write_status(
+            output_root,
+            {
+                "processed": report["processed"],
+                "missing": report["notPublished"],
+                "failed": [f"{item['date']}: {item['error']}" for item in report["failed"]],
+            },
+            preserve_health=True,
+        )
     write_reports(report)
     return report
 

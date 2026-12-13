@@ -12,6 +12,8 @@ const requiredDailySnippets = [
   "issues.createComment",
   "issues.update",
   "state: \"closed\"",
+  "steps.fetch.outputs.checked == 'true'",
+  'status.status !== "success" || status.lastError',
   "if: failure()",
   "if: success()",
   "data/status.json",
@@ -35,6 +37,7 @@ if (!existsSync(".github/workflows/frontend_tests.yml")) {
 
 for (const snippet of [
   "workflow_run:",
+  "github.ref == 'refs/heads/main'",
   'workflows: ["TEIAS Daily Frequency Update", "Netztransparenz Daily Frequency Update"]',
   "types: [completed]",
   "github.event.workflow_run.conclusion == 'success'",

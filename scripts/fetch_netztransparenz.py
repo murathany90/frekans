@@ -978,6 +978,8 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
 
     dates_to_attempt = [day.isoformat() for day in date_range(requested_start, requested_end)
                         if not is_expired(data_root, day.isoformat())]
+    if not dates_to_attempt:
+        return {**summary, "status": "retired"}
     candidate_dates = dates_to_attempt
     if args.fill_missing and not args.force:
         candidate_dates = list(summary["missingDates"])
@@ -1143,7 +1145,7 @@ def main() -> int:
     args = build_parser().parse_args()
     summary = run(args)
     print(json.dumps(summary, ensure_ascii=False, indent=2, allow_nan=False))
-    return 0 if summary["status"] in {"success", "partial", "not_yet_published"} else 1
+    return 0 if summary["status"] in {"success", "partial", "not_yet_published", "retired"} else 1
 
 
 if __name__ == "__main__":

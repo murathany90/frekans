@@ -161,7 +161,7 @@ def process_entry(
     }
 
 
-def write_status(data_root: Path, summary: dict) -> None:
+def write_status(data_root: Path, summary: dict, *, preserve_health: bool = False) -> None:
     path = data_root / "status.json"
     previous = {}
     if path.exists():
@@ -207,7 +207,7 @@ def write_status(data_root: Path, summary: dict) -> None:
         **previous,
         "updatedAtUtc": run_at,
         "lastRunAt": run_at,
-        "lastSuccessfulRunAt": run_at if not has_failed else previous.get("lastSuccessfulRunAt"),
+        "lastSuccessfulRunAt": run_at if prompt2_status == "success" else previous.get("lastSuccessfulRunAt"),
         "lastFailedRunAt": run_at if has_failed else previous.get("lastFailedRunAt"),
         "lastSuccessfulDataDate": latest_success,
         "lastAttemptedDataDate": attempted_date,
@@ -215,7 +215,7 @@ def write_status(data_root: Path, summary: dict) -> None:
         "missingDates": summary.get("missing", []),
         "lastError": last_error,
         "lastWorkflowResult": prompt2_status,
-        "lastSuccessfulTeiasCheckUtc": run_at if not has_failed else previous.get("lastSuccessfulTeiasCheckUtc"),
+        "lastSuccessfulTeiasCheckUtc": run_at if prompt2_status == "success" else previous.get("lastSuccessfulTeiasCheckUtc"),
         "lastSuccessfulTeiasDataDate": latest_success,
         "lastSuccessfulNetztransparenzDataDate": latest_netz,
         "teiasDataDelayDays": data_delay_days,
@@ -227,7 +227,14 @@ def write_status(data_root: Path, summary: dict) -> None:
         "lastErrorAtUtc": run_at if has_failed else None,
     }
     if "netztransparenz" in status:
-        status["netztransparenz"]["lastSuccessfulDataDate"] = latest_netz
+        status["netztransparenz"] = {**status["netztransparenz"], "lastSuccessfulDataDate": latest_netz}
+    if preserve_health and previous:
+        # Historical maintenance can change availability without attesting
+        # that the current daily source has recovered.
+        status = {**previous, **{key: status[key] for key in (
+            "lastSuccessfulDataDate", "lastSuccessfulTeiasDataDate", "lastSuccessfulNetztransparenzDataDate",
+            "teiasDataDelayDays",
+        )}}
     write_json(path, status)
 
 
@@ -269,7 +276,9 @@ def run(args: argparse.Namespace) -> dict:
             summary["failed"].append(f"{entry.local_date}: {error}")
         if not args.dry_run and index < len(selected) - 1:
             time.sleep(float(args.request_delay))
-    if not args.dry_run:
+    if not summary["processed"] and not summary["failed"] and attempted_dates:
+        summary["result"] = "not_yet_published"
+    if not args.dry_run and attempted_dates:
         build_manifest(data_root)
         write_status(data_root, summary)
     return summary

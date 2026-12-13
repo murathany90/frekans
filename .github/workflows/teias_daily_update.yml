@@ -36,10 +36,14 @@ jobs:
         id: fetch
         run: |
           python scripts/fetch_teias.py --lookback-days 14 --discovery-retries 5 --discovery-timeout 90 --discovery-delay 3 --download-retries 5 --download-timeout 180
-          python -c 'import json; print("partial=" + str(json.load(open("data/status.json"))["status"] == "partial").lower())' >> "$GITHUB_OUTPUT"
+          if [ -n "$(git status --porcelain -- data/status.json)" ]; then
+            echo "checked=true" >> "$GITHUB_OUTPUT"
+            python -c 'import json; print("partial=" + str(json.load(open("data/status.json"))["status"] == "partial").lower())' >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Apply validated retention on main only
         id: retention
+        if: steps.fetch.outputs.checked == 'true'
         run: |
           if [ "$GITHUB_REF" = "refs/heads/main" ]; then
             python scripts/retention_manager.py --apply
@@ -128,6 +132,7 @@ jobs:
           MANIFEST_OUTCOME: ${{ steps.manifest.outcome }}
           VALIDATE_OUTCOME: ${{ steps.validate.outcome }}
           TESTS_OUTCOME: ${{ steps.tests.outcome }}
+          COMMIT_OUTCOME: ${{ steps.commit.outcome }}
         uses: actions/github-script@v7
         with:
           script: |
@@ -160,8 +165,11 @@ jobs:
               ["Rebuild manifest", process.env.MANIFEST_OUTCOME],
               ["Validate data", process.env.VALIDATE_OUTCOME],
               ["Run tests", process.env.TESTS_OUTCOME],
+              ["Commit data changes", process.env.COMMIT_OUTCOME],
             ].find(([, outcome]) => outcome === "failure")?.[0] || status.lastError?.step || "TEIAS daily update";
-            const error = status.lastError || {};
+            const error = process.env.COMMIT_OUTCOME === "failure"
+              ? { message: "Doğrulanan güncelleme yayımlanamadı. İş akışı kaydına bakın." }
+              : status.lastError || {};
             const body = [
               `Workflow çalışma zamanı: ${status.lastRunAt || new Date().toISOString()}`,
               `Hata veren adım: ${failedStep}`,
@@ -197,7 +205,7 @@ jobs:
             }
 
       - name: Close issue on recovery
-        if: success() && steps.fetch.outputs.partial != 'true'
+        if: success() && steps.fetch.outputs.checked == 'true' && steps.fetch.outputs.partial != 'true'
         env:
           ISSUE_LABEL: automation/teias-update
           ISSUE_TITLE: TEİAŞ veri güncelleme sorunu
@@ -230,6 +238,7 @@ jobs:
             });
             const existing = issues.find(issue => issue.title === title);
             if (!existing) return;
+            if (status.status !== "success" || status.lastError) return;
             await github.rest.issues.createComment({
               owner: context.repo.owner,
               repo: context.repo.repo,

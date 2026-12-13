@@ -208,6 +208,8 @@ Uygulama kodu MIT lisansı altındadır; MIT lisansı veri kaynaklarının kulla
 
 ## Archive retention and Pages capacity
 
+Historical maintenance preserves daily source health. Pages publication runs on main, and issue recovery requires a fresh successful source check.
+
 The active archive stays on GitHub Pages, with a three-calendar-year rolling window beginning in 2027. Each contiguous 10-day block of new data must qualify for **both** sources (at least 98% observed seconds, quality score ≥95, non-critical status, consistent binary counts); incomplete blocks pause retirement. The last block of each year may be shorter. The cutoff is exclusive for deletion and persisted in `data/retention.json` once applied. `python scripts/retention_manager.py` is a read-only plan; automated apply is restricted to successful main data workflows. Old Git commits retain their history. No external archive storage is used.
 
 Run `python scripts/pages_capacity.py` after building `dist` for measured size and planning forecasts. The 850 MiB publication guard remains in place. A source outage can delay retirement and increase size; capacity warnings do not authorize deleting newer data.

@@ -496,3 +496,5 @@ MIT lisansı yalnızca GridFreq uygulama kodunu kapsar; veri kaynaklarının kul
 ## Üç yıllık arşiv ve Pages kapasitesi
 
 2027'den itibaren iki kaynağın yeni 10 günlük blokları doğrulandıkça üç takvim yılı önceki bloklar kaldırılır. Kabul için en az %98 gerçek ölçüm, kalite puanı ≥95, kritik olmayan durum ve binary sayım uyumu gerekir. Eksik blok veya kaynak hatası silmeyi durdurur; yılın son bloğu daha kısa olabilir. `python scripts/retention_manager.py` varsayılan olarak yalnızca plan gösterir. `data/retention.json` uygulanan tarih sınırını saklar; eski tarihler tekrar içe aktarılamaz. Otomatik silme yalnızca main veri iş akışlarında etkinleşir. Git geçmişi silinmez; harici depolama kullanılmaz. `python scripts/pages_capacity.py` derlenmiş `dist` boyutunu ve kapasite tahminlerini raporlar; 850 MiB sınırı korunur.
+
+Tarihsel veri tamamlama işlemleri günlük kaynak sağlığını korur. Pages yayını main dalıyla sınırlıdır. Kaynak uyarıları, güncel bir başarılı kontrolden sonra kapatılır.

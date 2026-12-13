@@ -1,6 +1,7 @@
 from datetime import date
 from pathlib import Path
 import json
+import subprocess
 import sys
 
 import pytest
@@ -8,7 +9,8 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts import retention_manager as rm
 from scripts.pages_capacity import capacity, MIB
-from scripts.pages_change_gate import status_projection
+from scripts.pages_change_gate import needs_publish, status_projection
+from scripts import backfill_2026, fetch_netztransparenz, fetch_teias
 from scripts.normalize_frequency import build_day_package, write_day_outputs, build_manifest
 
 
@@ -103,3 +105,64 @@ def test_capacity_and_status_gate():
     assert status_projection(a) == status_projection(b)
     assert status_projection(a) != status_projection({**b, "status": "partial"})
     assert status_projection(a) != status_projection({**b, "updatedAtUtc": "2027-01-02T00:00:00Z"})
+
+
+def test_retired_backfill_avoids_discovery_and_keeps_failed_health(tmp_path, monkeypatch):
+    original = b'{"status":"failed","lastError":{"step":"fetch"},"netztransparenz":{"status":"failed"}}'
+    (tmp_path / "status.json").write_bytes(original)
+    (tmp_path / rm.STATE_FILE).write_text(json.dumps({"schemaVersion": 1, "keepFrom": "2027-01-01"}))
+
+    def unexpected(*args, **kwargs):
+        pytest.fail("A retired backfill must not contact its source")
+
+    monkeypatch.setattr(backfill_2026, "discover_teias_entries", unexpected)
+    assert backfill_2026.run_teias_backfill(tmp_path)["status"] == "retired"
+    monkeypatch.setattr(fetch_netztransparenz, "download_official_zip", unexpected)
+    args = fetch_netztransparenz.build_parser().parse_args([
+        "--from", "2026-12-01", "--to", "2026-12-02", "--source", "zip", "--output-root", str(tmp_path),
+    ])
+    assert fetch_netztransparenz.run(args)["status"] == "retired"
+    assert (tmp_path / "status.json").read_bytes() == original
+    assert not rm.source_status_ok(tmp_path)
+
+
+def test_historical_maintenance_preserves_live_health_with_new_availability(tmp_path):
+    status = {"status": "failed", "lastError": {"message": "current outage"},
+              "lastSuccessfulTeiasCheckUtc": "2027-01-01T00:00:00Z"}
+    path = tmp_path / "status.json"
+    path.write_text(json.dumps(status))
+    day = date(2026, 1, 1)
+    write_day_outputs(package("teias", day, {0: 50.0}), tmp_path)
+    fetch_teias.write_status(tmp_path, {"processed": [{"date": day.isoformat(), "status": "critical"}]},
+                            preserve_health=True)
+    result = json.loads(path.read_text())
+    for key, value in status.items():
+        assert result[key] == value
+    assert result["lastSuccessfulTeiasDataDate"] == day.isoformat()
+
+
+def test_pages_gate_observes_status_only_failures_in_temporary_git_repo(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+
+    def git(*args):
+        process = subprocess.run(["git", "-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
+                                  *args], check=True, capture_output=True, text=True)
+        return process.stdout.strip()
+
+    git("init", "-q")
+    (tmp_path / "data").mkdir()
+    status_path = tmp_path / "data/status.json"
+
+    def commit_status(value):
+        status_path.write_text(json.dumps(value), encoding="utf-8")
+        git("add", "data/status.json")
+        git("commit", "-qm", "Fixture")
+        return git("rev-parse", "HEAD")
+
+    state = {"updatedAtUtc": "2027-01-01T12:00:00Z", "status": "success"}
+    published = commit_status(state)
+    commit_status({**state, "updatedAtUtc": "2027-01-01T18:00:00Z"})
+    assert not needs_publish(published)
+    commit_status({**state, "status": "failed", "lastError": {"step": "fetch"}})
+    assert needs_publish(published)
+    assert needs_publish("missing")
