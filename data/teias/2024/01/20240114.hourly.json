@@ -1,12 +1,12 @@
 [
   {
     "hour": 0,
-    "validSamples": 3594,
-    "averageHz": 49.99285364496382,
-    "minimumHz": 49.0,
-    "maximumHz": 51.0,
-    "standardDeviationHz": 0.03140540830669337,
-    "meanAbsoluteDeviationFrom50Mhz": 17.08347245409039
+    "validSamples": 3600,
+    "averageHz": 49.99269555555556,
+    "minimumHz": 49.924,
+    "maximumHz": 50.043,
+    "standardDeviationHz": 0.020935644305087438,
+    "meanAbsoluteDeviationFrom50Mhz": 16.669444444444682
   },
   {
     "hour": 1,

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "source": "netztransparenz",
   "year": 2025,
-  "updatedAtUtc": "2026-12-12T23:17:14Z",
+  "updatedAtUtc": "2026-12-13T16:35:10Z",
   "availableDates": [
     "2025-01-01",
     "2025-01-02",
@@ -380,6 +380,7 @@
       "sha256": "04a87ffb87e1ab88945a1090ce9369d55f44618591da0cfdf218de2a6d90dd4e",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.998876875,
       "files": {
         "frequency": "netztransparenz/2025/01/20250101.frequency.i16",
         "minute": "netztransparenz/2025/01/20250101.minute.json",
@@ -396,6 +397,7 @@
       "sha256": "04a87ffb87e1ab88945a1090ce9369d55f44618591da0cfdf218de2a6d90dd4e",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00719083333333,
       "files": {
         "frequency": "netztransparenz/2025/01/20250102.frequency.i16",
         "minute": "netztransparenz/2025/01/20250102.minute.json",
@@ -412,6 +414,7 @@
       "sha256": "04a87ffb87e1ab88945a1090ce9369d55f44618591da0cfdf218de2a6d90dd4e",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00191038194445,
       "files": {
         "frequency": "netztransparenz/2025/01/20250103.frequency.i16",
         "minute": "netztransparenz/2025/01/20250103.minute.json",
@@ -428,6 +431,7 @@
       "sha256": "04a87ffb87e1ab88945a1090ce9369d55f44618591da0cfdf218de2a6d90dd4e",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99954008101852,
       "files": {
         "frequency": "netztransparenz/2025/01/20250104.frequency.i16",
         "minute": "netztransparenz/2025/01/20250104.minute.json",
@@ -444,6 +448,7 @@
       "sha256": "04a87ffb87e1ab88945a1090ce9369d55f44618591da0cfdf218de2a6d90dd4e",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00213166666666,
       "files": {
         "frequency": "netztransparenz/2025/01/20250105.frequency.i16",
         "minute": "netztransparenz/2025/01/20250105.minute.json",
@@ -460,6 +465,7 @@
       "sha256": "04a87ffb87e1ab88945a1090ce9369d55f44618591da0cfdf218de2a6d90dd4e",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.0006962962963,
       "files": {
         "frequency": "netztransparenz/2025/01/20250106.frequency.i16",
         "minute": "netztransparenz/2025/01/20250106.minute.json",
@@ -476,6 +482,7 @@
       "sha256": "04a87ffb87e1ab88945a1090ce9369d55f44618591da0cfdf218de2a6d90dd4e",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00379942129629,
       "files": {
         "frequency": "netztransparenz/2025/01/20250107.frequency.i16",
         "minute": "netztransparenz/2025/01/20250107.minute.json",
@@ -492,6 +499,7 @@
       "sha256": "04a87ffb87e1ab88945a1090ce9369d55f44618591da0cfdf218de2a6d90dd4e",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.003828125,
       "files": {
         "frequency": "netztransparenz/2025/01/20250108.frequency.i16",
         "minute": "netztransparenz/2025/01/20250108.minute.json",
@@ -508,6 +516,7 @@
       "sha256": "04a87ffb87e1ab88945a1090ce9369d55f44618591da0cfdf218de2a6d90dd4e",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.000885671296295,
       "files": {
         "frequency": "netztransparenz/2025/01/20250109.frequency.i16",
         "minute": "netztransparenz/2025/01/20250109.minute.json",
@@ -524,6 +533,7 @@
       "sha256": "04a87ffb87e1ab88945a1090ce9369d55f44618591da0cfdf218de2a6d90dd4e",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00316103009259,
       "files": {
         "frequency": "netztransparenz/2025/01/20250110.frequency.i16",
         "minute": "netztransparenz/2025/01/20250110.minute.json",
@@ -540,6 +550,7 @@
       "sha256": "04a87ffb87e1ab88945a1090ce9369d55f44618591da0cfdf218de2a6d90dd4e",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.9996190625,
       "files": {
         "frequency": "netztransparenz/2025/01/20250111.frequency.i16",
         "minute": "netztransparenz/2025/01/20250111.minute.json",
@@ -556,6 +567,7 @@
       "sha256": "04a87ffb87e1ab88945a1090ce9369d55f44618591da0cfdf218de2a6d90dd4e",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99804793981482,
       "files": {
         "frequency": "netztransparenz/2025/01/20250112.frequency.i16",
         "minute": "netztransparenz/2025/01/20250112.minute.json",
@@ -572,6 +584,7 @@
       "sha256": "04a87ffb87e1ab88945a1090ce9369d55f44618591da0cfdf218de2a6d90dd4e",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99731633101852,
       "files": {
         "frequency": "netztransparenz/2025/01/20250113.frequency.i16",
         "minute": "netztransparenz/2025/01/20250113.minute.json",
@@ -588,6 +601,7 @@
       "sha256": "04a87ffb87e1ab88945a1090ce9369d55f44618591da0cfdf218de2a6d90dd4e",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00983614583334,
       "files": {
         "frequency": "netztransparenz/2025/01/20250114.frequency.i16",
         "minute": "netztransparenz/2025/01/20250114.minute.json",
@@ -604,6 +618,7 @@
       "sha256": "04a87ffb87e1ab88945a1090ce9369d55f44618591da0cfdf218de2a6d90dd4e",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.997750277777776,
       "files": {
         "frequency": "netztransparenz/2025/01/20250115.frequency.i16",
         "minute": "netztransparenz/2025/01/20250115.minute.json",
@@ -620,6 +635,7 @@
       "sha256": "04a87ffb87e1ab88945a1090ce9369d55f44618591da0cfdf218de2a6d90dd4e",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00009351851852,
       "files": {
         "frequency": "netztransparenz/2025/01/20250116.frequency.i16",
         "minute": "netztransparenz/2025/01/20250116.minute.json",
@@ -636,6 +652,7 @@
       "sha256": "04a87ffb87e1ab88945a1090ce9369d55f44618591da0cfdf218de2a6d90dd4e",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00211289351852,
       "files": {
         "frequency": "netztransparenz/2025/01/20250117.frequency.i16",
         "minute": "netztransparenz/2025/01/20250117.minute.json",
@@ -652,6 +669,7 @@
       "sha256": "04a87ffb87e1ab88945a1090ce9369d55f44618591da0cfdf218de2a6d90dd4e",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99817681712963,
       "files": {
         "frequency": "netztransparenz/2025/01/20250118.frequency.i16",
         "minute": "netztransparenz/2025/01/20250118.minute.json",
@@ -668,6 +686,7 @@
       "sha256": "04a87ffb87e1ab88945a1090ce9369d55f44618591da0cfdf218de2a6d90dd4e",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.995855034722226,
       "files": {
         "frequency": "netztransparenz/2025/01/20250119.frequency.i16",
         "minute": "netztransparenz/2025/01/20250119.minute.json",
@@ -684,6 +703,7 @@
       "sha256": "04a87ffb87e1ab88945a1090ce9369d55f44618591da0cfdf218de2a6d90dd4e",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00538840277778,
       "files": {
         "frequency": "netztransparenz/2025/01/20250120.frequency.i16",
         "minute": "netztransparenz/2025/01/20250120.minute.json",
@@ -700,6 +720,7 @@
       "sha256": "04a87ffb87e1ab88945a1090ce9369d55f44618591da0cfdf218de2a6d90dd4e",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00701107638889,
       "files": {
         "frequency": "netztransparenz/2025/01/20250121.frequency.i16",
         "minute": "netztransparenz/2025/01/20250121.minute.json",
@@ -716,6 +737,7 @@
       "sha256": "04a87ffb87e1ab88945a1090ce9369d55f44618591da0cfdf218de2a6d90dd4e",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.0098978125,
       "files": {
         "frequency": "netztransparenz/2025/01/20250122.frequency.i16",
         "minute": "netztransparenz/2025/01/20250122.minute.json",
@@ -732,6 +754,7 @@
       "sha256": "04a87ffb87e1ab88945a1090ce9369d55f44618591da0cfdf218de2a6d90dd4e",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00639836805556,
       "files": {
         "frequency": "netztransparenz/2025/01/20250123.frequency.i16",
         "minute": "netztransparenz/2025/01/20250123.minute.json",
@@ -748,6 +771,7 @@
       "sha256": "04a87ffb87e1ab88945a1090ce9369d55f44618591da0cfdf218de2a6d90dd4e",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.003736655092595,
       "files": {
         "frequency": "netztransparenz/2025/01/20250124.frequency.i16",
         "minute": "netztransparenz/2025/01/20250124.minute.json",
@@ -764,6 +788,7 @@
       "sha256": "04a87ffb87e1ab88945a1090ce9369d55f44618591da0cfdf218de2a6d90dd4e",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99958189814815,
       "files": {
         "frequency": "netztransparenz/2025/01/20250125.frequency.i16",
         "minute": "netztransparenz/2025/01/20250125.minute.json",
@@ -780,6 +805,7 @@
       "sha256": "04a87ffb87e1ab88945a1090ce9369d55f44618591da0cfdf218de2a6d90dd4e",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00042884259259,
       "files": {
         "frequency": "netztransparenz/2025/01/20250126.frequency.i16",
         "minute": "netztransparenz/2025/01/20250126.minute.json",
@@ -796,6 +822,7 @@
       "sha256": "04a87ffb87e1ab88945a1090ce9369d55f44618591da0cfdf218de2a6d90dd4e",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00855244212963,
       "files": {
         "frequency": "netztransparenz/2025/01/20250127.frequency.i16",
         "minute": "netztransparenz/2025/01/20250127.minute.json",
@@ -812,6 +839,7 @@
       "sha256": "04a87ffb87e1ab88945a1090ce9369d55f44618591da0cfdf218de2a6d90dd4e",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00258453703703,
       "files": {
         "frequency": "netztransparenz/2025/01/20250128.frequency.i16",
         "minute": "netztransparenz/2025/01/20250128.minute.json",
@@ -828,6 +856,7 @@
       "sha256": "04a87ffb87e1ab88945a1090ce9369d55f44618591da0cfdf218de2a6d90dd4e",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00082049768518,
       "files": {
         "frequency": "netztransparenz/2025/01/20250129.frequency.i16",
         "minute": "netztransparenz/2025/01/20250129.minute.json",
@@ -844,6 +873,7 @@
       "sha256": "04a87ffb87e1ab88945a1090ce9369d55f44618591da0cfdf218de2a6d90dd4e",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.0039783912037,
       "files": {
         "frequency": "netztransparenz/2025/01/20250130.frequency.i16",
         "minute": "netztransparenz/2025/01/20250130.minute.json",
@@ -860,6 +890,7 @@
       "sha256": "04a87ffb87e1ab88945a1090ce9369d55f44618591da0cfdf218de2a6d90dd4e",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.992337800925924,
       "files": {
         "frequency": "netztransparenz/2025/01/20250131.frequency.i16",
         "minute": "netztransparenz/2025/01/20250131.minute.json",
@@ -876,6 +907,7 @@
       "sha256": "f437aeab77e90b0d035cc012c4ed622b567b32156a02b386be500256357c4636",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00088703703703,
       "files": {
         "frequency": "netztransparenz/2025/02/20250201.frequency.i16",
         "minute": "netztransparenz/2025/02/20250201.minute.json",
@@ -892,6 +924,7 @@
       "sha256": "f437aeab77e90b0d035cc012c4ed622b567b32156a02b386be500256357c4636",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00205829861112,
       "files": {
         "frequency": "netztransparenz/2025/02/20250202.frequency.i16",
         "minute": "netztransparenz/2025/02/20250202.minute.json",
@@ -908,6 +941,7 @@
       "sha256": "f437aeab77e90b0d035cc012c4ed622b567b32156a02b386be500256357c4636",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00133012731482,
       "files": {
         "frequency": "netztransparenz/2025/02/20250203.frequency.i16",
         "minute": "netztransparenz/2025/02/20250203.minute.json",
@@ -924,6 +958,7 @@
       "sha256": "f437aeab77e90b0d035cc012c4ed622b567b32156a02b386be500256357c4636",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.000113819444444,
       "files": {
         "frequency": "netztransparenz/2025/02/20250204.frequency.i16",
         "minute": "netztransparenz/2025/02/20250204.minute.json",
@@ -940,6 +975,7 @@
       "sha256": "f437aeab77e90b0d035cc012c4ed622b567b32156a02b386be500256357c4636",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.002279236111114,
       "files": {
         "frequency": "netztransparenz/2025/02/20250205.frequency.i16",
         "minute": "netztransparenz/2025/02/20250205.minute.json",
@@ -956,6 +992,7 @@
       "sha256": "f437aeab77e90b0d035cc012c4ed622b567b32156a02b386be500256357c4636",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00258840277778,
       "files": {
         "frequency": "netztransparenz/2025/02/20250206.frequency.i16",
         "minute": "netztransparenz/2025/02/20250206.minute.json",
@@ -972,6 +1009,7 @@
       "sha256": "f437aeab77e90b0d035cc012c4ed622b567b32156a02b386be500256357c4636",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00244261574075,
       "files": {
         "frequency": "netztransparenz/2025/02/20250207.frequency.i16",
         "minute": "netztransparenz/2025/02/20250207.minute.json",
@@ -988,6 +1026,7 @@
       "sha256": "f437aeab77e90b0d035cc012c4ed622b567b32156a02b386be500256357c4636",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00054630787037,
       "files": {
         "frequency": "netztransparenz/2025/02/20250208.frequency.i16",
         "minute": "netztransparenz/2025/02/20250208.minute.json",
@@ -1004,6 +1043,7 @@
       "sha256": "f437aeab77e90b0d035cc012c4ed622b567b32156a02b386be500256357c4636",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99897841435185,
       "files": {
         "frequency": "netztransparenz/2025/02/20250209.frequency.i16",
         "minute": "netztransparenz/2025/02/20250209.minute.json",
@@ -1020,6 +1060,7 @@
       "sha256": "f437aeab77e90b0d035cc012c4ed622b567b32156a02b386be500256357c4636",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00024465277778,
       "files": {
         "frequency": "netztransparenz/2025/02/20250210.frequency.i16",
         "minute": "netztransparenz/2025/02/20250210.minute.json",
@@ -1036,6 +1077,7 @@
       "sha256": "f437aeab77e90b0d035cc012c4ed622b567b32156a02b386be500256357c4636",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.999524039351854,
       "files": {
         "frequency": "netztransparenz/2025/02/20250211.frequency.i16",
         "minute": "netztransparenz/2025/02/20250211.minute.json",
@@ -1052,6 +1094,7 @@
       "sha256": "f437aeab77e90b0d035cc012c4ed622b567b32156a02b386be500256357c4636",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99835402777777,
       "files": {
         "frequency": "netztransparenz/2025/02/20250212.frequency.i16",
         "minute": "netztransparenz/2025/02/20250212.minute.json",
@@ -1068,6 +1111,7 @@
       "sha256": "f437aeab77e90b0d035cc012c4ed622b567b32156a02b386be500256357c4636",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.999019421296296,
       "files": {
         "frequency": "netztransparenz/2025/02/20250213.frequency.i16",
         "minute": "netztransparenz/2025/02/20250213.minute.json",
@@ -1084,6 +1128,7 @@
       "sha256": "f437aeab77e90b0d035cc012c4ed622b567b32156a02b386be500256357c4636",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.003047754629634,
       "files": {
         "frequency": "netztransparenz/2025/02/20250214.frequency.i16",
         "minute": "netztransparenz/2025/02/20250214.minute.json",
@@ -1100,6 +1145,7 @@
       "sha256": "f437aeab77e90b0d035cc012c4ed622b567b32156a02b386be500256357c4636",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99826283564815,
       "files": {
         "frequency": "netztransparenz/2025/02/20250215.frequency.i16",
         "minute": "netztransparenz/2025/02/20250215.minute.json",
@@ -1116,6 +1162,7 @@
       "sha256": "f437aeab77e90b0d035cc012c4ed622b567b32156a02b386be500256357c4636",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00151802083333,
       "files": {
         "frequency": "netztransparenz/2025/02/20250216.frequency.i16",
         "minute": "netztransparenz/2025/02/20250216.minute.json",
@@ -1132,6 +1179,7 @@
       "sha256": "f437aeab77e90b0d035cc012c4ed622b567b32156a02b386be500256357c4636",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00132818287037,
       "files": {
         "frequency": "netztransparenz/2025/02/20250217.frequency.i16",
         "minute": "netztransparenz/2025/02/20250217.minute.json",
@@ -1148,6 +1196,7 @@
       "sha256": "f437aeab77e90b0d035cc012c4ed622b567b32156a02b386be500256357c4636",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00287600694444,
       "files": {
         "frequency": "netztransparenz/2025/02/20250218.frequency.i16",
         "minute": "netztransparenz/2025/02/20250218.minute.json",
@@ -1164,6 +1213,7 @@
       "sha256": "f437aeab77e90b0d035cc012c4ed622b567b32156a02b386be500256357c4636",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00154980324074,
       "files": {
         "frequency": "netztransparenz/2025/02/20250219.frequency.i16",
         "minute": "netztransparenz/2025/02/20250219.minute.json",
@@ -1180,6 +1230,7 @@
       "sha256": "f437aeab77e90b0d035cc012c4ed622b567b32156a02b386be500256357c4636",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.001027534722226,
       "files": {
         "frequency": "netztransparenz/2025/02/20250220.frequency.i16",
         "minute": "netztransparenz/2025/02/20250220.minute.json",
@@ -1196,6 +1247,7 @@
       "sha256": "f437aeab77e90b0d035cc012c4ed622b567b32156a02b386be500256357c4636",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.003644027777774,
       "files": {
         "frequency": "netztransparenz/2025/02/20250221.frequency.i16",
         "minute": "netztransparenz/2025/02/20250221.minute.json",
@@ -1212,6 +1264,7 @@
       "sha256": "f437aeab77e90b0d035cc012c4ed622b567b32156a02b386be500256357c4636",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.000878391203706,
       "files": {
         "frequency": "netztransparenz/2025/02/20250222.frequency.i16",
         "minute": "netztransparenz/2025/02/20250222.minute.json",
@@ -1228,6 +1281,7 @@
       "sha256": "f437aeab77e90b0d035cc012c4ed622b567b32156a02b386be500256357c4636",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99703266203704,
       "files": {
         "frequency": "netztransparenz/2025/02/20250223.frequency.i16",
         "minute": "netztransparenz/2025/02/20250223.minute.json",
@@ -1244,6 +1298,7 @@
       "sha256": "f437aeab77e90b0d035cc012c4ed622b567b32156a02b386be500256357c4636",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00949238425926,
       "files": {
         "frequency": "netztransparenz/2025/02/20250224.frequency.i16",
         "minute": "netztransparenz/2025/02/20250224.minute.json",
@@ -1260,6 +1315,7 @@
       "sha256": "f437aeab77e90b0d035cc012c4ed622b567b32156a02b386be500256357c4636",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.016683541666666,
       "files": {
         "frequency": "netztransparenz/2025/02/20250225.frequency.i16",
         "minute": "netztransparenz/2025/02/20250225.minute.json",
@@ -1276,6 +1332,7 @@
       "sha256": "f437aeab77e90b0d035cc012c4ed622b567b32156a02b386be500256357c4636",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.004072847222226,
       "files": {
         "frequency": "netztransparenz/2025/02/20250226.frequency.i16",
         "minute": "netztransparenz/2025/02/20250226.minute.json",
@@ -1292,6 +1349,7 @@
       "sha256": "f437aeab77e90b0d035cc012c4ed622b567b32156a02b386be500256357c4636",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.005227222222224,
       "files": {
         "frequency": "netztransparenz/2025/02/20250227.frequency.i16",
         "minute": "netztransparenz/2025/02/20250227.minute.json",
@@ -1308,6 +1366,7 @@
       "sha256": "f437aeab77e90b0d035cc012c4ed622b567b32156a02b386be500256357c4636",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99714045138889,
       "files": {
         "frequency": "netztransparenz/2025/02/20250228.frequency.i16",
         "minute": "netztransparenz/2025/02/20250228.minute.json",
@@ -1324,6 +1383,7 @@
       "sha256": "2e3e431b1762fc2961d8d79d7ac1162c6915e4ad1f9418d6f41d54d08b8924c9",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.98909289351852,
       "files": {
         "frequency": "netztransparenz/2025/03/20250301.frequency.i16",
         "minute": "netztransparenz/2025/03/20250301.minute.json",
@@ -1340,6 +1400,7 @@
       "sha256": "2e3e431b1762fc2961d8d79d7ac1162c6915e4ad1f9418d6f41d54d08b8924c9",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.002133495370366,
       "files": {
         "frequency": "netztransparenz/2025/03/20250302.frequency.i16",
         "minute": "netztransparenz/2025/03/20250302.minute.json",
@@ -1356,6 +1417,7 @@
       "sha256": "2e3e431b1762fc2961d8d79d7ac1162c6915e4ad1f9418d6f41d54d08b8924c9",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00632381944444,
       "files": {
         "frequency": "netztransparenz/2025/03/20250303.frequency.i16",
         "minute": "netztransparenz/2025/03/20250303.minute.json",
@@ -1372,6 +1434,7 @@
       "sha256": "2e3e431b1762fc2961d8d79d7ac1162c6915e4ad1f9418d6f41d54d08b8924c9",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00859412037037,
       "files": {
         "frequency": "netztransparenz/2025/03/20250304.frequency.i16",
         "minute": "netztransparenz/2025/03/20250304.minute.json",
@@ -1388,6 +1451,7 @@
       "sha256": "2e3e431b1762fc2961d8d79d7ac1162c6915e4ad1f9418d6f41d54d08b8924c9",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00513200231482,
       "files": {
         "frequency": "netztransparenz/2025/03/20250305.frequency.i16",
         "minute": "netztransparenz/2025/03/20250305.minute.json",
@@ -1404,6 +1468,7 @@
       "sha256": "2e3e431b1762fc2961d8d79d7ac1162c6915e4ad1f9418d6f41d54d08b8924c9",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99783701388888,
       "files": {
         "frequency": "netztransparenz/2025/03/20250306.frequency.i16",
         "minute": "netztransparenz/2025/03/20250306.minute.json",
@@ -1420,6 +1485,7 @@
       "sha256": "2e3e431b1762fc2961d8d79d7ac1162c6915e4ad1f9418d6f41d54d08b8924c9",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.996607708333336,
       "files": {
         "frequency": "netztransparenz/2025/03/20250307.frequency.i16",
         "minute": "netztransparenz/2025/03/20250307.minute.json",
@@ -1436,6 +1502,7 @@
       "sha256": "2e3e431b1762fc2961d8d79d7ac1162c6915e4ad1f9418d6f41d54d08b8924c9",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.007915474537036,
       "files": {
         "frequency": "netztransparenz/2025/03/20250308.frequency.i16",
         "minute": "netztransparenz/2025/03/20250308.minute.json",
@@ -1452,6 +1519,7 @@
       "sha256": "2e3e431b1762fc2961d8d79d7ac1162c6915e4ad1f9418d6f41d54d08b8924c9",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00410664351852,
       "files": {
         "frequency": "netztransparenz/2025/03/20250309.frequency.i16",
         "minute": "netztransparenz/2025/03/20250309.minute.json",
@@ -1468,6 +1536,7 @@
       "sha256": "2e3e431b1762fc2961d8d79d7ac1162c6915e4ad1f9418d6f41d54d08b8924c9",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.995397349537036,
       "files": {
         "frequency": "netztransparenz/2025/03/20250310.frequency.i16",
         "minute": "netztransparenz/2025/03/20250310.minute.json",
@@ -1484,6 +1553,7 @@
       "sha256": "2e3e431b1762fc2961d8d79d7ac1162c6915e4ad1f9418d6f41d54d08b8924c9",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.989997627314814,
       "files": {
         "frequency": "netztransparenz/2025/03/20250311.frequency.i16",
         "minute": "netztransparenz/2025/03/20250311.minute.json",
@@ -1500,6 +1570,7 @@
       "sha256": "2e3e431b1762fc2961d8d79d7ac1162c6915e4ad1f9418d6f41d54d08b8924c9",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00149999999999,
       "files": {
         "frequency": "netztransparenz/2025/03/20250312.frequency.i16",
         "minute": "netztransparenz/2025/03/20250312.minute.json",
@@ -1516,6 +1587,7 @@
       "sha256": "2e3e431b1762fc2961d8d79d7ac1162c6915e4ad1f9418d6f41d54d08b8924c9",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00346074074074,
       "files": {
         "frequency": "netztransparenz/2025/03/20250313.frequency.i16",
         "minute": "netztransparenz/2025/03/20250313.minute.json",
@@ -1532,6 +1604,7 @@
       "sha256": "2e3e431b1762fc2961d8d79d7ac1162c6915e4ad1f9418d6f41d54d08b8924c9",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00181559027777,
       "files": {
         "frequency": "netztransparenz/2025/03/20250314.frequency.i16",
         "minute": "netztransparenz/2025/03/20250314.minute.json",
@@ -1548,6 +1621,7 @@
       "sha256": "2e3e431b1762fc2961d8d79d7ac1162c6915e4ad1f9418d6f41d54d08b8924c9",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.0015470949074,
       "files": {
         "frequency": "netztransparenz/2025/03/20250315.frequency.i16",
         "minute": "netztransparenz/2025/03/20250315.minute.json",
@@ -1564,6 +1638,7 @@
       "sha256": "2e3e431b1762fc2961d8d79d7ac1162c6915e4ad1f9418d6f41d54d08b8924c9",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00893649305556,
       "files": {
         "frequency": "netztransparenz/2025/03/20250316.frequency.i16",
         "minute": "netztransparenz/2025/03/20250316.minute.json",
@@ -1580,6 +1655,7 @@
       "sha256": "2e3e431b1762fc2961d8d79d7ac1162c6915e4ad1f9418d6f41d54d08b8924c9",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00778465277777,
       "files": {
         "frequency": "netztransparenz/2025/03/20250317.frequency.i16",
         "minute": "netztransparenz/2025/03/20250317.minute.json",
@@ -1596,6 +1672,7 @@
       "sha256": "2e3e431b1762fc2961d8d79d7ac1162c6915e4ad1f9418d6f41d54d08b8924c9",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00438887731482,
       "files": {
         "frequency": "netztransparenz/2025/03/20250318.frequency.i16",
         "minute": "netztransparenz/2025/03/20250318.minute.json",
@@ -1612,6 +1689,7 @@
       "sha256": "2e3e431b1762fc2961d8d79d7ac1162c6915e4ad1f9418d6f41d54d08b8924c9",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99615380787037,
       "files": {
         "frequency": "netztransparenz/2025/03/20250319.frequency.i16",
         "minute": "netztransparenz/2025/03/20250319.minute.json",
@@ -1628,6 +1706,7 @@
       "sha256": "2e3e431b1762fc2961d8d79d7ac1162c6915e4ad1f9418d6f41d54d08b8924c9",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99144732638889,
       "files": {
         "frequency": "netztransparenz/2025/03/20250320.frequency.i16",
         "minute": "netztransparenz/2025/03/20250320.minute.json",
@@ -1644,6 +1723,7 @@
       "sha256": "2e3e431b1762fc2961d8d79d7ac1162c6915e4ad1f9418d6f41d54d08b8924c9",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99986334490741,
       "files": {
         "frequency": "netztransparenz/2025/03/20250321.frequency.i16",
         "minute": "netztransparenz/2025/03/20250321.minute.json",
@@ -1660,6 +1740,7 @@
       "sha256": "2e3e431b1762fc2961d8d79d7ac1162c6915e4ad1f9418d6f41d54d08b8924c9",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00045780092593,
       "files": {
         "frequency": "netztransparenz/2025/03/20250322.frequency.i16",
         "minute": "netztransparenz/2025/03/20250322.minute.json",
@@ -1676,6 +1757,7 @@
       "sha256": "2e3e431b1762fc2961d8d79d7ac1162c6915e4ad1f9418d6f41d54d08b8924c9",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99156100694445,
       "files": {
         "frequency": "netztransparenz/2025/03/20250323.frequency.i16",
         "minute": "netztransparenz/2025/03/20250323.minute.json",
@@ -1692,6 +1774,7 @@
       "sha256": "2e3e431b1762fc2961d8d79d7ac1162c6915e4ad1f9418d6f41d54d08b8924c9",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99852348379629,
       "files": {
         "frequency": "netztransparenz/2025/03/20250324.frequency.i16",
         "minute": "netztransparenz/2025/03/20250324.minute.json",
@@ -1708,6 +1791,7 @@
       "sha256": "2e3e431b1762fc2961d8d79d7ac1162c6915e4ad1f9418d6f41d54d08b8924c9",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.01319109953704,
       "files": {
         "frequency": "netztransparenz/2025/03/20250325.frequency.i16",
         "minute": "netztransparenz/2025/03/20250325.minute.json",
@@ -1724,6 +1808,7 @@
       "sha256": "2e3e431b1762fc2961d8d79d7ac1162c6915e4ad1f9418d6f41d54d08b8924c9",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.01174643518519,
       "files": {
         "frequency": "netztransparenz/2025/03/20250326.frequency.i16",
         "minute": "netztransparenz/2025/03/20250326.minute.json",
@@ -1740,6 +1825,7 @@
       "sha256": "2e3e431b1762fc2961d8d79d7ac1162c6915e4ad1f9418d6f41d54d08b8924c9",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.004075023148154,
       "files": {
         "frequency": "netztransparenz/2025/03/20250327.frequency.i16",
         "minute": "netztransparenz/2025/03/20250327.minute.json",
@@ -1756,6 +1842,7 @@
       "sha256": "2e3e431b1762fc2961d8d79d7ac1162c6915e4ad1f9418d6f41d54d08b8924c9",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00113309027778,
       "files": {
         "frequency": "netztransparenz/2025/03/20250328.frequency.i16",
         "minute": "netztransparenz/2025/03/20250328.minute.json",
@@ -1772,6 +1859,7 @@
       "sha256": "2e3e431b1762fc2961d8d79d7ac1162c6915e4ad1f9418d6f41d54d08b8924c9",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00153190972222,
       "files": {
         "frequency": "netztransparenz/2025/03/20250329.frequency.i16",
         "minute": "netztransparenz/2025/03/20250329.minute.json",
@@ -1788,6 +1876,7 @@
       "sha256": "2e3e431b1762fc2961d8d79d7ac1162c6915e4ad1f9418d6f41d54d08b8924c9",
       "expectedSamples": 82800,
       "validSamples": 82800,
+      "averageHz": 50.00510014492753,
       "files": {
         "frequency": "netztransparenz/2025/03/20250330.frequency.i16",
         "minute": "netztransparenz/2025/03/20250330.minute.json",
@@ -1804,6 +1893,7 @@
       "sha256": "2e3e431b1762fc2961d8d79d7ac1162c6915e4ad1f9418d6f41d54d08b8924c9",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.005733622685185,
       "files": {
         "frequency": "netztransparenz/2025/03/20250331.frequency.i16",
         "minute": "netztransparenz/2025/03/20250331.minute.json",
@@ -1820,6 +1910,7 @@
       "sha256": "9321f4ab4e4c9180ea36f769aeae2f9ac4edfd86e3ed436b87b5efd8eb8764ca",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.991586354166664,
       "files": {
         "frequency": "netztransparenz/2025/04/20250401.frequency.i16",
         "minute": "netztransparenz/2025/04/20250401.minute.json",
@@ -1836,6 +1927,7 @@
       "sha256": "9321f4ab4e4c9180ea36f769aeae2f9ac4edfd86e3ed436b87b5efd8eb8764ca",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00041989583333,
       "files": {
         "frequency": "netztransparenz/2025/04/20250402.frequency.i16",
         "minute": "netztransparenz/2025/04/20250402.minute.json",
@@ -1852,6 +1944,7 @@
       "sha256": "9321f4ab4e4c9180ea36f769aeae2f9ac4edfd86e3ed436b87b5efd8eb8764ca",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.000210671296294,
       "files": {
         "frequency": "netztransparenz/2025/04/20250403.frequency.i16",
         "minute": "netztransparenz/2025/04/20250403.minute.json",
@@ -1868,6 +1961,7 @@
       "sha256": "9321f4ab4e4c9180ea36f769aeae2f9ac4edfd86e3ed436b87b5efd8eb8764ca",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00051084490741,
       "files": {
         "frequency": "netztransparenz/2025/04/20250404.frequency.i16",
         "minute": "netztransparenz/2025/04/20250404.minute.json",
@@ -1884,6 +1978,7 @@
       "sha256": "9321f4ab4e4c9180ea36f769aeae2f9ac4edfd86e3ed436b87b5efd8eb8764ca",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00209141203703,
       "files": {
         "frequency": "netztransparenz/2025/04/20250405.frequency.i16",
         "minute": "netztransparenz/2025/04/20250405.minute.json",
@@ -1900,6 +1995,7 @@
       "sha256": "9321f4ab4e4c9180ea36f769aeae2f9ac4edfd86e3ed436b87b5efd8eb8764ca",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00307565972222,
       "files": {
         "frequency": "netztransparenz/2025/04/20250406.frequency.i16",
         "minute": "netztransparenz/2025/04/20250406.minute.json",
@@ -1916,6 +2012,7 @@
       "sha256": "9321f4ab4e4c9180ea36f769aeae2f9ac4edfd86e3ed436b87b5efd8eb8764ca",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.001256203703704,
       "files": {
         "frequency": "netztransparenz/2025/04/20250407.frequency.i16",
         "minute": "netztransparenz/2025/04/20250407.minute.json",
@@ -1932,6 +2029,7 @@
       "sha256": "9321f4ab4e4c9180ea36f769aeae2f9ac4edfd86e3ed436b87b5efd8eb8764ca",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00125895833334,
       "files": {
         "frequency": "netztransparenz/2025/04/20250408.frequency.i16",
         "minute": "netztransparenz/2025/04/20250408.minute.json",
@@ -1948,6 +2046,7 @@
       "sha256": "9321f4ab4e4c9180ea36f769aeae2f9ac4edfd86e3ed436b87b5efd8eb8764ca",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00194451388889,
       "files": {
         "frequency": "netztransparenz/2025/04/20250409.frequency.i16",
         "minute": "netztransparenz/2025/04/20250409.minute.json",
@@ -1964,6 +2063,7 @@
       "sha256": "9321f4ab4e4c9180ea36f769aeae2f9ac4edfd86e3ed436b87b5efd8eb8764ca",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99520384259259,
       "files": {
         "frequency": "netztransparenz/2025/04/20250410.frequency.i16",
         "minute": "netztransparenz/2025/04/20250410.minute.json",
@@ -1980,6 +2080,7 @@
       "sha256": "9321f4ab4e4c9180ea36f769aeae2f9ac4edfd86e3ed436b87b5efd8eb8764ca",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00005662037037,
       "files": {
         "frequency": "netztransparenz/2025/04/20250411.frequency.i16",
         "minute": "netztransparenz/2025/04/20250411.minute.json",
@@ -1996,6 +2097,7 @@
       "sha256": "9321f4ab4e4c9180ea36f769aeae2f9ac4edfd86e3ed436b87b5efd8eb8764ca",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.0003687962963,
       "files": {
         "frequency": "netztransparenz/2025/04/20250412.frequency.i16",
         "minute": "netztransparenz/2025/04/20250412.minute.json",
@@ -2012,6 +2114,7 @@
       "sha256": "9321f4ab4e4c9180ea36f769aeae2f9ac4edfd86e3ed436b87b5efd8eb8764ca",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00137386574074,
       "files": {
         "frequency": "netztransparenz/2025/04/20250413.frequency.i16",
         "minute": "netztransparenz/2025/04/20250413.minute.json",
@@ -2028,6 +2131,7 @@
       "sha256": "9321f4ab4e4c9180ea36f769aeae2f9ac4edfd86e3ed436b87b5efd8eb8764ca",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00292421296296,
       "files": {
         "frequency": "netztransparenz/2025/04/20250414.frequency.i16",
         "minute": "netztransparenz/2025/04/20250414.minute.json",
@@ -2044,6 +2148,7 @@
       "sha256": "9321f4ab4e4c9180ea36f769aeae2f9ac4edfd86e3ed436b87b5efd8eb8764ca",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.0047987962963,
       "files": {
         "frequency": "netztransparenz/2025/04/20250415.frequency.i16",
         "minute": "netztransparenz/2025/04/20250415.minute.json",
@@ -2060,6 +2165,7 @@
       "sha256": "9321f4ab4e4c9180ea36f769aeae2f9ac4edfd86e3ed436b87b5efd8eb8764ca",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99930622685186,
       "files": {
         "frequency": "netztransparenz/2025/04/20250416.frequency.i16",
         "minute": "netztransparenz/2025/04/20250416.minute.json",
@@ -2076,6 +2182,7 @@
       "sha256": "9321f4ab4e4c9180ea36f769aeae2f9ac4edfd86e3ed436b87b5efd8eb8764ca",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.997784537037035,
       "files": {
         "frequency": "netztransparenz/2025/04/20250417.frequency.i16",
         "minute": "netztransparenz/2025/04/20250417.minute.json",
@@ -2092,6 +2199,7 @@
       "sha256": "9321f4ab4e4c9180ea36f769aeae2f9ac4edfd86e3ed436b87b5efd8eb8764ca",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00293645833333,
       "files": {
         "frequency": "netztransparenz/2025/04/20250418.frequency.i16",
         "minute": "netztransparenz/2025/04/20250418.minute.json",
@@ -2108,6 +2216,7 @@
       "sha256": "9321f4ab4e4c9180ea36f769aeae2f9ac4edfd86e3ed436b87b5efd8eb8764ca",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.997908055555556,
       "files": {
         "frequency": "netztransparenz/2025/04/20250419.frequency.i16",
         "minute": "netztransparenz/2025/04/20250419.minute.json",
@@ -2124,6 +2233,7 @@
       "sha256": "9321f4ab4e4c9180ea36f769aeae2f9ac4edfd86e3ed436b87b5efd8eb8764ca",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00488340277778,
       "files": {
         "frequency": "netztransparenz/2025/04/20250420.frequency.i16",
         "minute": "netztransparenz/2025/04/20250420.minute.json",
@@ -2140,6 +2250,7 @@
       "sha256": "9321f4ab4e4c9180ea36f769aeae2f9ac4edfd86e3ed436b87b5efd8eb8764ca",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.003401875,
       "files": {
         "frequency": "netztransparenz/2025/04/20250421.frequency.i16",
         "minute": "netztransparenz/2025/04/20250421.minute.json",
@@ -2156,6 +2267,7 @@
       "sha256": "9321f4ab4e4c9180ea36f769aeae2f9ac4edfd86e3ed436b87b5efd8eb8764ca",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00494229166667,
       "files": {
         "frequency": "netztransparenz/2025/04/20250422.frequency.i16",
         "minute": "netztransparenz/2025/04/20250422.minute.json",
@@ -2172,6 +2284,7 @@
       "sha256": "9321f4ab4e4c9180ea36f769aeae2f9ac4edfd86e3ed436b87b5efd8eb8764ca",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.001607222222226,
       "files": {
         "frequency": "netztransparenz/2025/04/20250423.frequency.i16",
         "minute": "netztransparenz/2025/04/20250423.minute.json",
@@ -2188,6 +2301,7 @@
       "sha256": "9321f4ab4e4c9180ea36f769aeae2f9ac4edfd86e3ed436b87b5efd8eb8764ca",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99879212962963,
       "files": {
         "frequency": "netztransparenz/2025/04/20250424.frequency.i16",
         "minute": "netztransparenz/2025/04/20250424.minute.json",
@@ -2204,6 +2318,7 @@
       "sha256": "9321f4ab4e4c9180ea36f769aeae2f9ac4edfd86e3ed436b87b5efd8eb8764ca",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00076879629629,
       "files": {
         "frequency": "netztransparenz/2025/04/20250425.frequency.i16",
         "minute": "netztransparenz/2025/04/20250425.minute.json",
@@ -2220,6 +2335,7 @@
       "sha256": "9321f4ab4e4c9180ea36f769aeae2f9ac4edfd86e3ed436b87b5efd8eb8764ca",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.000799074074074,
       "files": {
         "frequency": "netztransparenz/2025/04/20250426.frequency.i16",
         "minute": "netztransparenz/2025/04/20250426.minute.json",
@@ -2236,6 +2352,7 @@
       "sha256": "9321f4ab4e4c9180ea36f769aeae2f9ac4edfd86e3ed436b87b5efd8eb8764ca",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.9990199537037,
       "files": {
         "frequency": "netztransparenz/2025/04/20250427.frequency.i16",
         "minute": "netztransparenz/2025/04/20250427.minute.json",
@@ -2252,6 +2369,7 @@
       "sha256": "9321f4ab4e4c9180ea36f769aeae2f9ac4edfd86e3ed436b87b5efd8eb8764ca",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.0098644212963,
       "files": {
         "frequency": "netztransparenz/2025/04/20250428.frequency.i16",
         "minute": "netztransparenz/2025/04/20250428.minute.json",
@@ -2268,6 +2386,7 @@
       "sha256": "9321f4ab4e4c9180ea36f769aeae2f9ac4edfd86e3ed436b87b5efd8eb8764ca",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00862703703704,
       "files": {
         "frequency": "netztransparenz/2025/04/20250429.frequency.i16",
         "minute": "netztransparenz/2025/04/20250429.minute.json",
@@ -2284,6 +2403,7 @@
       "sha256": "9321f4ab4e4c9180ea36f769aeae2f9ac4edfd86e3ed436b87b5efd8eb8764ca",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.005685694444445,
       "files": {
         "frequency": "netztransparenz/2025/04/20250430.frequency.i16",
         "minute": "netztransparenz/2025/04/20250430.minute.json",
@@ -2300,6 +2420,7 @@
       "sha256": "126524fc0ed7464c26077ef7e47386c9a684b6486a37c74540972beb3dc74863",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99106150462963,
       "files": {
         "frequency": "netztransparenz/2025/05/20250501.frequency.i16",
         "minute": "netztransparenz/2025/05/20250501.minute.json",
@@ -2316,6 +2437,7 @@
       "sha256": "126524fc0ed7464c26077ef7e47386c9a684b6486a37c74540972beb3dc74863",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.002565717592596,
       "files": {
         "frequency": "netztransparenz/2025/05/20250502.frequency.i16",
         "minute": "netztransparenz/2025/05/20250502.minute.json",
@@ -2332,6 +2454,7 @@
       "sha256": "126524fc0ed7464c26077ef7e47386c9a684b6486a37c74540972beb3dc74863",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00205625,
       "files": {
         "frequency": "netztransparenz/2025/05/20250503.frequency.i16",
         "minute": "netztransparenz/2025/05/20250503.minute.json",
@@ -2348,6 +2471,7 @@
       "sha256": "126524fc0ed7464c26077ef7e47386c9a684b6486a37c74540972beb3dc74863",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00315215277778,
       "files": {
         "frequency": "netztransparenz/2025/05/20250504.frequency.i16",
         "minute": "netztransparenz/2025/05/20250504.minute.json",
@@ -2364,6 +2488,7 @@
       "sha256": "126524fc0ed7464c26077ef7e47386c9a684b6486a37c74540972beb3dc74863",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99997416666667,
       "files": {
         "frequency": "netztransparenz/2025/05/20250505.frequency.i16",
         "minute": "netztransparenz/2025/05/20250505.minute.json",
@@ -2380,6 +2505,7 @@
       "sha256": "126524fc0ed7464c26077ef7e47386c9a684b6486a37c74540972beb3dc74863",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99912331018518,
       "files": {
         "frequency": "netztransparenz/2025/05/20250506.frequency.i16",
         "minute": "netztransparenz/2025/05/20250506.minute.json",
@@ -2396,6 +2522,7 @@
       "sha256": "126524fc0ed7464c26077ef7e47386c9a684b6486a37c74540972beb3dc74863",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00018831018518,
       "files": {
         "frequency": "netztransparenz/2025/05/20250507.frequency.i16",
         "minute": "netztransparenz/2025/05/20250507.minute.json",
@@ -2412,6 +2539,7 @@
       "sha256": "126524fc0ed7464c26077ef7e47386c9a684b6486a37c74540972beb3dc74863",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00104969907407,
       "files": {
         "frequency": "netztransparenz/2025/05/20250508.frequency.i16",
         "minute": "netztransparenz/2025/05/20250508.minute.json",
@@ -2428,6 +2556,7 @@
       "sha256": "126524fc0ed7464c26077ef7e47386c9a684b6486a37c74540972beb3dc74863",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00174898148148,
       "files": {
         "frequency": "netztransparenz/2025/05/20250509.frequency.i16",
         "minute": "netztransparenz/2025/05/20250509.minute.json",
@@ -2444,6 +2573,7 @@
       "sha256": "126524fc0ed7464c26077ef7e47386c9a684b6486a37c74540972beb3dc74863",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00467315972222,
       "files": {
         "frequency": "netztransparenz/2025/05/20250510.frequency.i16",
         "minute": "netztransparenz/2025/05/20250510.minute.json",
@@ -2460,6 +2590,7 @@
       "sha256": "126524fc0ed7464c26077ef7e47386c9a684b6486a37c74540972beb3dc74863",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00609403935186,
       "files": {
         "frequency": "netztransparenz/2025/05/20250511.frequency.i16",
         "minute": "netztransparenz/2025/05/20250511.minute.json",
@@ -2476,6 +2607,7 @@
       "sha256": "126524fc0ed7464c26077ef7e47386c9a684b6486a37c74540972beb3dc74863",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00386200231482,
       "files": {
         "frequency": "netztransparenz/2025/05/20250512.frequency.i16",
         "minute": "netztransparenz/2025/05/20250512.minute.json",
@@ -2492,6 +2624,7 @@
       "sha256": "126524fc0ed7464c26077ef7e47386c9a684b6486a37c74540972beb3dc74863",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00272667824074,
       "files": {
         "frequency": "netztransparenz/2025/05/20250513.frequency.i16",
         "minute": "netztransparenz/2025/05/20250513.minute.json",
@@ -2508,6 +2641,7 @@
       "sha256": "126524fc0ed7464c26077ef7e47386c9a684b6486a37c74540972beb3dc74863",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00563483796296,
       "files": {
         "frequency": "netztransparenz/2025/05/20250514.frequency.i16",
         "minute": "netztransparenz/2025/05/20250514.minute.json",
@@ -2524,6 +2658,7 @@
       "sha256": "126524fc0ed7464c26077ef7e47386c9a684b6486a37c74540972beb3dc74863",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00194376157407,
       "files": {
         "frequency": "netztransparenz/2025/05/20250515.frequency.i16",
         "minute": "netztransparenz/2025/05/20250515.minute.json",
@@ -2540,6 +2675,7 @@
       "sha256": "126524fc0ed7464c26077ef7e47386c9a684b6486a37c74540972beb3dc74863",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99875319444444,
       "files": {
         "frequency": "netztransparenz/2025/05/20250516.frequency.i16",
         "minute": "netztransparenz/2025/05/20250516.minute.json",
@@ -2556,6 +2692,7 @@
       "sha256": "126524fc0ed7464c26077ef7e47386c9a684b6486a37c74540972beb3dc74863",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.995427847222224,
       "files": {
         "frequency": "netztransparenz/2025/05/20250517.frequency.i16",
         "minute": "netztransparenz/2025/05/20250517.minute.json",
@@ -2572,6 +2709,7 @@
       "sha256": "126524fc0ed7464c26077ef7e47386c9a684b6486a37c74540972beb3dc74863",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00069740740741,
       "files": {
         "frequency": "netztransparenz/2025/05/20250518.frequency.i16",
         "minute": "netztransparenz/2025/05/20250518.minute.json",
@@ -2588,6 +2726,7 @@
       "sha256": "126524fc0ed7464c26077ef7e47386c9a684b6486a37c74540972beb3dc74863",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.000645775462964,
       "files": {
         "frequency": "netztransparenz/2025/05/20250519.frequency.i16",
         "minute": "netztransparenz/2025/05/20250519.minute.json",
@@ -2604,6 +2743,7 @@
       "sha256": "126524fc0ed7464c26077ef7e47386c9a684b6486a37c74540972beb3dc74863",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.003220138888885,
       "files": {
         "frequency": "netztransparenz/2025/05/20250520.frequency.i16",
         "minute": "netztransparenz/2025/05/20250520.minute.json",
@@ -2620,6 +2760,7 @@
       "sha256": "126524fc0ed7464c26077ef7e47386c9a684b6486a37c74540972beb3dc74863",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00038976851852,
       "files": {
         "frequency": "netztransparenz/2025/05/20250521.frequency.i16",
         "minute": "netztransparenz/2025/05/20250521.minute.json",
@@ -2636,6 +2777,7 @@
       "sha256": "126524fc0ed7464c26077ef7e47386c9a684b6486a37c74540972beb3dc74863",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99931753472222,
       "files": {
         "frequency": "netztransparenz/2025/05/20250522.frequency.i16",
         "minute": "netztransparenz/2025/05/20250522.minute.json",
@@ -2652,6 +2794,7 @@
       "sha256": "126524fc0ed7464c26077ef7e47386c9a684b6486a37c74540972beb3dc74863",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.002442627314814,
       "files": {
         "frequency": "netztransparenz/2025/05/20250523.frequency.i16",
         "minute": "netztransparenz/2025/05/20250523.minute.json",
@@ -2668,6 +2811,7 @@
       "sha256": "126524fc0ed7464c26077ef7e47386c9a684b6486a37c74540972beb3dc74863",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00452616898148,
       "files": {
         "frequency": "netztransparenz/2025/05/20250524.frequency.i16",
         "minute": "netztransparenz/2025/05/20250524.minute.json",
@@ -2684,6 +2828,7 @@
       "sha256": "126524fc0ed7464c26077ef7e47386c9a684b6486a37c74540972beb3dc74863",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99712550925926,
       "files": {
         "frequency": "netztransparenz/2025/05/20250525.frequency.i16",
         "minute": "netztransparenz/2025/05/20250525.minute.json",
@@ -2700,6 +2845,7 @@
       "sha256": "126524fc0ed7464c26077ef7e47386c9a684b6486a37c74540972beb3dc74863",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00092335648148,
       "files": {
         "frequency": "netztransparenz/2025/05/20250526.frequency.i16",
         "minute": "netztransparenz/2025/05/20250526.minute.json",
@@ -2716,6 +2862,7 @@
       "sha256": "126524fc0ed7464c26077ef7e47386c9a684b6486a37c74540972beb3dc74863",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.003021805555555,
       "files": {
         "frequency": "netztransparenz/2025/05/20250527.frequency.i16",
         "minute": "netztransparenz/2025/05/20250527.minute.json",
@@ -2732,6 +2879,7 @@
       "sha256": "126524fc0ed7464c26077ef7e47386c9a684b6486a37c74540972beb3dc74863",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99809305555556,
       "files": {
         "frequency": "netztransparenz/2025/05/20250528.frequency.i16",
         "minute": "netztransparenz/2025/05/20250528.minute.json",
@@ -2748,6 +2896,7 @@
       "sha256": "126524fc0ed7464c26077ef7e47386c9a684b6486a37c74540972beb3dc74863",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00196947916666,
       "files": {
         "frequency": "netztransparenz/2025/05/20250529.frequency.i16",
         "minute": "netztransparenz/2025/05/20250529.minute.json",
@@ -2764,6 +2913,7 @@
       "sha256": "126524fc0ed7464c26077ef7e47386c9a684b6486a37c74540972beb3dc74863",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00575329861111,
       "files": {
         "frequency": "netztransparenz/2025/05/20250530.frequency.i16",
         "minute": "netztransparenz/2025/05/20250530.minute.json",
@@ -2780,6 +2930,7 @@
       "sha256": "126524fc0ed7464c26077ef7e47386c9a684b6486a37c74540972beb3dc74863",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00362471064815,
       "files": {
         "frequency": "netztransparenz/2025/05/20250531.frequency.i16",
         "minute": "netztransparenz/2025/05/20250531.minute.json",
@@ -2796,6 +2947,7 @@
       "sha256": "c05c23a2fb1d6e3dcef77dc416449447e7844ad891d3b3d5aa0490bf3902bbbe",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00877412037037,
       "files": {
         "frequency": "netztransparenz/2025/06/20250601.frequency.i16",
         "minute": "netztransparenz/2025/06/20250601.minute.json",
@@ -2812,6 +2964,7 @@
       "sha256": "c05c23a2fb1d6e3dcef77dc416449447e7844ad891d3b3d5aa0490bf3902bbbe",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00144319444444,
       "files": {
         "frequency": "netztransparenz/2025/06/20250602.frequency.i16",
         "minute": "netztransparenz/2025/06/20250602.minute.json",
@@ -2828,6 +2981,7 @@
       "sha256": "c05c23a2fb1d6e3dcef77dc416449447e7844ad891d3b3d5aa0490bf3902bbbe",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.000758958333336,
       "files": {
         "frequency": "netztransparenz/2025/06/20250603.frequency.i16",
         "minute": "netztransparenz/2025/06/20250603.minute.json",
@@ -2844,6 +2998,7 @@
       "sha256": "c05c23a2fb1d6e3dcef77dc416449447e7844ad891d3b3d5aa0490bf3902bbbe",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00050337962963,
       "files": {
         "frequency": "netztransparenz/2025/06/20250604.frequency.i16",
         "minute": "netztransparenz/2025/06/20250604.minute.json",
@@ -2860,6 +3015,7 @@
       "sha256": "c05c23a2fb1d6e3dcef77dc416449447e7844ad891d3b3d5aa0490bf3902bbbe",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.998972361111115,
       "files": {
         "frequency": "netztransparenz/2025/06/20250605.frequency.i16",
         "minute": "netztransparenz/2025/06/20250605.minute.json",
@@ -2876,6 +3032,7 @@
       "sha256": "c05c23a2fb1d6e3dcef77dc416449447e7844ad891d3b3d5aa0490bf3902bbbe",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.001841388888884,
       "files": {
         "frequency": "netztransparenz/2025/06/20250606.frequency.i16",
         "minute": "netztransparenz/2025/06/20250606.minute.json",
@@ -2892,6 +3049,7 @@
       "sha256": "c05c23a2fb1d6e3dcef77dc416449447e7844ad891d3b3d5aa0490bf3902bbbe",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00384171296296,
       "files": {
         "frequency": "netztransparenz/2025/06/20250607.frequency.i16",
         "minute": "netztransparenz/2025/06/20250607.minute.json",
@@ -2908,6 +3066,7 @@
       "sha256": "c05c23a2fb1d6e3dcef77dc416449447e7844ad891d3b3d5aa0490bf3902bbbe",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00456703703704,
       "files": {
         "frequency": "netztransparenz/2025/06/20250608.frequency.i16",
         "minute": "netztransparenz/2025/06/20250608.minute.json",
@@ -2924,6 +3083,7 @@
       "sha256": "c05c23a2fb1d6e3dcef77dc416449447e7844ad891d3b3d5aa0490bf3902bbbe",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.003041921296294,
       "files": {
         "frequency": "netztransparenz/2025/06/20250609.frequency.i16",
         "minute": "netztransparenz/2025/06/20250609.minute.json",
@@ -2940,6 +3100,7 @@
       "sha256": "c05c23a2fb1d6e3dcef77dc416449447e7844ad891d3b3d5aa0490bf3902bbbe",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00297473379629,
       "files": {
         "frequency": "netztransparenz/2025/06/20250610.frequency.i16",
         "minute": "netztransparenz/2025/06/20250610.minute.json",
@@ -2956,6 +3117,7 @@
       "sha256": "c05c23a2fb1d6e3dcef77dc416449447e7844ad891d3b3d5aa0490bf3902bbbe",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.003018692129636,
       "files": {
         "frequency": "netztransparenz/2025/06/20250611.frequency.i16",
         "minute": "netztransparenz/2025/06/20250611.minute.json",
@@ -2972,6 +3134,7 @@
       "sha256": "c05c23a2fb1d6e3dcef77dc416449447e7844ad891d3b3d5aa0490bf3902bbbe",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00221131944445,
       "files": {
         "frequency": "netztransparenz/2025/06/20250612.frequency.i16",
         "minute": "netztransparenz/2025/06/20250612.minute.json",
@@ -2988,6 +3151,7 @@
       "sha256": "c05c23a2fb1d6e3dcef77dc416449447e7844ad891d3b3d5aa0490bf3902bbbe",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.9951391087963,
       "files": {
         "frequency": "netztransparenz/2025/06/20250613.frequency.i16",
         "minute": "netztransparenz/2025/06/20250613.minute.json",
@@ -3004,6 +3168,7 @@
       "sha256": "c05c23a2fb1d6e3dcef77dc416449447e7844ad891d3b3d5aa0490bf3902bbbe",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99971489583333,
       "files": {
         "frequency": "netztransparenz/2025/06/20250614.frequency.i16",
         "minute": "netztransparenz/2025/06/20250614.minute.json",
@@ -3020,6 +3185,7 @@
       "sha256": "c05c23a2fb1d6e3dcef77dc416449447e7844ad891d3b3d5aa0490bf3902bbbe",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00701383101852,
       "files": {
         "frequency": "netztransparenz/2025/06/20250615.frequency.i16",
         "minute": "netztransparenz/2025/06/20250615.minute.json",
@@ -3036,6 +3202,7 @@
       "sha256": "c05c23a2fb1d6e3dcef77dc416449447e7844ad891d3b3d5aa0490bf3902bbbe",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00570436342593,
       "files": {
         "frequency": "netztransparenz/2025/06/20250616.frequency.i16",
         "minute": "netztransparenz/2025/06/20250616.minute.json",
@@ -3052,6 +3219,7 @@
       "sha256": "c05c23a2fb1d6e3dcef77dc416449447e7844ad891d3b3d5aa0490bf3902bbbe",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.002856030092595,
       "files": {
         "frequency": "netztransparenz/2025/06/20250617.frequency.i16",
         "minute": "netztransparenz/2025/06/20250617.minute.json",
@@ -3068,6 +3236,7 @@
       "sha256": "c05c23a2fb1d6e3dcef77dc416449447e7844ad891d3b3d5aa0490bf3902bbbe",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.98914199074074,
       "files": {
         "frequency": "netztransparenz/2025/06/20250618.frequency.i16",
         "minute": "netztransparenz/2025/06/20250618.minute.json",
@@ -3084,6 +3253,7 @@
       "sha256": "c05c23a2fb1d6e3dcef77dc416449447e7844ad891d3b3d5aa0490bf3902bbbe",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99857344907408,
       "files": {
         "frequency": "netztransparenz/2025/06/20250619.frequency.i16",
         "minute": "netztransparenz/2025/06/20250619.minute.json",
@@ -3100,6 +3270,7 @@
       "sha256": "c05c23a2fb1d6e3dcef77dc416449447e7844ad891d3b3d5aa0490bf3902bbbe",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00192195601852,
       "files": {
         "frequency": "netztransparenz/2025/06/20250620.frequency.i16",
         "minute": "netztransparenz/2025/06/20250620.minute.json",
@@ -3116,6 +3287,7 @@
       "sha256": "c05c23a2fb1d6e3dcef77dc416449447e7844ad891d3b3d5aa0490bf3902bbbe",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00377410879629,
       "files": {
         "frequency": "netztransparenz/2025/06/20250621.frequency.i16",
         "minute": "netztransparenz/2025/06/20250621.minute.json",
@@ -3132,6 +3304,7 @@
       "sha256": "c05c23a2fb1d6e3dcef77dc416449447e7844ad891d3b3d5aa0490bf3902bbbe",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00252996527777,
       "files": {
         "frequency": "netztransparenz/2025/06/20250622.frequency.i16",
         "minute": "netztransparenz/2025/06/20250622.minute.json",
@@ -3148,6 +3321,7 @@
       "sha256": "c05c23a2fb1d6e3dcef77dc416449447e7844ad891d3b3d5aa0490bf3902bbbe",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00217821759259,
       "files": {
         "frequency": "netztransparenz/2025/06/20250623.frequency.i16",
         "minute": "netztransparenz/2025/06/20250623.minute.json",
@@ -3164,6 +3338,7 @@
       "sha256": "c05c23a2fb1d6e3dcef77dc416449447e7844ad891d3b3d5aa0490bf3902bbbe",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99975542824074,
       "files": {
         "frequency": "netztransparenz/2025/06/20250624.frequency.i16",
         "minute": "netztransparenz/2025/06/20250624.minute.json",
@@ -3180,6 +3355,7 @@
       "sha256": "c05c23a2fb1d6e3dcef77dc416449447e7844ad891d3b3d5aa0490bf3902bbbe",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.995204907407405,
       "files": {
         "frequency": "netztransparenz/2025/06/20250625.frequency.i16",
         "minute": "netztransparenz/2025/06/20250625.minute.json",
@@ -3196,6 +3372,7 @@
       "sha256": "c05c23a2fb1d6e3dcef77dc416449447e7844ad891d3b3d5aa0490bf3902bbbe",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.996921469907406,
       "files": {
         "frequency": "netztransparenz/2025/06/20250626.frequency.i16",
         "minute": "netztransparenz/2025/06/20250626.minute.json",
@@ -3212,6 +3389,7 @@
       "sha256": "c05c23a2fb1d6e3dcef77dc416449447e7844ad891d3b3d5aa0490bf3902bbbe",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.000636030092586,
       "files": {
         "frequency": "netztransparenz/2025/06/20250627.frequency.i16",
         "minute": "netztransparenz/2025/06/20250627.minute.json",
@@ -3228,6 +3406,7 @@
       "sha256": "c05c23a2fb1d6e3dcef77dc416449447e7844ad891d3b3d5aa0490bf3902bbbe",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.002619907407414,
       "files": {
         "frequency": "netztransparenz/2025/06/20250628.frequency.i16",
         "minute": "netztransparenz/2025/06/20250628.minute.json",
@@ -3244,6 +3423,7 @@
       "sha256": "c05c23a2fb1d6e3dcef77dc416449447e7844ad891d3b3d5aa0490bf3902bbbe",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.002805,
       "files": {
         "frequency": "netztransparenz/2025/06/20250629.frequency.i16",
         "minute": "netztransparenz/2025/06/20250629.minute.json",
@@ -3260,6 +3440,7 @@
       "sha256": "c05c23a2fb1d6e3dcef77dc416449447e7844ad891d3b3d5aa0490bf3902bbbe",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.998434143518516,
       "files": {
         "frequency": "netztransparenz/2025/06/20250630.frequency.i16",
         "minute": "netztransparenz/2025/06/20250630.minute.json",
@@ -3276,6 +3457,7 @@
       "sha256": "93f240d246cc3e09eba502ac597294496b62f6174e98a5a114bf011e9deed7b5",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00247243055556,
       "files": {
         "frequency": "netztransparenz/2025/07/20250701.frequency.i16",
         "minute": "netztransparenz/2025/07/20250701.minute.json",
@@ -3292,6 +3474,7 @@
       "sha256": "93f240d246cc3e09eba502ac597294496b62f6174e98a5a114bf011e9deed7b5",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.01240284722222,
       "files": {
         "frequency": "netztransparenz/2025/07/20250702.frequency.i16",
         "minute": "netztransparenz/2025/07/20250702.minute.json",
@@ -3308,6 +3491,7 @@
       "sha256": "93f240d246cc3e09eba502ac597294496b62f6174e98a5a114bf011e9deed7b5",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00423121527777,
       "files": {
         "frequency": "netztransparenz/2025/07/20250703.frequency.i16",
         "minute": "netztransparenz/2025/07/20250703.minute.json",
@@ -3324,6 +3508,7 @@
       "sha256": "93f240d246cc3e09eba502ac597294496b62f6174e98a5a114bf011e9deed7b5",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.001466666666666,
       "files": {
         "frequency": "netztransparenz/2025/07/20250704.frequency.i16",
         "minute": "netztransparenz/2025/07/20250704.minute.json",
@@ -3340,6 +3525,7 @@
       "sha256": "93f240d246cc3e09eba502ac597294496b62f6174e98a5a114bf011e9deed7b5",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00303658564815,
       "files": {
         "frequency": "netztransparenz/2025/07/20250705.frequency.i16",
         "minute": "netztransparenz/2025/07/20250705.minute.json",
@@ -3356,6 +3542,7 @@
       "sha256": "93f240d246cc3e09eba502ac597294496b62f6174e98a5a114bf011e9deed7b5",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.999136388888886,
       "files": {
         "frequency": "netztransparenz/2025/07/20250706.frequency.i16",
         "minute": "netztransparenz/2025/07/20250706.minute.json",
@@ -3372,6 +3559,7 @@
       "sha256": "93f240d246cc3e09eba502ac597294496b62f6174e98a5a114bf011e9deed7b5",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.003039004629635,
       "files": {
         "frequency": "netztransparenz/2025/07/20250707.frequency.i16",
         "minute": "netztransparenz/2025/07/20250707.minute.json",
@@ -3388,6 +3576,7 @@
       "sha256": "93f240d246cc3e09eba502ac597294496b62f6174e98a5a114bf011e9deed7b5",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99873240740741,
       "files": {
         "frequency": "netztransparenz/2025/07/20250708.frequency.i16",
         "minute": "netztransparenz/2025/07/20250708.minute.json",
@@ -3404,6 +3593,7 @@
       "sha256": "93f240d246cc3e09eba502ac597294496b62f6174e98a5a114bf011e9deed7b5",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00225157407408,
       "files": {
         "frequency": "netztransparenz/2025/07/20250709.frequency.i16",
         "minute": "netztransparenz/2025/07/20250709.minute.json",
@@ -3420,6 +3610,7 @@
       "sha256": "93f240d246cc3e09eba502ac597294496b62f6174e98a5a114bf011e9deed7b5",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.003367777777775,
       "files": {
         "frequency": "netztransparenz/2025/07/20250710.frequency.i16",
         "minute": "netztransparenz/2025/07/20250710.minute.json",
@@ -3436,6 +3627,7 @@
       "sha256": "93f240d246cc3e09eba502ac597294496b62f6174e98a5a114bf011e9deed7b5",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00162048611111,
       "files": {
         "frequency": "netztransparenz/2025/07/20250711.frequency.i16",
         "minute": "netztransparenz/2025/07/20250711.minute.json",
@@ -3452,6 +3644,7 @@
       "sha256": "93f240d246cc3e09eba502ac597294496b62f6174e98a5a114bf011e9deed7b5",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00139847222222,
       "files": {
         "frequency": "netztransparenz/2025/07/20250712.frequency.i16",
         "minute": "netztransparenz/2025/07/20250712.minute.json",
@@ -3468,6 +3661,7 @@
       "sha256": "93f240d246cc3e09eba502ac597294496b62f6174e98a5a114bf011e9deed7b5",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.0028294212963,
       "files": {
         "frequency": "netztransparenz/2025/07/20250713.frequency.i16",
         "minute": "netztransparenz/2025/07/20250713.minute.json",
@@ -3484,6 +3678,7 @@
       "sha256": "93f240d246cc3e09eba502ac597294496b62f6174e98a5a114bf011e9deed7b5",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.999171412037036,
       "files": {
         "frequency": "netztransparenz/2025/07/20250714.frequency.i16",
         "minute": "netztransparenz/2025/07/20250714.minute.json",
@@ -3500,6 +3695,7 @@
       "sha256": "93f240d246cc3e09eba502ac597294496b62f6174e98a5a114bf011e9deed7b5",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.999491956018524,
       "files": {
         "frequency": "netztransparenz/2025/07/20250715.frequency.i16",
         "minute": "netztransparenz/2025/07/20250715.minute.json",
@@ -3516,6 +3712,7 @@
       "sha256": "93f240d246cc3e09eba502ac597294496b62f6174e98a5a114bf011e9deed7b5",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.999824849537035,
       "files": {
         "frequency": "netztransparenz/2025/07/20250716.frequency.i16",
         "minute": "netztransparenz/2025/07/20250716.minute.json",
@@ -3532,6 +3729,7 @@
       "sha256": "93f240d246cc3e09eba502ac597294496b62f6174e98a5a114bf011e9deed7b5",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.995967986111104,
       "files": {
         "frequency": "netztransparenz/2025/07/20250717.frequency.i16",
         "minute": "netztransparenz/2025/07/20250717.minute.json",
@@ -3548,6 +3746,7 @@
       "sha256": "93f240d246cc3e09eba502ac597294496b62f6174e98a5a114bf011e9deed7b5",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00352168981482,
       "files": {
         "frequency": "netztransparenz/2025/07/20250718.frequency.i16",
         "minute": "netztransparenz/2025/07/20250718.minute.json",
@@ -3564,6 +3763,7 @@
       "sha256": "93f240d246cc3e09eba502ac597294496b62f6174e98a5a114bf011e9deed7b5",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.002631678240746,
       "files": {
         "frequency": "netztransparenz/2025/07/20250719.frequency.i16",
         "minute": "netztransparenz/2025/07/20250719.minute.json",
@@ -3580,6 +3780,7 @@
       "sha256": "93f240d246cc3e09eba502ac597294496b62f6174e98a5a114bf011e9deed7b5",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.001387870370365,
       "files": {
         "frequency": "netztransparenz/2025/07/20250720.frequency.i16",
         "minute": "netztransparenz/2025/07/20250720.minute.json",
@@ -3596,6 +3797,7 @@
       "sha256": "93f240d246cc3e09eba502ac597294496b62f6174e98a5a114bf011e9deed7b5",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99825355324074,
       "files": {
         "frequency": "netztransparenz/2025/07/20250721.frequency.i16",
         "minute": "netztransparenz/2025/07/20250721.minute.json",
@@ -3612,6 +3814,7 @@
       "sha256": "93f240d246cc3e09eba502ac597294496b62f6174e98a5a114bf011e9deed7b5",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.994842187500005,
       "files": {
         "frequency": "netztransparenz/2025/07/20250722.frequency.i16",
         "minute": "netztransparenz/2025/07/20250722.minute.json",
@@ -3628,6 +3831,7 @@
       "sha256": "93f240d246cc3e09eba502ac597294496b62f6174e98a5a114bf011e9deed7b5",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99769663194444,
       "files": {
         "frequency": "netztransparenz/2025/07/20250723.frequency.i16",
         "minute": "netztransparenz/2025/07/20250723.minute.json",
@@ -3644,6 +3848,7 @@
       "sha256": "93f240d246cc3e09eba502ac597294496b62f6174e98a5a114bf011e9deed7b5",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00522248842593,
       "files": {
         "frequency": "netztransparenz/2025/07/20250724.frequency.i16",
         "minute": "netztransparenz/2025/07/20250724.minute.json",
@@ -3660,6 +3865,7 @@
       "sha256": "93f240d246cc3e09eba502ac597294496b62f6174e98a5a114bf011e9deed7b5",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00719349537037,
       "files": {
         "frequency": "netztransparenz/2025/07/20250725.frequency.i16",
         "minute": "netztransparenz/2025/07/20250725.minute.json",
@@ -3676,6 +3882,7 @@
       "sha256": "93f240d246cc3e09eba502ac597294496b62f6174e98a5a114bf011e9deed7b5",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99992320601852,
       "files": {
         "frequency": "netztransparenz/2025/07/20250726.frequency.i16",
         "minute": "netztransparenz/2025/07/20250726.minute.json",
@@ -3692,6 +3899,7 @@
       "sha256": "93f240d246cc3e09eba502ac597294496b62f6174e98a5a114bf011e9deed7b5",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00110876157407,
       "files": {
         "frequency": "netztransparenz/2025/07/20250727.frequency.i16",
         "minute": "netztransparenz/2025/07/20250727.minute.json",
@@ -3708,6 +3916,7 @@
       "sha256": "93f240d246cc3e09eba502ac597294496b62f6174e98a5a114bf011e9deed7b5",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00328715277777,
       "files": {
         "frequency": "netztransparenz/2025/07/20250728.frequency.i16",
         "minute": "netztransparenz/2025/07/20250728.minute.json",
@@ -3724,6 +3933,7 @@
       "sha256": "93f240d246cc3e09eba502ac597294496b62f6174e98a5a114bf011e9deed7b5",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00001696759259,
       "files": {
         "frequency": "netztransparenz/2025/07/20250729.frequency.i16",
         "minute": "netztransparenz/2025/07/20250729.minute.json",
@@ -3740,6 +3950,7 @@
       "sha256": "93f240d246cc3e09eba502ac597294496b62f6174e98a5a114bf011e9deed7b5",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.001053113425925,
       "files": {
         "frequency": "netztransparenz/2025/07/20250730.frequency.i16",
         "minute": "netztransparenz/2025/07/20250730.minute.json",
@@ -3756,6 +3967,7 @@
       "sha256": "93f240d246cc3e09eba502ac597294496b62f6174e98a5a114bf011e9deed7b5",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99548284722223,
       "files": {
         "frequency": "netztransparenz/2025/07/20250731.frequency.i16",
         "minute": "netztransparenz/2025/07/20250731.minute.json",
@@ -3772,6 +3984,7 @@
       "sha256": "efa3b02c39deea0a1728ad56f1d4a7f6fab07322748d1194ae5d2101b4f77622",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.0105943287037,
       "files": {
         "frequency": "netztransparenz/2025/08/20250801.frequency.i16",
         "minute": "netztransparenz/2025/08/20250801.minute.json",
@@ -3788,6 +4001,7 @@
       "sha256": "efa3b02c39deea0a1728ad56f1d4a7f6fab07322748d1194ae5d2101b4f77622",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.011134687500004,
       "files": {
         "frequency": "netztransparenz/2025/08/20250802.frequency.i16",
         "minute": "netztransparenz/2025/08/20250802.minute.json",
@@ -3804,6 +4018,7 @@
       "sha256": "efa3b02c39deea0a1728ad56f1d4a7f6fab07322748d1194ae5d2101b4f77622",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00236858796296,
       "files": {
         "frequency": "netztransparenz/2025/08/20250803.frequency.i16",
         "minute": "netztransparenz/2025/08/20250803.minute.json",
@@ -3820,6 +4035,7 @@
       "sha256": "efa3b02c39deea0a1728ad56f1d4a7f6fab07322748d1194ae5d2101b4f77622",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00078559027778,
       "files": {
         "frequency": "netztransparenz/2025/08/20250804.frequency.i16",
         "minute": "netztransparenz/2025/08/20250804.minute.json",
@@ -3836,6 +4052,7 @@
       "sha256": "efa3b02c39deea0a1728ad56f1d4a7f6fab07322748d1194ae5d2101b4f77622",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.9988728587963,
       "files": {
         "frequency": "netztransparenz/2025/08/20250805.frequency.i16",
         "minute": "netztransparenz/2025/08/20250805.minute.json",
@@ -3852,6 +4069,7 @@
       "sha256": "efa3b02c39deea0a1728ad56f1d4a7f6fab07322748d1194ae5d2101b4f77622",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.0010703587963,
       "files": {
         "frequency": "netztransparenz/2025/08/20250806.frequency.i16",
         "minute": "netztransparenz/2025/08/20250806.minute.json",
@@ -3868,6 +4086,7 @@
       "sha256": "efa3b02c39deea0a1728ad56f1d4a7f6fab07322748d1194ae5d2101b4f77622",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00105621527778,
       "files": {
         "frequency": "netztransparenz/2025/08/20250807.frequency.i16",
         "minute": "netztransparenz/2025/08/20250807.minute.json",
@@ -3884,6 +4103,7 @@
       "sha256": "efa3b02c39deea0a1728ad56f1d4a7f6fab07322748d1194ae5d2101b4f77622",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.998530636574074,
       "files": {
         "frequency": "netztransparenz/2025/08/20250808.frequency.i16",
         "minute": "netztransparenz/2025/08/20250808.minute.json",
@@ -3900,6 +4120,7 @@
       "sha256": "efa3b02c39deea0a1728ad56f1d4a7f6fab07322748d1194ae5d2101b4f77622",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99957975694444,
       "files": {
         "frequency": "netztransparenz/2025/08/20250809.frequency.i16",
         "minute": "netztransparenz/2025/08/20250809.minute.json",
@@ -3916,6 +4137,7 @@
       "sha256": "efa3b02c39deea0a1728ad56f1d4a7f6fab07322748d1194ae5d2101b4f77622",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00158049768518,
       "files": {
         "frequency": "netztransparenz/2025/08/20250810.frequency.i16",
         "minute": "netztransparenz/2025/08/20250810.minute.json",
@@ -3932,6 +4154,7 @@
       "sha256": "efa3b02c39deea0a1728ad56f1d4a7f6fab07322748d1194ae5d2101b4f77622",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00181799768519,
       "files": {
         "frequency": "netztransparenz/2025/08/20250811.frequency.i16",
         "minute": "netztransparenz/2025/08/20250811.minute.json",
@@ -3948,6 +4171,7 @@
       "sha256": "efa3b02c39deea0a1728ad56f1d4a7f6fab07322748d1194ae5d2101b4f77622",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00017334490741,
       "files": {
         "frequency": "netztransparenz/2025/08/20250812.frequency.i16",
         "minute": "netztransparenz/2025/08/20250812.minute.json",
@@ -3964,6 +4188,7 @@
       "sha256": "efa3b02c39deea0a1728ad56f1d4a7f6fab07322748d1194ae5d2101b4f77622",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.9997384837963,
       "files": {
         "frequency": "netztransparenz/2025/08/20250813.frequency.i16",
         "minute": "netztransparenz/2025/08/20250813.minute.json",
@@ -3980,6 +4205,7 @@
       "sha256": "efa3b02c39deea0a1728ad56f1d4a7f6fab07322748d1194ae5d2101b4f77622",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.0003188425926,
       "files": {
         "frequency": "netztransparenz/2025/08/20250814.frequency.i16",
         "minute": "netztransparenz/2025/08/20250814.minute.json",
@@ -3996,6 +4222,7 @@
       "sha256": "efa3b02c39deea0a1728ad56f1d4a7f6fab07322748d1194ae5d2101b4f77622",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.000605219907406,
       "files": {
         "frequency": "netztransparenz/2025/08/20250815.frequency.i16",
         "minute": "netztransparenz/2025/08/20250815.minute.json",
@@ -4012,6 +4239,7 @@
       "sha256": "efa3b02c39deea0a1728ad56f1d4a7f6fab07322748d1194ae5d2101b4f77622",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.000909594907405,
       "files": {
         "frequency": "netztransparenz/2025/08/20250816.frequency.i16",
         "minute": "netztransparenz/2025/08/20250816.minute.json",
@@ -4028,6 +4256,7 @@
       "sha256": "efa3b02c39deea0a1728ad56f1d4a7f6fab07322748d1194ae5d2101b4f77622",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00498658564815,
       "files": {
         "frequency": "netztransparenz/2025/08/20250817.frequency.i16",
         "minute": "netztransparenz/2025/08/20250817.minute.json",
@@ -4044,6 +4273,7 @@
       "sha256": "efa3b02c39deea0a1728ad56f1d4a7f6fab07322748d1194ae5d2101b4f77622",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00114407407408,
       "files": {
         "frequency": "netztransparenz/2025/08/20250818.frequency.i16",
         "minute": "netztransparenz/2025/08/20250818.minute.json",
@@ -4060,6 +4290,7 @@
       "sha256": "efa3b02c39deea0a1728ad56f1d4a7f6fab07322748d1194ae5d2101b4f77622",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00060483796297,
       "files": {
         "frequency": "netztransparenz/2025/08/20250819.frequency.i16",
         "minute": "netztransparenz/2025/08/20250819.minute.json",
@@ -4076,6 +4307,7 @@
       "sha256": "efa3b02c39deea0a1728ad56f1d4a7f6fab07322748d1194ae5d2101b4f77622",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00214017361112,
       "files": {
         "frequency": "netztransparenz/2025/08/20250820.frequency.i16",
         "minute": "netztransparenz/2025/08/20250820.minute.json",
@@ -4092,6 +4324,7 @@
       "sha256": "efa3b02c39deea0a1728ad56f1d4a7f6fab07322748d1194ae5d2101b4f77622",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.999998344907404,
       "files": {
         "frequency": "netztransparenz/2025/08/20250821.frequency.i16",
         "minute": "netztransparenz/2025/08/20250821.minute.json",
@@ -4108,6 +4341,7 @@
       "sha256": "efa3b02c39deea0a1728ad56f1d4a7f6fab07322748d1194ae5d2101b4f77622",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99980337962963,
       "files": {
         "frequency": "netztransparenz/2025/08/20250822.frequency.i16",
         "minute": "netztransparenz/2025/08/20250822.minute.json",
@@ -4124,6 +4358,7 @@
       "sha256": "efa3b02c39deea0a1728ad56f1d4a7f6fab07322748d1194ae5d2101b4f77622",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.01539429398148,
       "files": {
         "frequency": "netztransparenz/2025/08/20250823.frequency.i16",
         "minute": "netztransparenz/2025/08/20250823.minute.json",
@@ -4140,6 +4375,7 @@
       "sha256": "efa3b02c39deea0a1728ad56f1d4a7f6fab07322748d1194ae5d2101b4f77622",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.01237497685185,
       "files": {
         "frequency": "netztransparenz/2025/08/20250824.frequency.i16",
         "minute": "netztransparenz/2025/08/20250824.minute.json",
@@ -4156,6 +4392,7 @@
       "sha256": "efa3b02c39deea0a1728ad56f1d4a7f6fab07322748d1194ae5d2101b4f77622",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.002468067129634,
       "files": {
         "frequency": "netztransparenz/2025/08/20250825.frequency.i16",
         "minute": "netztransparenz/2025/08/20250825.minute.json",
@@ -4172,6 +4409,7 @@
       "sha256": "efa3b02c39deea0a1728ad56f1d4a7f6fab07322748d1194ae5d2101b4f77622",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99275550925926,
       "files": {
         "frequency": "netztransparenz/2025/08/20250826.frequency.i16",
         "minute": "netztransparenz/2025/08/20250826.minute.json",
@@ -4188,6 +4426,7 @@
       "sha256": "efa3b02c39deea0a1728ad56f1d4a7f6fab07322748d1194ae5d2101b4f77622",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00398851851852,
       "files": {
         "frequency": "netztransparenz/2025/08/20250827.frequency.i16",
         "minute": "netztransparenz/2025/08/20250827.minute.json",
@@ -4204,6 +4443,7 @@
       "sha256": "efa3b02c39deea0a1728ad56f1d4a7f6fab07322748d1194ae5d2101b4f77622",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00105126157408,
       "files": {
         "frequency": "netztransparenz/2025/08/20250828.frequency.i16",
         "minute": "netztransparenz/2025/08/20250828.minute.json",
@@ -4220,6 +4460,7 @@
       "sha256": "efa3b02c39deea0a1728ad56f1d4a7f6fab07322748d1194ae5d2101b4f77622",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.001855729166664,
       "files": {
         "frequency": "netztransparenz/2025/08/20250829.frequency.i16",
         "minute": "netztransparenz/2025/08/20250829.minute.json",
@@ -4236,6 +4477,7 @@
       "sha256": "efa3b02c39deea0a1728ad56f1d4a7f6fab07322748d1194ae5d2101b4f77622",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99919788194444,
       "files": {
         "frequency": "netztransparenz/2025/08/20250830.frequency.i16",
         "minute": "netztransparenz/2025/08/20250830.minute.json",
@@ -4252,6 +4494,7 @@
       "sha256": "efa3b02c39deea0a1728ad56f1d4a7f6fab07322748d1194ae5d2101b4f77622",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.006221921296294,
       "files": {
         "frequency": "netztransparenz/2025/08/20250831.frequency.i16",
         "minute": "netztransparenz/2025/08/20250831.minute.json",
@@ -4268,6 +4511,7 @@
       "sha256": "6082295e9b190907b0af32181d9f3e54ac406ad1c3775d43377c8ce6a126e2eb",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.999785289351856,
       "files": {
         "frequency": "netztransparenz/2025/09/20250901.frequency.i16",
         "minute": "netztransparenz/2025/09/20250901.minute.json",
@@ -4284,6 +4528,7 @@
       "sha256": "6082295e9b190907b0af32181d9f3e54ac406ad1c3775d43377c8ce6a126e2eb",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00462746527778,
       "files": {
         "frequency": "netztransparenz/2025/09/20250902.frequency.i16",
         "minute": "netztransparenz/2025/09/20250902.minute.json",
@@ -4300,6 +4545,7 @@
       "sha256": "6082295e9b190907b0af32181d9f3e54ac406ad1c3775d43377c8ce6a126e2eb",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.001985833333336,
       "files": {
         "frequency": "netztransparenz/2025/09/20250903.frequency.i16",
         "minute": "netztransparenz/2025/09/20250903.minute.json",
@@ -4316,6 +4562,7 @@
       "sha256": "6082295e9b190907b0af32181d9f3e54ac406ad1c3775d43377c8ce6a126e2eb",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00094060185185,
       "files": {
         "frequency": "netztransparenz/2025/09/20250904.frequency.i16",
         "minute": "netztransparenz/2025/09/20250904.minute.json",
@@ -4332,6 +4579,7 @@
       "sha256": "6082295e9b190907b0af32181d9f3e54ac406ad1c3775d43377c8ce6a126e2eb",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.9991440625,
       "files": {
         "frequency": "netztransparenz/2025/09/20250905.frequency.i16",
         "minute": "netztransparenz/2025/09/20250905.minute.json",
@@ -4348,6 +4596,7 @@
       "sha256": "6082295e9b190907b0af32181d9f3e54ac406ad1c3775d43377c8ce6a126e2eb",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00208350694444,
       "files": {
         "frequency": "netztransparenz/2025/09/20250906.frequency.i16",
         "minute": "netztransparenz/2025/09/20250906.minute.json",
@@ -4364,6 +4613,7 @@
       "sha256": "6082295e9b190907b0af32181d9f3e54ac406ad1c3775d43377c8ce6a126e2eb",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00042540509259,
       "files": {
         "frequency": "netztransparenz/2025/09/20250907.frequency.i16",
         "minute": "netztransparenz/2025/09/20250907.minute.json",
@@ -4380,6 +4630,7 @@
       "sha256": "6082295e9b190907b0af32181d9f3e54ac406ad1c3775d43377c8ce6a126e2eb",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00016173611112,
       "files": {
         "frequency": "netztransparenz/2025/09/20250908.frequency.i16",
         "minute": "netztransparenz/2025/09/20250908.minute.json",
@@ -4396,6 +4647,7 @@
       "sha256": "6082295e9b190907b0af32181d9f3e54ac406ad1c3775d43377c8ce6a126e2eb",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00116547453703,
       "files": {
         "frequency": "netztransparenz/2025/09/20250909.frequency.i16",
         "minute": "netztransparenz/2025/09/20250909.minute.json",
@@ -4412,6 +4664,7 @@
       "sha256": "6082295e9b190907b0af32181d9f3e54ac406ad1c3775d43377c8ce6a126e2eb",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.000876319444444,
       "files": {
         "frequency": "netztransparenz/2025/09/20250910.frequency.i16",
         "minute": "netztransparenz/2025/09/20250910.minute.json",
@@ -4428,6 +4681,7 @@
       "sha256": "6082295e9b190907b0af32181d9f3e54ac406ad1c3775d43377c8ce6a126e2eb",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99981761574074,
       "files": {
         "frequency": "netztransparenz/2025/09/20250911.frequency.i16",
         "minute": "netztransparenz/2025/09/20250911.minute.json",
@@ -4444,6 +4698,7 @@
       "sha256": "6082295e9b190907b0af32181d9f3e54ac406ad1c3775d43377c8ce6a126e2eb",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00106881944444,
       "files": {
         "frequency": "netztransparenz/2025/09/20250912.frequency.i16",
         "minute": "netztransparenz/2025/09/20250912.minute.json",
@@ -4460,6 +4715,7 @@
       "sha256": "6082295e9b190907b0af32181d9f3e54ac406ad1c3775d43377c8ce6a126e2eb",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99998168981481,
       "files": {
         "frequency": "netztransparenz/2025/09/20250913.frequency.i16",
         "minute": "netztransparenz/2025/09/20250913.minute.json",
@@ -4476,6 +4732,7 @@
       "sha256": "6082295e9b190907b0af32181d9f3e54ac406ad1c3775d43377c8ce6a126e2eb",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.0001504050926,
       "files": {
         "frequency": "netztransparenz/2025/09/20250914.frequency.i16",
         "minute": "netztransparenz/2025/09/20250914.minute.json",
@@ -4492,6 +4749,7 @@
       "sha256": "6082295e9b190907b0af32181d9f3e54ac406ad1c3775d43377c8ce6a126e2eb",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00008108796296,
       "files": {
         "frequency": "netztransparenz/2025/09/20250915.frequency.i16",
         "minute": "netztransparenz/2025/09/20250915.minute.json",
@@ -4508,6 +4766,7 @@
       "sha256": "6082295e9b190907b0af32181d9f3e54ac406ad1c3775d43377c8ce6a126e2eb",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.001149525462964,
       "files": {
         "frequency": "netztransparenz/2025/09/20250916.frequency.i16",
         "minute": "netztransparenz/2025/09/20250916.minute.json",
@@ -4524,6 +4783,7 @@
       "sha256": "6082295e9b190907b0af32181d9f3e54ac406ad1c3775d43377c8ce6a126e2eb",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00467430555556,
       "files": {
         "frequency": "netztransparenz/2025/09/20250917.frequency.i16",
         "minute": "netztransparenz/2025/09/20250917.minute.json",
@@ -4540,6 +4800,7 @@
       "sha256": "6082295e9b190907b0af32181d9f3e54ac406ad1c3775d43377c8ce6a126e2eb",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.002626111111105,
       "files": {
         "frequency": "netztransparenz/2025/09/20250918.frequency.i16",
         "minute": "netztransparenz/2025/09/20250918.minute.json",
@@ -4556,6 +4817,7 @@
       "sha256": "6082295e9b190907b0af32181d9f3e54ac406ad1c3775d43377c8ce6a126e2eb",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.003046886574076,
       "files": {
         "frequency": "netztransparenz/2025/09/20250919.frequency.i16",
         "minute": "netztransparenz/2025/09/20250919.minute.json",
@@ -4572,6 +4834,7 @@
       "sha256": "6082295e9b190907b0af32181d9f3e54ac406ad1c3775d43377c8ce6a126e2eb",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00156,
       "files": {
         "frequency": "netztransparenz/2025/09/20250920.frequency.i16",
         "minute": "netztransparenz/2025/09/20250920.minute.json",
@@ -4588,6 +4851,7 @@
       "sha256": "6082295e9b190907b0af32181d9f3e54ac406ad1c3775d43377c8ce6a126e2eb",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00581914351852,
       "files": {
         "frequency": "netztransparenz/2025/09/20250921.frequency.i16",
         "minute": "netztransparenz/2025/09/20250921.minute.json",
@@ -4604,6 +4868,7 @@
       "sha256": "6082295e9b190907b0af32181d9f3e54ac406ad1c3775d43377c8ce6a126e2eb",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99076233796297,
       "files": {
         "frequency": "netztransparenz/2025/09/20250922.frequency.i16",
         "minute": "netztransparenz/2025/09/20250922.minute.json",
@@ -4620,6 +4885,7 @@
       "sha256": "6082295e9b190907b0af32181d9f3e54ac406ad1c3775d43377c8ce6a126e2eb",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99926710648148,
       "files": {
         "frequency": "netztransparenz/2025/09/20250923.frequency.i16",
         "minute": "netztransparenz/2025/09/20250923.minute.json",
@@ -4636,6 +4902,7 @@
       "sha256": "6082295e9b190907b0af32181d9f3e54ac406ad1c3775d43377c8ce6a126e2eb",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.999425717592594,
       "files": {
         "frequency": "netztransparenz/2025/09/20250924.frequency.i16",
         "minute": "netztransparenz/2025/09/20250924.minute.json",
@@ -4652,6 +4919,7 @@
       "sha256": "6082295e9b190907b0af32181d9f3e54ac406ad1c3775d43377c8ce6a126e2eb",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99780998842592,
       "files": {
         "frequency": "netztransparenz/2025/09/20250925.frequency.i16",
         "minute": "netztransparenz/2025/09/20250925.minute.json",
@@ -4668,6 +4936,7 @@
       "sha256": "6082295e9b190907b0af32181d9f3e54ac406ad1c3775d43377c8ce6a126e2eb",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99854560185185,
       "files": {
         "frequency": "netztransparenz/2025/09/20250926.frequency.i16",
         "minute": "netztransparenz/2025/09/20250926.minute.json",
@@ -4684,6 +4953,7 @@
       "sha256": "6082295e9b190907b0af32181d9f3e54ac406ad1c3775d43377c8ce6a126e2eb",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.000398125000004,
       "files": {
         "frequency": "netztransparenz/2025/09/20250927.frequency.i16",
         "minute": "netztransparenz/2025/09/20250927.minute.json",
@@ -4700,6 +4970,7 @@
       "sha256": "6082295e9b190907b0af32181d9f3e54ac406ad1c3775d43377c8ce6a126e2eb",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99853157407407,
       "files": {
         "frequency": "netztransparenz/2025/09/20250928.frequency.i16",
         "minute": "netztransparenz/2025/09/20250928.minute.json",
@@ -4716,6 +4987,7 @@
       "sha256": "6082295e9b190907b0af32181d9f3e54ac406ad1c3775d43377c8ce6a126e2eb",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.997915509259265,
       "files": {
         "frequency": "netztransparenz/2025/09/20250929.frequency.i16",
         "minute": "netztransparenz/2025/09/20250929.minute.json",
@@ -4732,6 +5004,7 @@
       "sha256": "6082295e9b190907b0af32181d9f3e54ac406ad1c3775d43377c8ce6a126e2eb",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99765,
       "files": {
         "frequency": "netztransparenz/2025/09/20250930.frequency.i16",
         "minute": "netztransparenz/2025/09/20250930.minute.json",
@@ -4748,6 +5021,7 @@
       "sha256": "667d39fabf70f293d8fcab02dd4e9b5c1813f5582fa07655cd112f7b990f51af",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00840782407407,
       "files": {
         "frequency": "netztransparenz/2025/10/20251001.frequency.i16",
         "minute": "netztransparenz/2025/10/20251001.minute.json",
@@ -4764,6 +5038,7 @@
       "sha256": "667d39fabf70f293d8fcab02dd4e9b5c1813f5582fa07655cd112f7b990f51af",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00561912037037,
       "files": {
         "frequency": "netztransparenz/2025/10/20251002.frequency.i16",
         "minute": "netztransparenz/2025/10/20251002.minute.json",
@@ -4780,6 +5055,7 @@
       "sha256": "667d39fabf70f293d8fcab02dd4e9b5c1813f5582fa07655cd112f7b990f51af",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.996739050925925,
       "files": {
         "frequency": "netztransparenz/2025/10/20251003.frequency.i16",
         "minute": "netztransparenz/2025/10/20251003.minute.json",
@@ -4796,6 +5072,7 @@
       "sha256": "667d39fabf70f293d8fcab02dd4e9b5c1813f5582fa07655cd112f7b990f51af",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.998098506944444,
       "files": {
         "frequency": "netztransparenz/2025/10/20251004.frequency.i16",
         "minute": "netztransparenz/2025/10/20251004.minute.json",
@@ -4812,6 +5089,7 @@
       "sha256": "667d39fabf70f293d8fcab02dd4e9b5c1813f5582fa07655cd112f7b990f51af",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99745951388889,
       "files": {
         "frequency": "netztransparenz/2025/10/20251005.frequency.i16",
         "minute": "netztransparenz/2025/10/20251005.minute.json",
@@ -4828,6 +5106,7 @@
       "sha256": "667d39fabf70f293d8fcab02dd4e9b5c1813f5582fa07655cd112f7b990f51af",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.995115266203705,
       "files": {
         "frequency": "netztransparenz/2025/10/20251006.frequency.i16",
         "minute": "netztransparenz/2025/10/20251006.minute.json",
@@ -4844,6 +5123,7 @@
       "sha256": "667d39fabf70f293d8fcab02dd4e9b5c1813f5582fa07655cd112f7b990f51af",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00561590277778,
       "files": {
         "frequency": "netztransparenz/2025/10/20251007.frequency.i16",
         "minute": "netztransparenz/2025/10/20251007.minute.json",
@@ -4860,6 +5140,7 @@
       "sha256": "667d39fabf70f293d8fcab02dd4e9b5c1813f5582fa07655cd112f7b990f51af",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00729539351852,
       "files": {
         "frequency": "netztransparenz/2025/10/20251008.frequency.i16",
         "minute": "netztransparenz/2025/10/20251008.minute.json",
@@ -4876,6 +5157,7 @@
       "sha256": "667d39fabf70f293d8fcab02dd4e9b5c1813f5582fa07655cd112f7b990f51af",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.01089918981482,
       "files": {
         "frequency": "netztransparenz/2025/10/20251009.frequency.i16",
         "minute": "netztransparenz/2025/10/20251009.minute.json",
@@ -4892,6 +5174,7 @@
       "sha256": "667d39fabf70f293d8fcab02dd4e9b5c1813f5582fa07655cd112f7b990f51af",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.998726724537036,
       "files": {
         "frequency": "netztransparenz/2025/10/20251010.frequency.i16",
         "minute": "netztransparenz/2025/10/20251010.minute.json",
@@ -4908,6 +5191,7 @@
       "sha256": "667d39fabf70f293d8fcab02dd4e9b5c1813f5582fa07655cd112f7b990f51af",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99885736111111,
       "files": {
         "frequency": "netztransparenz/2025/10/20251011.frequency.i16",
         "minute": "netztransparenz/2025/10/20251011.minute.json",
@@ -4924,6 +5208,7 @@
       "sha256": "667d39fabf70f293d8fcab02dd4e9b5c1813f5582fa07655cd112f7b990f51af",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.998244479166665,
       "files": {
         "frequency": "netztransparenz/2025/10/20251012.frequency.i16",
         "minute": "netztransparenz/2025/10/20251012.minute.json",
@@ -4940,6 +5225,7 @@
       "sha256": "667d39fabf70f293d8fcab02dd4e9b5c1813f5582fa07655cd112f7b990f51af",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.997265590277784,
       "files": {
         "frequency": "netztransparenz/2025/10/20251013.frequency.i16",
         "minute": "netztransparenz/2025/10/20251013.minute.json",
@@ -4956,6 +5242,7 @@
       "sha256": "667d39fabf70f293d8fcab02dd4e9b5c1813f5582fa07655cd112f7b990f51af",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99622113425926,
       "files": {
         "frequency": "netztransparenz/2025/10/20251014.frequency.i16",
         "minute": "netztransparenz/2025/10/20251014.minute.json",
@@ -4972,6 +5259,7 @@
       "sha256": "667d39fabf70f293d8fcab02dd4e9b5c1813f5582fa07655cd112f7b990f51af",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00757402777777,
       "files": {
         "frequency": "netztransparenz/2025/10/20251015.frequency.i16",
         "minute": "netztransparenz/2025/10/20251015.minute.json",
@@ -4988,6 +5276,7 @@
       "sha256": "667d39fabf70f293d8fcab02dd4e9b5c1813f5582fa07655cd112f7b990f51af",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00553900462963,
       "files": {
         "frequency": "netztransparenz/2025/10/20251016.frequency.i16",
         "minute": "netztransparenz/2025/10/20251016.minute.json",
@@ -5004,6 +5293,7 @@
       "sha256": "667d39fabf70f293d8fcab02dd4e9b5c1813f5582fa07655cd112f7b990f51af",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99831747685185,
       "files": {
         "frequency": "netztransparenz/2025/10/20251017.frequency.i16",
         "minute": "netztransparenz/2025/10/20251017.minute.json",
@@ -5020,6 +5310,7 @@
       "sha256": "667d39fabf70f293d8fcab02dd4e9b5c1813f5582fa07655cd112f7b990f51af",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.997931180555554,
       "files": {
         "frequency": "netztransparenz/2025/10/20251018.frequency.i16",
         "minute": "netztransparenz/2025/10/20251018.minute.json",
@@ -5036,6 +5327,7 @@
       "sha256": "667d39fabf70f293d8fcab02dd4e9b5c1813f5582fa07655cd112f7b990f51af",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00010210648148,
       "files": {
         "frequency": "netztransparenz/2025/10/20251019.frequency.i16",
         "minute": "netztransparenz/2025/10/20251019.minute.json",
@@ -5052,6 +5344,7 @@
       "sha256": "667d39fabf70f293d8fcab02dd4e9b5c1813f5582fa07655cd112f7b990f51af",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99797194444444,
       "files": {
         "frequency": "netztransparenz/2025/10/20251020.frequency.i16",
         "minute": "netztransparenz/2025/10/20251020.minute.json",
@@ -5068,6 +5361,7 @@
       "sha256": "667d39fabf70f293d8fcab02dd4e9b5c1813f5582fa07655cd112f7b990f51af",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00547208333333,
       "files": {
         "frequency": "netztransparenz/2025/10/20251021.frequency.i16",
         "minute": "netztransparenz/2025/10/20251021.minute.json",
@@ -5084,6 +5378,7 @@
       "sha256": "667d39fabf70f293d8fcab02dd4e9b5c1813f5582fa07655cd112f7b990f51af",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00845173611112,
       "files": {
         "frequency": "netztransparenz/2025/10/20251022.frequency.i16",
         "minute": "netztransparenz/2025/10/20251022.minute.json",
@@ -5100,6 +5395,7 @@
       "sha256": "667d39fabf70f293d8fcab02dd4e9b5c1813f5582fa07655cd112f7b990f51af",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99744471064815,
       "files": {
         "frequency": "netztransparenz/2025/10/20251023.frequency.i16",
         "minute": "netztransparenz/2025/10/20251023.minute.json",
@@ -5116,6 +5412,7 @@
       "sha256": "667d39fabf70f293d8fcab02dd4e9b5c1813f5582fa07655cd112f7b990f51af",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.007397060185184,
       "files": {
         "frequency": "netztransparenz/2025/10/20251024.frequency.i16",
         "minute": "netztransparenz/2025/10/20251024.minute.json",
@@ -5132,6 +5429,7 @@
       "sha256": "667d39fabf70f293d8fcab02dd4e9b5c1813f5582fa07655cd112f7b990f51af",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99966653935186,
       "files": {
         "frequency": "netztransparenz/2025/10/20251025.frequency.i16",
         "minute": "netztransparenz/2025/10/20251025.minute.json",
@@ -5148,6 +5446,7 @@
       "sha256": "667d39fabf70f293d8fcab02dd4e9b5c1813f5582fa07655cd112f7b990f51af",
       "expectedSamples": 90000,
       "validSamples": 90000,
+      "averageHz": 49.99897508888889,
       "files": {
         "frequency": "netztransparenz/2025/10/20251026.frequency.i16",
         "minute": "netztransparenz/2025/10/20251026.minute.json",
@@ -5164,6 +5463,7 @@
       "sha256": "667d39fabf70f293d8fcab02dd4e9b5c1813f5582fa07655cd112f7b990f51af",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.999762974537035,
       "files": {
         "frequency": "netztransparenz/2025/10/20251027.frequency.i16",
         "minute": "netztransparenz/2025/10/20251027.minute.json",
@@ -5180,6 +5480,7 @@
       "sha256": "667d39fabf70f293d8fcab02dd4e9b5c1813f5582fa07655cd112f7b990f51af",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00036280092593,
       "files": {
         "frequency": "netztransparenz/2025/10/20251028.frequency.i16",
         "minute": "netztransparenz/2025/10/20251028.minute.json",
@@ -5196,6 +5497,7 @@
       "sha256": "667d39fabf70f293d8fcab02dd4e9b5c1813f5582fa07655cd112f7b990f51af",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.996933356481485,
       "files": {
         "frequency": "netztransparenz/2025/10/20251029.frequency.i16",
         "minute": "netztransparenz/2025/10/20251029.minute.json",
@@ -5212,6 +5514,7 @@
       "sha256": "667d39fabf70f293d8fcab02dd4e9b5c1813f5582fa07655cd112f7b990f51af",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.998075532407405,
       "files": {
         "frequency": "netztransparenz/2025/10/20251030.frequency.i16",
         "minute": "netztransparenz/2025/10/20251030.minute.json",
@@ -5228,6 +5531,7 @@
       "sha256": "667d39fabf70f293d8fcab02dd4e9b5c1813f5582fa07655cd112f7b990f51af",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99851996527778,
       "files": {
         "frequency": "netztransparenz/2025/10/20251031.frequency.i16",
         "minute": "netztransparenz/2025/10/20251031.minute.json",
@@ -5244,6 +5548,7 @@
       "sha256": "8aa88915bd9083914bdae7e5ca687eb58b85f173150d91b809c62794c3a64e58",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00980019675926,
       "files": {
         "frequency": "netztransparenz/2025/11/20251101.frequency.i16",
         "minute": "netztransparenz/2025/11/20251101.minute.json",
@@ -5260,6 +5565,7 @@
       "sha256": "8aa88915bd9083914bdae7e5ca687eb58b85f173150d91b809c62794c3a64e58",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.007086192129634,
       "files": {
         "frequency": "netztransparenz/2025/11/20251102.frequency.i16",
         "minute": "netztransparenz/2025/11/20251102.minute.json",
@@ -5276,6 +5582,7 @@
       "sha256": "8aa88915bd9083914bdae7e5ca687eb58b85f173150d91b809c62794c3a64e58",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00232729166667,
       "files": {
         "frequency": "netztransparenz/2025/11/20251103.frequency.i16",
         "minute": "netztransparenz/2025/11/20251103.minute.json",
@@ -5292,6 +5599,7 @@
       "sha256": "8aa88915bd9083914bdae7e5ca687eb58b85f173150d91b809c62794c3a64e58",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99672730324074,
       "files": {
         "frequency": "netztransparenz/2025/11/20251104.frequency.i16",
         "minute": "netztransparenz/2025/11/20251104.minute.json",
@@ -5308,6 +5616,7 @@
       "sha256": "8aa88915bd9083914bdae7e5ca687eb58b85f173150d91b809c62794c3a64e58",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99832628472222,
       "files": {
         "frequency": "netztransparenz/2025/11/20251105.frequency.i16",
         "minute": "netztransparenz/2025/11/20251105.minute.json",
@@ -5324,6 +5633,7 @@
       "sha256": "8aa88915bd9083914bdae7e5ca687eb58b85f173150d91b809c62794c3a64e58",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99541217592592,
       "files": {
         "frequency": "netztransparenz/2025/11/20251106.frequency.i16",
         "minute": "netztransparenz/2025/11/20251106.minute.json",
@@ -5340,6 +5650,7 @@
       "sha256": "8aa88915bd9083914bdae7e5ca687eb58b85f173150d91b809c62794c3a64e58",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00334103009259,
       "files": {
         "frequency": "netztransparenz/2025/11/20251107.frequency.i16",
         "minute": "netztransparenz/2025/11/20251107.minute.json",
@@ -5356,6 +5667,7 @@
       "sha256": "8aa88915bd9083914bdae7e5ca687eb58b85f173150d91b809c62794c3a64e58",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.01169336805555,
       "files": {
         "frequency": "netztransparenz/2025/11/20251108.frequency.i16",
         "minute": "netztransparenz/2025/11/20251108.minute.json",
@@ -5372,6 +5684,7 @@
       "sha256": "8aa88915bd9083914bdae7e5ca687eb58b85f173150d91b809c62794c3a64e58",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00031438657407,
       "files": {
         "frequency": "netztransparenz/2025/11/20251109.frequency.i16",
         "minute": "netztransparenz/2025/11/20251109.minute.json",
@@ -5388,6 +5701,7 @@
       "sha256": "8aa88915bd9083914bdae7e5ca687eb58b85f173150d91b809c62794c3a64e58",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.0000740162037,
       "files": {
         "frequency": "netztransparenz/2025/11/20251110.frequency.i16",
         "minute": "netztransparenz/2025/11/20251110.minute.json",
@@ -5404,6 +5718,7 @@
       "sha256": "8aa88915bd9083914bdae7e5ca687eb58b85f173150d91b809c62794c3a64e58",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.998806527777774,
       "files": {
         "frequency": "netztransparenz/2025/11/20251111.frequency.i16",
         "minute": "netztransparenz/2025/11/20251111.minute.json",
@@ -5420,6 +5735,7 @@
       "sha256": "8aa88915bd9083914bdae7e5ca687eb58b85f173150d91b809c62794c3a64e58",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.995572905092594,
       "files": {
         "frequency": "netztransparenz/2025/11/20251112.frequency.i16",
         "minute": "netztransparenz/2025/11/20251112.minute.json",
@@ -5436,6 +5752,7 @@
       "sha256": "8aa88915bd9083914bdae7e5ca687eb58b85f173150d91b809c62794c3a64e58",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99713096064815,
       "files": {
         "frequency": "netztransparenz/2025/11/20251113.frequency.i16",
         "minute": "netztransparenz/2025/11/20251113.minute.json",
@@ -5452,6 +5769,7 @@
       "sha256": "8aa88915bd9083914bdae7e5ca687eb58b85f173150d91b809c62794c3a64e58",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00554520833333,
       "files": {
         "frequency": "netztransparenz/2025/11/20251114.frequency.i16",
         "minute": "netztransparenz/2025/11/20251114.minute.json",
@@ -5468,6 +5786,7 @@
       "sha256": "8aa88915bd9083914bdae7e5ca687eb58b85f173150d91b809c62794c3a64e58",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.006249652777775,
       "files": {
         "frequency": "netztransparenz/2025/11/20251115.frequency.i16",
         "minute": "netztransparenz/2025/11/20251115.minute.json",
@@ -5484,6 +5803,7 @@
       "sha256": "8aa88915bd9083914bdae7e5ca687eb58b85f173150d91b809c62794c3a64e58",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.995929502314816,
       "files": {
         "frequency": "netztransparenz/2025/11/20251116.frequency.i16",
         "minute": "netztransparenz/2025/11/20251116.minute.json",
@@ -5500,6 +5820,7 @@
       "sha256": "8aa88915bd9083914bdae7e5ca687eb58b85f173150d91b809c62794c3a64e58",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99733849537037,
       "files": {
         "frequency": "netztransparenz/2025/11/20251117.frequency.i16",
         "minute": "netztransparenz/2025/11/20251117.minute.json",
@@ -5516,6 +5837,7 @@
       "sha256": "8aa88915bd9083914bdae7e5ca687eb58b85f173150d91b809c62794c3a64e58",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00979273148148,
       "files": {
         "frequency": "netztransparenz/2025/11/20251118.frequency.i16",
         "minute": "netztransparenz/2025/11/20251118.minute.json",
@@ -5532,6 +5854,7 @@
       "sha256": "8aa88915bd9083914bdae7e5ca687eb58b85f173150d91b809c62794c3a64e58",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00356324074074,
       "files": {
         "frequency": "netztransparenz/2025/11/20251119.frequency.i16",
         "minute": "netztransparenz/2025/11/20251119.minute.json",
@@ -5548,6 +5871,7 @@
       "sha256": "8aa88915bd9083914bdae7e5ca687eb58b85f173150d91b809c62794c3a64e58",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99921101851852,
       "files": {
         "frequency": "netztransparenz/2025/11/20251120.frequency.i16",
         "minute": "netztransparenz/2025/11/20251120.minute.json",
@@ -5564,6 +5888,7 @@
       "sha256": "8aa88915bd9083914bdae7e5ca687eb58b85f173150d91b809c62794c3a64e58",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.998285717592594,
       "files": {
         "frequency": "netztransparenz/2025/11/20251121.frequency.i16",
         "minute": "netztransparenz/2025/11/20251121.minute.json",
@@ -5580,6 +5905,7 @@
       "sha256": "8aa88915bd9083914bdae7e5ca687eb58b85f173150d91b809c62794c3a64e58",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.996781192129625,
       "files": {
         "frequency": "netztransparenz/2025/11/20251122.frequency.i16",
         "minute": "netztransparenz/2025/11/20251122.minute.json",
@@ -5596,6 +5922,7 @@
       "sha256": "8aa88915bd9083914bdae7e5ca687eb58b85f173150d91b809c62794c3a64e58",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00399988425926,
       "files": {
         "frequency": "netztransparenz/2025/11/20251123.frequency.i16",
         "minute": "netztransparenz/2025/11/20251123.minute.json",
@@ -5612,6 +5939,7 @@
       "sha256": "8aa88915bd9083914bdae7e5ca687eb58b85f173150d91b809c62794c3a64e58",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00775501157407,
       "files": {
         "frequency": "netztransparenz/2025/11/20251124.frequency.i16",
         "minute": "netztransparenz/2025/11/20251124.minute.json",
@@ -5628,6 +5956,7 @@
       "sha256": "8aa88915bd9083914bdae7e5ca687eb58b85f173150d91b809c62794c3a64e58",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99731609953703,
       "files": {
         "frequency": "netztransparenz/2025/11/20251125.frequency.i16",
         "minute": "netztransparenz/2025/11/20251125.minute.json",
@@ -5644,6 +5973,7 @@
       "sha256": "8aa88915bd9083914bdae7e5ca687eb58b85f173150d91b809c62794c3a64e58",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.998273078703704,
       "files": {
         "frequency": "netztransparenz/2025/11/20251126.frequency.i16",
         "minute": "netztransparenz/2025/11/20251126.minute.json",
@@ -5660,6 +5990,7 @@
       "sha256": "8aa88915bd9083914bdae7e5ca687eb58b85f173150d91b809c62794c3a64e58",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99801759259259,
       "files": {
         "frequency": "netztransparenz/2025/11/20251127.frequency.i16",
         "minute": "netztransparenz/2025/11/20251127.minute.json",
@@ -5676,6 +6007,7 @@
       "sha256": "8aa88915bd9083914bdae7e5ca687eb58b85f173150d91b809c62794c3a64e58",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00821116898148,
       "files": {
         "frequency": "netztransparenz/2025/11/20251128.frequency.i16",
         "minute": "netztransparenz/2025/11/20251128.minute.json",
@@ -5692,6 +6024,7 @@
       "sha256": "8aa88915bd9083914bdae7e5ca687eb58b85f173150d91b809c62794c3a64e58",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00649269675925,
       "files": {
         "frequency": "netztransparenz/2025/11/20251129.frequency.i16",
         "minute": "netztransparenz/2025/11/20251129.minute.json",
@@ -5708,6 +6041,7 @@
       "sha256": "8aa88915bd9083914bdae7e5ca687eb58b85f173150d91b809c62794c3a64e58",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99879376157408,
       "files": {
         "frequency": "netztransparenz/2025/11/20251130.frequency.i16",
         "minute": "netztransparenz/2025/11/20251130.minute.json",
@@ -5724,6 +6058,7 @@
       "sha256": "365cda98d2fea849a41501073520118bb72182291fdd1ca011140b1b5ea95a4f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99848229166667,
       "files": {
         "frequency": "netztransparenz/2025/12/20251201.frequency.i16",
         "minute": "netztransparenz/2025/12/20251201.minute.json",
@@ -5740,6 +6075,7 @@
       "sha256": "365cda98d2fea849a41501073520118bb72182291fdd1ca011140b1b5ea95a4f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.9936459375,
       "files": {
         "frequency": "netztransparenz/2025/12/20251202.frequency.i16",
         "minute": "netztransparenz/2025/12/20251202.minute.json",
@@ -5756,6 +6092,7 @@
       "sha256": "365cda98d2fea849a41501073520118bb72182291fdd1ca011140b1b5ea95a4f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00622515046297,
       "files": {
         "frequency": "netztransparenz/2025/12/20251203.frequency.i16",
         "minute": "netztransparenz/2025/12/20251203.minute.json",
@@ -5772,6 +6109,7 @@
       "sha256": "365cda98d2fea849a41501073520118bb72182291fdd1ca011140b1b5ea95a4f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00857001157407,
       "files": {
         "frequency": "netztransparenz/2025/12/20251204.frequency.i16",
         "minute": "netztransparenz/2025/12/20251204.minute.json",
@@ -5788,6 +6126,7 @@
       "sha256": "365cda98d2fea849a41501073520118bb72182291fdd1ca011140b1b5ea95a4f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.000376608796294,
       "files": {
         "frequency": "netztransparenz/2025/12/20251205.frequency.i16",
         "minute": "netztransparenz/2025/12/20251205.minute.json",
@@ -5804,6 +6143,7 @@
       "sha256": "365cda98d2fea849a41501073520118bb72182291fdd1ca011140b1b5ea95a4f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.997101030092594,
       "files": {
         "frequency": "netztransparenz/2025/12/20251206.frequency.i16",
         "minute": "netztransparenz/2025/12/20251206.minute.json",
@@ -5820,6 +6160,7 @@
       "sha256": "365cda98d2fea849a41501073520118bb72182291fdd1ca011140b1b5ea95a4f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.9967566550926,
       "files": {
         "frequency": "netztransparenz/2025/12/20251207.frequency.i16",
         "minute": "netztransparenz/2025/12/20251207.minute.json",
@@ -5836,6 +6177,7 @@
       "sha256": "365cda98d2fea849a41501073520118bb72182291fdd1ca011140b1b5ea95a4f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99722563657407,
       "files": {
         "frequency": "netztransparenz/2025/12/20251208.frequency.i16",
         "minute": "netztransparenz/2025/12/20251208.minute.json",
@@ -5852,6 +6194,7 @@
       "sha256": "365cda98d2fea849a41501073520118bb72182291fdd1ca011140b1b5ea95a4f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00919980324074,
       "files": {
         "frequency": "netztransparenz/2025/12/20251209.frequency.i16",
         "minute": "netztransparenz/2025/12/20251209.minute.json",
@@ -5868,6 +6211,7 @@
       "sha256": "365cda98d2fea849a41501073520118bb72182291fdd1ca011140b1b5ea95a4f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00326694444445,
       "files": {
         "frequency": "netztransparenz/2025/12/20251210.frequency.i16",
         "minute": "netztransparenz/2025/12/20251210.minute.json",
@@ -5884,6 +6228,7 @@
       "sha256": "365cda98d2fea849a41501073520118bb72182291fdd1ca011140b1b5ea95a4f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.9948386574074,
       "files": {
         "frequency": "netztransparenz/2025/12/20251211.frequency.i16",
         "minute": "netztransparenz/2025/12/20251211.minute.json",
@@ -5900,6 +6245,7 @@
       "sha256": "365cda98d2fea849a41501073520118bb72182291fdd1ca011140b1b5ea95a4f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99742388888888,
       "files": {
         "frequency": "netztransparenz/2025/12/20251212.frequency.i16",
         "minute": "netztransparenz/2025/12/20251212.minute.json",
@@ -5916,6 +6262,7 @@
       "sha256": "365cda98d2fea849a41501073520118bb72182291fdd1ca011140b1b5ea95a4f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.01126971064814,
       "files": {
         "frequency": "netztransparenz/2025/12/20251213.frequency.i16",
         "minute": "netztransparenz/2025/12/20251213.minute.json",
@@ -5932,6 +6279,7 @@
       "sha256": "365cda98d2fea849a41501073520118bb72182291fdd1ca011140b1b5ea95a4f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.006683460648155,
       "files": {
         "frequency": "netztransparenz/2025/12/20251214.frequency.i16",
         "minute": "netztransparenz/2025/12/20251214.minute.json",
@@ -5948,6 +6296,7 @@
       "sha256": "365cda98d2fea849a41501073520118bb72182291fdd1ca011140b1b5ea95a4f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.9915586574074,
       "files": {
         "frequency": "netztransparenz/2025/12/20251215.frequency.i16",
         "minute": "netztransparenz/2025/12/20251215.minute.json",
@@ -5964,6 +6313,7 @@
       "sha256": "365cda98d2fea849a41501073520118bb72182291fdd1ca011140b1b5ea95a4f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99069259259259,
       "files": {
         "frequency": "netztransparenz/2025/12/20251216.frequency.i16",
         "minute": "netztransparenz/2025/12/20251216.minute.json",
@@ -5980,6 +6330,7 @@
       "sha256": "365cda98d2fea849a41501073520118bb72182291fdd1ca011140b1b5ea95a4f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.002753310185184,
       "files": {
         "frequency": "netztransparenz/2025/12/20251217.frequency.i16",
         "minute": "netztransparenz/2025/12/20251217.minute.json",
@@ -5996,6 +6347,7 @@
       "sha256": "365cda98d2fea849a41501073520118bb72182291fdd1ca011140b1b5ea95a4f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00343498842592,
       "files": {
         "frequency": "netztransparenz/2025/12/20251218.frequency.i16",
         "minute": "netztransparenz/2025/12/20251218.minute.json",
@@ -6012,6 +6364,7 @@
       "sha256": "365cda98d2fea849a41501073520118bb72182291fdd1ca011140b1b5ea95a4f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.008054189814814,
       "files": {
         "frequency": "netztransparenz/2025/12/20251219.frequency.i16",
         "minute": "netztransparenz/2025/12/20251219.minute.json",
@@ -6028,6 +6381,7 @@
       "sha256": "365cda98d2fea849a41501073520118bb72182291fdd1ca011140b1b5ea95a4f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00075221064815,
       "files": {
         "frequency": "netztransparenz/2025/12/20251220.frequency.i16",
         "minute": "netztransparenz/2025/12/20251220.minute.json",
@@ -6044,6 +6398,7 @@
       "sha256": "365cda98d2fea849a41501073520118bb72182291fdd1ca011140b1b5ea95a4f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99203891203703,
       "files": {
         "frequency": "netztransparenz/2025/12/20251221.frequency.i16",
         "minute": "netztransparenz/2025/12/20251221.minute.json",
@@ -6060,6 +6415,7 @@
       "sha256": "365cda98d2fea849a41501073520118bb72182291fdd1ca011140b1b5ea95a4f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.001504537037036,
       "files": {
         "frequency": "netztransparenz/2025/12/20251222.frequency.i16",
         "minute": "netztransparenz/2025/12/20251222.minute.json",
@@ -6076,6 +6432,7 @@
       "sha256": "365cda98d2fea849a41501073520118bb72182291fdd1ca011140b1b5ea95a4f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00152194444445,
       "files": {
         "frequency": "netztransparenz/2025/12/20251223.frequency.i16",
         "minute": "netztransparenz/2025/12/20251223.minute.json",
@@ -6092,6 +6449,7 @@
       "sha256": "365cda98d2fea849a41501073520118bb72182291fdd1ca011140b1b5ea95a4f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00764752314815,
       "files": {
         "frequency": "netztransparenz/2025/12/20251224.frequency.i16",
         "minute": "netztransparenz/2025/12/20251224.minute.json",
@@ -6108,6 +6466,7 @@
       "sha256": "365cda98d2fea849a41501073520118bb72182291fdd1ca011140b1b5ea95a4f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.004434027777776,
       "files": {
         "frequency": "netztransparenz/2025/12/20251225.frequency.i16",
         "minute": "netztransparenz/2025/12/20251225.minute.json",
@@ -6124,6 +6483,7 @@
       "sha256": "365cda98d2fea849a41501073520118bb72182291fdd1ca011140b1b5ea95a4f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00439696759259,
       "files": {
         "frequency": "netztransparenz/2025/12/20251226.frequency.i16",
         "minute": "netztransparenz/2025/12/20251226.minute.json",
@@ -6140,6 +6500,7 @@
       "sha256": "365cda98d2fea849a41501073520118bb72182291fdd1ca011140b1b5ea95a4f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00244002314815,
       "files": {
         "frequency": "netztransparenz/2025/12/20251227.frequency.i16",
         "minute": "netztransparenz/2025/12/20251227.minute.json",
@@ -6156,6 +6517,7 @@
       "sha256": "365cda98d2fea849a41501073520118bb72182291fdd1ca011140b1b5ea95a4f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00276370370371,
       "files": {
         "frequency": "netztransparenz/2025/12/20251228.frequency.i16",
         "minute": "netztransparenz/2025/12/20251228.minute.json",
@@ -6172,6 +6534,7 @@
       "sha256": "365cda98d2fea849a41501073520118bb72182291fdd1ca011140b1b5ea95a4f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.999076076388896,
       "files": {
         "frequency": "netztransparenz/2025/12/20251229.frequency.i16",
         "minute": "netztransparenz/2025/12/20251229.minute.json",
@@ -6188,6 +6551,7 @@
       "sha256": "365cda98d2fea849a41501073520118bb72182291fdd1ca011140b1b5ea95a4f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99792039351851,
       "files": {
         "frequency": "netztransparenz/2025/12/20251230.frequency.i16",
         "minute": "netztransparenz/2025/12/20251230.minute.json",
@@ -6204,6 +6568,7 @@
       "sha256": "365cda98d2fea849a41501073520118bb72182291fdd1ca011140b1b5ea95a4f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99643324074074,
       "files": {
         "frequency": "netztransparenz/2025/12/20251231.frequency.i16",
         "minute": "netztransparenz/2025/12/20251231.minute.json",

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "source": "teias",
   "year": 2026,
-  "updatedAtUtc": "2026-12-12T23:17:14Z",
+  "updatedAtUtc": "2026-12-13T16:35:11Z",
   "availableDates": [
     "2026-01-01",
     "2026-01-02",
@@ -358,6 +358,7 @@
       "sha256": "38927babbdd0a0051ddda61d15a53d320c62c4cce9b06b73eb3adcad801e84b0",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99566119212963,
       "files": {
         "frequency": "teias/2026/01/20260101.frequency.i16",
         "minute": "teias/2026/01/20260101.minute.json",
@@ -373,6 +374,7 @@
       "sha256": "05230da869dc225776877dc4460cdcc613501d7aad33da07d7e6368b641f90bd",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00590011574074,
       "files": {
         "frequency": "teias/2026/01/20260102.frequency.i16",
         "minute": "teias/2026/01/20260102.minute.json",
@@ -388,6 +390,7 @@
       "sha256": "5e00a9fbbe24789e40369ba4866c15adbcd7cad33f012f894c9c5f1fbf346897",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00823043981482,
       "files": {
         "frequency": "teias/2026/01/20260103.frequency.i16",
         "minute": "teias/2026/01/20260103.minute.json",
@@ -403,6 +406,7 @@
       "sha256": "c7780f98844263be7749e0367ce063b6daa481fbcb1b0021793eaab2e4af8433",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00063312499999,
       "files": {
         "frequency": "teias/2026/01/20260104.frequency.i16",
         "minute": "teias/2026/01/20260104.minute.json",
@@ -418,6 +422,7 @@
       "sha256": "267d29afb39135625e8e9004fd1297616c0a5cb68515d18ebb2c245c59ac3bab",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.996652870370376,
       "files": {
         "frequency": "teias/2026/01/20260105.frequency.i16",
         "minute": "teias/2026/01/20260105.minute.json",
@@ -433,6 +438,7 @@
       "sha256": "6cd21bf0969ac9b245f1a5303bf69b7a8b8bbac3994ae6cb2222e1e3ba579f8a",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.998603877314814,
       "files": {
         "frequency": "teias/2026/01/20260106.frequency.i16",
         "minute": "teias/2026/01/20260106.minute.json",
@@ -448,6 +454,7 @@
       "sha256": "93c2f82ad87036d6b9be502b56ef442f17348034cd25cce2baae18aa4a43bc5a",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99941171296297,
       "files": {
         "frequency": "teias/2026/01/20260107.frequency.i16",
         "minute": "teias/2026/01/20260107.minute.json",
@@ -463,6 +470,7 @@
       "sha256": "c3cc6d6a04a17100035f7f2240ba63980be445ca25eda9776a42787fb9f824b4",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.992374375,
       "files": {
         "frequency": "teias/2026/01/20260108.frequency.i16",
         "minute": "teias/2026/01/20260108.minute.json",
@@ -478,6 +486,7 @@
       "sha256": "8b1f518a2621399fce409623b9d4d6dc365ff56605bd4ea164a975708a52036a",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.005365902777775,
       "files": {
         "frequency": "teias/2026/01/20260109.frequency.i16",
         "minute": "teias/2026/01/20260109.minute.json",
@@ -493,6 +502,7 @@
       "sha256": "f8bef68087cc6e1cb91292a3a3f954ae31b962f91b1a17463693fa49864618dc",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00406418981481,
       "files": {
         "frequency": "teias/2026/01/20260110.frequency.i16",
         "minute": "teias/2026/01/20260110.minute.json",
@@ -508,6 +518,7 @@
       "sha256": "6be822b8d4d3fff5f32ed3894c7b7592d1fbe49b5ee828fe6fd9ab58f278b29d",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99814122685185,
       "files": {
         "frequency": "teias/2026/01/20260111.frequency.i16",
         "minute": "teias/2026/01/20260111.minute.json",
@@ -523,6 +534,7 @@
       "sha256": "a91251778747aec2f58d840b698f458753141a0bc3fad627e24db572376f7785",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.991153634259256,
       "files": {
         "frequency": "teias/2026/01/20260112.frequency.i16",
         "minute": "teias/2026/01/20260112.minute.json",
@@ -538,6 +550,7 @@
       "sha256": "e1818ddb7f39582fdb16fc39e9f3e2f3813e4f862dc4f08d2e28b59088eacd03",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99832814814815,
       "files": {
         "frequency": "teias/2026/01/20260113.frequency.i16",
         "minute": "teias/2026/01/20260113.minute.json",
@@ -553,6 +566,7 @@
       "sha256": "bc19bc470b71c536ed58191cc331cebf2915a760cc9f855d98838d78152de371",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00595611111111,
       "files": {
         "frequency": "teias/2026/01/20260114.frequency.i16",
         "minute": "teias/2026/01/20260114.minute.json",
@@ -568,6 +582,7 @@
       "sha256": "45bc7a026c8f8e2da5dd15190ae169aa7500da2889ca4ec0daffbe6777c5f9e5",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.006703368055554,
       "files": {
         "frequency": "teias/2026/01/20260115.frequency.i16",
         "minute": "teias/2026/01/20260115.minute.json",
@@ -583,6 +598,7 @@
       "sha256": "74d0735a04435542f46aeba5a7b9d4228e341196cb17af4972638bdff9bb7ec1",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99778230324074,
       "files": {
         "frequency": "teias/2026/01/20260116.frequency.i16",
         "minute": "teias/2026/01/20260116.minute.json",
@@ -598,6 +614,7 @@
       "sha256": "5a4978697a527d525cfcdd2d2827a6622c8a6ab901807e0bb1c5cb850d363694",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99360664351852,
       "files": {
         "frequency": "teias/2026/01/20260117.frequency.i16",
         "minute": "teias/2026/01/20260117.minute.json",
@@ -613,6 +630,7 @@
       "sha256": "c288ed8fb6bbba338fbf8e0ed1067369af6378bcf98f716654454043de56381a",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00290368055555,
       "files": {
         "frequency": "teias/2026/01/20260118.frequency.i16",
         "minute": "teias/2026/01/20260118.minute.json",
@@ -628,6 +646,7 @@
       "sha256": "ef0b3dc1599ed749a1276f355317aa1973164a26b82090b17500fb8f91ef3af9",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00180400462963,
       "files": {
         "frequency": "teias/2026/01/20260119.frequency.i16",
         "minute": "teias/2026/01/20260119.minute.json",
@@ -643,6 +662,7 @@
       "sha256": "32392cc6e1456df0c1e5bc98c7850cb7f1da22287d46c13fb6526d382d1ddb59",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.002053761574075,
       "files": {
         "frequency": "teias/2026/01/20260120.frequency.i16",
         "minute": "teias/2026/01/20260120.minute.json",
@@ -658,6 +678,7 @@
       "sha256": "e8bb4b85498147477d831320e7af6c94594525e351e2a7088aa150870ebfa775",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99555806712963,
       "files": {
         "frequency": "teias/2026/01/20260121.frequency.i16",
         "minute": "teias/2026/01/20260121.minute.json",
@@ -673,6 +694,7 @@
       "sha256": "282625763da1274dbaa31809432a02debc3a21deddb8ec5fc50a68cbd8dac177",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.003791273148146,
       "files": {
         "frequency": "teias/2026/01/20260122.frequency.i16",
         "minute": "teias/2026/01/20260122.minute.json",
@@ -688,6 +710,7 @@
       "sha256": "c91590d75fdb7d263b6dfe200be98d5dd3e5bc80b0d5efbf87a24cff54e5625e",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00668790509259,
       "files": {
         "frequency": "teias/2026/01/20260123.frequency.i16",
         "minute": "teias/2026/01/20260123.minute.json",
@@ -703,6 +726,7 @@
       "sha256": "f6349fe43877ae956fe9d9f43bafc4ca33b9a70ae5fb75de3df35db7e070d35d",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99707002314815,
       "files": {
         "frequency": "teias/2026/01/20260124.frequency.i16",
         "minute": "teias/2026/01/20260124.minute.json",
@@ -718,6 +742,7 @@
       "sha256": "e683588432e6672ee0432cc01eca377bd6e0fdd7afebb390ef7901d750890dd4",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99335782407408,
       "files": {
         "frequency": "teias/2026/01/20260125.frequency.i16",
         "minute": "teias/2026/01/20260125.minute.json",
@@ -733,6 +758,7 @@
       "sha256": "b00dbb4ff90a6dab07bcb3de306587b648e722f5e35b6c189e6c2f2bb13fcdf4",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99334475694444,
       "files": {
         "frequency": "teias/2026/01/20260126.frequency.i16",
         "minute": "teias/2026/01/20260126.minute.json",
@@ -748,6 +774,7 @@
       "sha256": "9a651830f15d401c5155063b1a833cf89b407ed4c4ca0c166c18536cf7e4f275",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.007650347222224,
       "files": {
         "frequency": "teias/2026/01/20260127.frequency.i16",
         "minute": "teias/2026/01/20260127.minute.json",
@@ -763,6 +790,7 @@
       "sha256": "29c6e3b5fc3a38a899fd6da9a753dd30e5b6e88acec7bb8547a5f2fe40ce3324",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00395833333334,
       "files": {
         "frequency": "teias/2026/01/20260128.frequency.i16",
         "minute": "teias/2026/01/20260128.minute.json",
@@ -778,6 +806,7 @@
       "sha256": "663e0969e50f7e3b057b6d76a1ad28b0d842ea50016403a92d5ca2c9f4c0b798",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.994967210648156,
       "files": {
         "frequency": "teias/2026/01/20260129.frequency.i16",
         "minute": "teias/2026/01/20260129.minute.json",
@@ -793,6 +822,7 @@
       "sha256": "a582e0fab3b56279e084bf83f6ca380a4b212e510e81718d0157fb3c416ebcca",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99927422453703,
       "files": {
         "frequency": "teias/2026/01/20260130.frequency.i16",
         "minute": "teias/2026/01/20260130.minute.json",
@@ -808,6 +838,7 @@
       "sha256": "a2bf91fccc8cf6c1d85d57aa0ab33e94e99b101d64dd3253bbae8bcab1854db7",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.01321174768518,
       "files": {
         "frequency": "teias/2026/01/20260131.frequency.i16",
         "minute": "teias/2026/01/20260131.minute.json",
@@ -823,6 +854,7 @@
       "sha256": "315b20e5e7c8818e005235fca2bcd060a99a15c2f029f94f22a35d942e189171",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00050925925926,
       "files": {
         "frequency": "teias/2026/02/20260201.frequency.i16",
         "minute": "teias/2026/02/20260201.minute.json",
@@ -838,6 +870,7 @@
       "sha256": "fd98348f13370192fd6a8de73b2e2858a777dc47082bfec202f42fd78decd790",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99200609953703,
       "files": {
         "frequency": "teias/2026/02/20260202.frequency.i16",
         "minute": "teias/2026/02/20260202.minute.json",
@@ -853,6 +886,7 @@
       "sha256": "f03f1957393a3e07ce2d31bbf312257f1b8c2eff64b60fd3dbd201f2f8cfa70b",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99146069444444,
       "files": {
         "frequency": "teias/2026/02/20260203.frequency.i16",
         "minute": "teias/2026/02/20260203.minute.json",
@@ -868,6 +902,7 @@
       "sha256": "9ae0b276ed504e7f4f30642c7adcd4c76d84e6a0a542f458d5e9f100d8ca72f9",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.004427094907406,
       "files": {
         "frequency": "teias/2026/02/20260204.frequency.i16",
         "minute": "teias/2026/02/20260204.minute.json",
@@ -883,6 +918,7 @@
       "sha256": "b5af23abb826039738c5e394ae4cb918cf035bc0319095aaf1284b21148f01f2",
       "expectedSamples": 86400,
       "validSamples": 82800,
+      "averageHz": 50.008103900966184,
       "files": {
         "frequency": "teias/2026/02/20260205.frequency.i16",
         "minute": "teias/2026/02/20260205.minute.json",
@@ -898,6 +934,7 @@
       "sha256": "347e7ad075c2d8b6039675062148436a7a6e4c21d7407c75e7176c77af08648d",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99809054398148,
       "files": {
         "frequency": "teias/2026/02/20260206.frequency.i16",
         "minute": "teias/2026/02/20260206.minute.json",
@@ -913,6 +950,7 @@
       "sha256": "6e56a9a67937bbfca17f3f2c030bc78d5b66f4c35d4bbc2de4aa5cc44b56ae68",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.993699675925924,
       "files": {
         "frequency": "teias/2026/02/20260207.frequency.i16",
         "minute": "teias/2026/02/20260207.minute.json",
@@ -928,6 +966,7 @@
       "sha256": "e33389889bd79ebe6f07dee3acbb5fd5d1cbc90921ccc1de3f01872331def059",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.994071840277776,
       "files": {
         "frequency": "teias/2026/02/20260208.frequency.i16",
         "minute": "teias/2026/02/20260208.minute.json",
@@ -943,6 +982,7 @@
       "sha256": "237ee45a85521bceffa49ed8b2f584a3f11bfc7b713fdc74afc5d11ef4dd744e",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.004378101851856,
       "files": {
         "frequency": "teias/2026/02/20260209.frequency.i16",
         "minute": "teias/2026/02/20260209.minute.json",
@@ -958,6 +998,7 @@
       "sha256": "3d87eec188c6d631d38c61d4e6d03a840385cceea5d1dbd3a2e214df1f6c5fd6",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.004137326388886,
       "files": {
         "frequency": "teias/2026/02/20260210.frequency.i16",
         "minute": "teias/2026/02/20260210.minute.json",
@@ -973,6 +1014,7 @@
       "sha256": "74d16a2fac0ef86ec62dd37f2f25eee057c2777ec0e0476ae06c17815f715311",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00589927083333,
       "files": {
         "frequency": "teias/2026/02/20260211.frequency.i16",
         "minute": "teias/2026/02/20260211.minute.json",
@@ -988,6 +1030,7 @@
       "sha256": "90b951ab40e8b9f43f37dbcec2cf327179ccb50034bf533fe91e0e88895c9c53",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.998485625,
       "files": {
         "frequency": "teias/2026/02/20260212.frequency.i16",
         "minute": "teias/2026/02/20260212.minute.json",
@@ -1003,6 +1046,7 @@
       "sha256": "74dd58debd5fe17fae39dad43e6aa321915ae9e49688285ed54c9a759a0195b3",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00034199074074,
       "files": {
         "frequency": "teias/2026/02/20260213.frequency.i16",
         "minute": "teias/2026/02/20260213.minute.json",
@@ -1018,6 +1062,7 @@
       "sha256": "32aadefb141963aaf6dc1bc64a4ef96d9edd14521c16738dfafa9359b5cf4e35",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99953706018519,
       "files": {
         "frequency": "teias/2026/02/20260214.frequency.i16",
         "minute": "teias/2026/02/20260214.minute.json",
@@ -1033,6 +1078,7 @@
       "sha256": "e199f8b1eef258392069ad6478dc673b42bb5dd80635cdf1439557a13617b5c5",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99864976851852,
       "files": {
         "frequency": "teias/2026/02/20260215.frequency.i16",
         "minute": "teias/2026/02/20260215.minute.json",
@@ -1048,6 +1094,7 @@
       "sha256": "c362107b62d1aedda7785f03d97d6fa8c6dafa148805be3dea8c22d173db5a72",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00215805555556,
       "files": {
         "frequency": "teias/2026/02/20260216.frequency.i16",
         "minute": "teias/2026/02/20260216.minute.json",
@@ -1063,6 +1110,7 @@
       "sha256": "e2993595506b13e047d25acc613c0b93bd5cb5edb08dd9805649d6d44e0ea166",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.000097696759255,
       "files": {
         "frequency": "teias/2026/02/20260217.frequency.i16",
         "minute": "teias/2026/02/20260217.minute.json",
@@ -1078,6 +1126,7 @@
       "sha256": "2747f267c7f55a49cd4c39ec90fe39759e7bce083dbeddb133ec091321f3afbe",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.994472280092594,
       "files": {
         "frequency": "teias/2026/02/20260218.frequency.i16",
         "minute": "teias/2026/02/20260218.minute.json",
@@ -1093,6 +1142,7 @@
       "sha256": "835109284a56236eea3e3e6472d34753d15f4dc34b7a524effc62eed11e16969",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99592310185185,
       "files": {
         "frequency": "teias/2026/02/20260219.frequency.i16",
         "minute": "teias/2026/02/20260219.minute.json",
@@ -1108,6 +1158,7 @@
       "sha256": "ac48338bbfdefefb76878cb9a2656a1abd4f2118485f7d43874db9fef2f8379f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.005594502314814,
       "files": {
         "frequency": "teias/2026/02/20260220.frequency.i16",
         "minute": "teias/2026/02/20260220.minute.json",
@@ -1123,6 +1174,7 @@
       "sha256": "a29f6c95b71a489ae8416cb93c002994fda45459e5840b85d281e63a2bf108d4",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00870726851852,
       "files": {
         "frequency": "teias/2026/02/20260221.frequency.i16",
         "minute": "teias/2026/02/20260221.minute.json",
@@ -1138,6 +1190,7 @@
       "sha256": "c69a7df5975e553a16d42627ca3d8823f60555a6e5557b74fb19beecdfc60505",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.0028462037037,
       "files": {
         "frequency": "teias/2026/02/20260222.frequency.i16",
         "minute": "teias/2026/02/20260222.minute.json",
@@ -1153,6 +1206,7 @@
       "sha256": "2aa8536a710b6cf978510e896f7804178caeb17aa9f889e05ada096858b6ca21",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00064505787037,
       "files": {
         "frequency": "teias/2026/02/20260223.frequency.i16",
         "minute": "teias/2026/02/20260223.minute.json",
@@ -1168,6 +1222,7 @@
       "sha256": "f888f789509efc3c0ec8c80502b00ae1885c70c325a54ddd88775e2b245a21c2",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.998339375,
       "files": {
         "frequency": "teias/2026/02/20260224.frequency.i16",
         "minute": "teias/2026/02/20260224.minute.json",
@@ -1183,6 +1238,7 @@
       "sha256": "38c746d6d1b27030e67ebde79840f6b47cc9fc466abb9965b0554155df33ca61",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00618056712963,
       "files": {
         "frequency": "teias/2026/02/20260225.frequency.i16",
         "minute": "teias/2026/02/20260225.minute.json",
@@ -1198,6 +1254,7 @@
       "sha256": "b827a07f61fef450f3a72620070c72377220f23a1aaa2048c34de19a75b6eb6a",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00694034722222,
       "files": {
         "frequency": "teias/2026/02/20260226.frequency.i16",
         "minute": "teias/2026/02/20260226.minute.json",
@@ -1213,6 +1270,7 @@
       "sha256": "36ee18008785a94284fd2322ee146ee4851495d1679dbd64c61d96179c9a84ca",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.001058807870365,
       "files": {
         "frequency": "teias/2026/02/20260227.frequency.i16",
         "minute": "teias/2026/02/20260227.minute.json",
@@ -1228,6 +1286,7 @@
       "sha256": "654fdc8d19ed1fd1c2b36cc144f5282fda0b22c73fed5222a123232bdeb3df75",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.98962263888889,
       "files": {
         "frequency": "teias/2026/02/20260228.frequency.i16",
         "minute": "teias/2026/02/20260228.minute.json",
@@ -1243,6 +1302,7 @@
       "sha256": "6ef513441d5cfd87ad953cfe23abb38b890290e056278854ebd8359856a75fcd",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99699958333334,
       "files": {
         "frequency": "teias/2026/03/20260301.frequency.i16",
         "minute": "teias/2026/03/20260301.minute.json",
@@ -1258,6 +1318,7 @@
       "sha256": "34a9b984773d2cb05e5d025957e6d4f2811bc225b971fd5ef0f80f52f4f3748f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00027989583334,
       "files": {
         "frequency": "teias/2026/03/20260302.frequency.i16",
         "minute": "teias/2026/03/20260302.minute.json",
@@ -1273,6 +1334,7 @@
       "sha256": "89f9039f728b9d23be8718470110bb46c71bf383bf374e7246abb103ed30548f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00072204861111,
       "files": {
         "frequency": "teias/2026/03/20260303.frequency.i16",
         "minute": "teias/2026/03/20260303.minute.json",
@@ -1288,6 +1350,7 @@
       "sha256": "6d94a20ca7b1255ddbef0571aace995579ff1bbcdde1ff647c0f9245cfce6d90",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99945866898148,
       "files": {
         "frequency": "teias/2026/03/20260304.frequency.i16",
         "minute": "teias/2026/03/20260304.minute.json",
@@ -1303,6 +1366,7 @@
       "sha256": "10532a3837a3c5942e6801e476013e67fb323d376f589d933ec859442ec38f4a",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.996483553240736,
       "files": {
         "frequency": "teias/2026/03/20260305.frequency.i16",
         "minute": "teias/2026/03/20260305.minute.json",
@@ -1318,6 +1382,7 @@
       "sha256": "8aea9ca39dc7f323c3927ce875280c789a695d1c20766d2d3642a93a3196ea52",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99535201388889,
       "files": {
         "frequency": "teias/2026/03/20260306.frequency.i16",
         "minute": "teias/2026/03/20260306.minute.json",
@@ -1333,6 +1398,7 @@
       "sha256": "b724ec421a7a9c2c26859628bef33b83aefcdae8db644c3a09d02de8b896399a",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99517349537037,
       "files": {
         "frequency": "teias/2026/03/20260307.frequency.i16",
         "minute": "teias/2026/03/20260307.minute.json",
@@ -1348,6 +1414,7 @@
       "sha256": "c592363ecae07206ea4ef769232abead0f18e5af2b631015f76b8eefab2371c6",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99914982638889,
       "files": {
         "frequency": "teias/2026/03/20260308.frequency.i16",
         "minute": "teias/2026/03/20260308.minute.json",
@@ -1363,6 +1430,7 @@
       "sha256": "e5504d1e751d8d5bda702c2e9fbe07859299d11095b30ede5f9ac84ea1e0ff93",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.009139571759256,
       "files": {
         "frequency": "teias/2026/03/20260309.frequency.i16",
         "minute": "teias/2026/03/20260309.minute.json",
@@ -1378,6 +1446,7 @@
       "sha256": "23336fbf033b4f9cded8f92d0914fb4052223509b1ce8bb2c02adaabcd1e0ee0",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99965466435185,
       "files": {
         "frequency": "teias/2026/03/20260310.frequency.i16",
         "minute": "teias/2026/03/20260310.minute.json",
@@ -1393,6 +1462,7 @@
       "sha256": "85c416f6704255b44fae331eceebcc05d21de0e84475639020cda2bbd14241dc",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99873355324074,
       "files": {
         "frequency": "teias/2026/03/20260311.frequency.i16",
         "minute": "teias/2026/03/20260311.minute.json",
@@ -1408,6 +1478,7 @@
       "sha256": "03ded2c656ad3c85bf2f9261a26226feada446c8a1a4fae65ea208757e7e5c76",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99682699074074,
       "files": {
         "frequency": "teias/2026/03/20260312.frequency.i16",
         "minute": "teias/2026/03/20260312.minute.json",
@@ -1423,6 +1494,7 @@
       "sha256": "e01c581aef7851d8631520102f198724bc37b02dfc85fad5d6160e63226516e2",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.999173344907405,
       "files": {
         "frequency": "teias/2026/03/20260313.frequency.i16",
         "minute": "teias/2026/03/20260313.minute.json",
@@ -1438,6 +1510,7 @@
       "sha256": "3be0067dce8a3c790fc41f9e14b5d20c803896e3733ad5d82b2d9c5e5c12e051",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99911928240741,
       "files": {
         "frequency": "teias/2026/03/20260314.frequency.i16",
         "minute": "teias/2026/03/20260314.minute.json",
@@ -1453,6 +1526,7 @@
       "sha256": "683dedffdf1ddfbce0284fc4fa64ae1ca4acf5499c00a93656dd36f803631341",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00126585648148,
       "files": {
         "frequency": "teias/2026/03/20260315.frequency.i16",
         "minute": "teias/2026/03/20260315.minute.json",
@@ -1468,6 +1542,7 @@
       "sha256": "d36916b020728a860ff46dc36b5d32b867fd3ff23c0a8934c9d97f69dc46159c",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00031799768518,
       "files": {
         "frequency": "teias/2026/03/20260316.frequency.i16",
         "minute": "teias/2026/03/20260316.minute.json",
@@ -1483,6 +1558,7 @@
       "sha256": "07f0fd4b73c0abd62c19084868b0d324c5d85e15d4bc36b5ffe2e4f5ca521902",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.9982719212963,
       "files": {
         "frequency": "teias/2026/03/20260317.frequency.i16",
         "minute": "teias/2026/03/20260317.minute.json",
@@ -1498,6 +1574,7 @@
       "sha256": "4548d1021b365fae23865b89298d4625809c31d45e30be796c36b9e67c1052f9",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99364817129629,
       "files": {
         "frequency": "teias/2026/03/20260318.frequency.i16",
         "minute": "teias/2026/03/20260318.minute.json",
@@ -1513,6 +1590,7 @@
       "sha256": "6ccad87fe8e41bdad92eecf6236c45f56e6c58089a50ad145fdda8b84ee8f8ce",
       "expectedSamples": 86400,
       "validSamples": 36000,
+      "averageHz": 49.99528844444445,
       "files": {
         "frequency": "teias/2026/03/20260319.frequency.i16",
         "minute": "teias/2026/03/20260319.minute.json",
@@ -1528,6 +1606,7 @@
       "sha256": "81773db74abce7b3db995c0249908b7dd25362cafe401b6cd88221bda23629bc",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00330280092592,
       "files": {
         "frequency": "teias/2026/03/20260320.frequency.i16",
         "minute": "teias/2026/03/20260320.minute.json",
@@ -1543,6 +1622,7 @@
       "sha256": "b594cf145c92593932f4d92bd09f2b8975ca8e690483b93181aacf623d5ddc03",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00426287037037,
       "files": {
         "frequency": "teias/2026/03/20260321.frequency.i16",
         "minute": "teias/2026/03/20260321.minute.json",
@@ -1558,6 +1638,7 @@
       "sha256": "822c660037e2ca84298c48fd968df9c59f2a5b363f1587e10e9e1345b6d32792",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.008441874999995,
       "files": {
         "frequency": "teias/2026/03/20260322.frequency.i16",
         "minute": "teias/2026/03/20260322.minute.json",
@@ -1573,6 +1654,7 @@
       "sha256": "408f4ef4b5d17381cfde1a887be6f3b79297f29cd1968a985a2d0545f20e1cdd",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00401185185185,
       "files": {
         "frequency": "teias/2026/03/20260323.frequency.i16",
         "minute": "teias/2026/03/20260323.minute.json",
@@ -1588,6 +1670,7 @@
       "sha256": "733acb33284418442691db1895887491e15a98783de134261831fe508fd4c2b9",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.9982444212963,
       "files": {
         "frequency": "teias/2026/03/20260324.frequency.i16",
         "minute": "teias/2026/03/20260324.minute.json",
@@ -1603,6 +1686,7 @@
       "sha256": "68b273054950991780787ecbdc962639d3612c31bf562839c436bb93a3e24459",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99838988425926,
       "files": {
         "frequency": "teias/2026/03/20260325.frequency.i16",
         "minute": "teias/2026/03/20260325.minute.json",
@@ -1618,6 +1702,7 @@
       "sha256": "e2603d53c5a88878cb928925da968bb2cd97241880a9cdb5d19fb32f4baec83f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99645564814815,
       "files": {
         "frequency": "teias/2026/03/20260326.frequency.i16",
         "minute": "teias/2026/03/20260326.minute.json",
@@ -1633,6 +1718,7 @@
       "sha256": "9af4c8ceb9814e6259e6d2a15b81eb4649eb4f5f50e8a8f40c946285d136be7a",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99304407407408,
       "files": {
         "frequency": "teias/2026/03/20260327.frequency.i16",
         "minute": "teias/2026/03/20260327.minute.json",
@@ -1648,6 +1734,7 @@
       "sha256": "c2f2a4bdf11800c2d33375897cecd71c06454bf0a1acdaab38b963aa763db096",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99695920138889,
       "files": {
         "frequency": "teias/2026/03/20260328.frequency.i16",
         "minute": "teias/2026/03/20260328.minute.json",
@@ -1663,6 +1750,7 @@
       "sha256": "c38e9c30c287be2c08e9ccd584df61d0f1e024aac96648c230fdb6fd9fd20692",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00673762731481,
       "files": {
         "frequency": "teias/2026/03/20260329.frequency.i16",
         "minute": "teias/2026/03/20260329.minute.json",
@@ -1678,6 +1766,7 @@
       "sha256": "60d6b66906cf00c5bfdddb97c51a153f3246a4deb28f4fd5e25dcc9f26064892",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.004680532407406,
       "files": {
         "frequency": "teias/2026/03/20260330.frequency.i16",
         "minute": "teias/2026/03/20260330.minute.json",
@@ -1693,6 +1782,7 @@
       "sha256": "52e15aa4c4eec31eedd498ae953d41f61c09f48c2b236899174adab87f549f57",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99452350694445,
       "files": {
         "frequency": "teias/2026/03/20260331.frequency.i16",
         "minute": "teias/2026/03/20260331.minute.json",
@@ -1708,6 +1798,7 @@
       "sha256": "2e6aef21b1146f250ba886b3aa3429d39ace29d9603d1b95f54615a46b36db9f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99216262731481,
       "files": {
         "frequency": "teias/2026/04/20260401.frequency.i16",
         "minute": "teias/2026/04/20260401.minute.json",
@@ -1723,6 +1814,7 @@
       "sha256": "44771aa979283676124cc0dbd2b137b33ce820ffeba358c56a61af5e88d40bbd",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00088821759259,
       "files": {
         "frequency": "teias/2026/04/20260402.frequency.i16",
         "minute": "teias/2026/04/20260402.minute.json",
@@ -1738,6 +1830,7 @@
       "sha256": "e302cd11bf8b6b9a8a1a3bd4e66897d18549b9370dab6a5d8a1695cba3796932",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00862138888889,
       "files": {
         "frequency": "teias/2026/04/20260403.frequency.i16",
         "minute": "teias/2026/04/20260403.minute.json",
@@ -1753,6 +1846,7 @@
       "sha256": "493d567b457b609535d4e4e489010043ddca3c1728ede7b9a38ceca63e2bace9",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.01440482638888,
       "files": {
         "frequency": "teias/2026/04/20260404.frequency.i16",
         "minute": "teias/2026/04/20260404.minute.json",
@@ -1768,6 +1862,7 @@
       "sha256": "e9c69c3c1bd5a20ca6b61c979cacd108f878753d0f720e561ff66a7ca07b8679",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.01316833333333,
       "files": {
         "frequency": "teias/2026/04/20260405.frequency.i16",
         "minute": "teias/2026/04/20260405.minute.json",
@@ -1783,6 +1878,7 @@
       "sha256": "9332769dbb813f9c487a2810b8e6ddf8fee253cb2db4b625dce4c1abda929887",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00645796296297,
       "files": {
         "frequency": "teias/2026/04/20260406.frequency.i16",
         "minute": "teias/2026/04/20260406.minute.json",
@@ -1798,6 +1894,7 @@
       "sha256": "6f4f62001ea152e214b5a96250a46b7ca573e79ed72e4e7d550040e62c27d224",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.994818599537034,
       "files": {
         "frequency": "teias/2026/04/20260407.frequency.i16",
         "minute": "teias/2026/04/20260407.minute.json",
@@ -1813,6 +1910,7 @@
       "sha256": "5a8e2220021cb6de03efd7911a7396f37a15e5b75ffaad6893112a5cea73f2c1",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.98829228009259,
       "files": {
         "frequency": "teias/2026/04/20260408.frequency.i16",
         "minute": "teias/2026/04/20260408.minute.json",
@@ -1828,6 +1926,7 @@
       "sha256": "0ab1437742ad0bae142185e8519941d9599dfcc7f9cc176ac9256370133a6bf5",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.98316991898148,
       "files": {
         "frequency": "teias/2026/04/20260409.frequency.i16",
         "minute": "teias/2026/04/20260409.minute.json",
@@ -1843,6 +1942,7 @@
       "sha256": "afa4ee09f5c0753c1fe2fae95aedaef73e1db313f9c44d199564a594d6dca008",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.9992075,
       "files": {
         "frequency": "teias/2026/04/20260410.frequency.i16",
         "minute": "teias/2026/04/20260410.minute.json",
@@ -1858,6 +1958,7 @@
       "sha256": "9cfe5c197b524805b612e8b0c5c5cdb2ba07a70f3ff4eff7261dc1ebe763ecdf",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.9896919212963,
       "files": {
         "frequency": "teias/2026/04/20260411.frequency.i16",
         "minute": "teias/2026/04/20260411.minute.json",
@@ -1873,6 +1974,7 @@
       "sha256": "9f48c1046af4135fd32b4fbc076256024578bb4c508bf1f4cab796410bdffc54",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00483260416666,
       "files": {
         "frequency": "teias/2026/04/20260412.frequency.i16",
         "minute": "teias/2026/04/20260412.minute.json",
@@ -1888,6 +1990,7 @@
       "sha256": "a83b95eac0dd9c4779b50db648a6289e506dbb71e45c3c45e9ed2694cc29d7ca",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00626972222222,
       "files": {
         "frequency": "teias/2026/04/20260413.frequency.i16",
         "minute": "teias/2026/04/20260413.minute.json",
@@ -1903,6 +2006,7 @@
       "sha256": "8436535588741f98d19e2e080c18dd701703a9eefe4a260771472357d24b6ede",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00854886574074,
       "files": {
         "frequency": "teias/2026/04/20260414.frequency.i16",
         "minute": "teias/2026/04/20260414.minute.json",
@@ -1918,6 +2022,7 @@
       "sha256": "2c4cd4f2bcb83eb36e5633e15423566529bf28246c40a578dd5231cb409a7310",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99956929398147,
       "files": {
         "frequency": "teias/2026/04/20260415.frequency.i16",
         "minute": "teias/2026/04/20260415.minute.json",
@@ -1933,6 +2038,7 @@
       "sha256": "31734e8b2fb7edbf2194277d861fe3f95efc63adacbc5c37485fc7f8aa7ef237",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99782989583333,
       "files": {
         "frequency": "teias/2026/04/20260416.frequency.i16",
         "minute": "teias/2026/04/20260416.minute.json",
@@ -1948,6 +2054,7 @@
       "sha256": "3d9e2a1ce56090b036d8cb1c736d4ef06f0c1c6a060fb547f372841fec8785cd",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00384424768519,
       "files": {
         "frequency": "teias/2026/04/20260417.frequency.i16",
         "minute": "teias/2026/04/20260417.minute.json",
@@ -1963,6 +2070,7 @@
       "sha256": "96b053074bd9e1fb3398c8f1e21f3453f5d0ad9801e41af3d9d33d17ee7269cf",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.0001390625,
       "files": {
         "frequency": "teias/2026/04/20260418.frequency.i16",
         "minute": "teias/2026/04/20260418.minute.json",
@@ -1978,6 +2086,7 @@
       "sha256": "2bb211aed785f6bb89a14e54b662443063cf80bc583a867f60663b6353fbd4bb",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00285017361111,
       "files": {
         "frequency": "teias/2026/04/20260419.frequency.i16",
         "minute": "teias/2026/04/20260419.minute.json",
@@ -1993,6 +2102,7 @@
       "sha256": "ba93f521da9b320f9abae49c8eb6d220c6c31962e1fcb3a6c7afd06e3a1d8fdb",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99790053240741,
       "files": {
         "frequency": "teias/2026/04/20260420.frequency.i16",
         "minute": "teias/2026/04/20260420.minute.json",
@@ -2008,6 +2118,7 @@
       "sha256": "4dc0cd2f9825f8b1f10ee4766210ac8e0e2e7f66cfd3e49874adf1991d1eda33",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.995018379629634,
       "files": {
         "frequency": "teias/2026/04/20260421.frequency.i16",
         "minute": "teias/2026/04/20260421.minute.json",
@@ -2023,6 +2134,7 @@
       "sha256": "36882b2dcff876d1701781d6a4d1fb8af3f212a3b35b02651e53e7a0e80b48e5",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99472103009259,
       "files": {
         "frequency": "teias/2026/04/20260422.frequency.i16",
         "minute": "teias/2026/04/20260422.minute.json",
@@ -2038,6 +2150,7 @@
       "sha256": "8e0d10109c69d85bb5031501e918d39f2e56e205e35f6d26d0c2a8a98d5be7f3",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00044866898148,
       "files": {
         "frequency": "teias/2026/04/20260423.frequency.i16",
         "minute": "teias/2026/04/20260423.minute.json",
@@ -2053,6 +2166,7 @@
       "sha256": "42bcb097970b9d96658ffd832ad406ddc0a58b1a8153d78fe155e3a9436a05af",
       "expectedSamples": 86400,
       "validSamples": 83510,
+      "averageHz": 49.99921037001557,
       "files": {
         "frequency": "teias/2026/04/20260424.frequency.i16",
         "minute": "teias/2026/04/20260424.minute.json",
@@ -2068,6 +2182,7 @@
       "sha256": "1745a51c27dfaba96824d2264baec4bafe518db9b862573d63006cc5b5c4dc43",
       "expectedSamples": 86400,
       "validSamples": 81376,
+      "averageHz": 49.996529738497834,
       "files": {
         "frequency": "teias/2026/04/20260425.frequency.i16",
         "minute": "teias/2026/04/20260425.minute.json",
@@ -2083,6 +2198,7 @@
       "sha256": "444bb64be0a65c7f0b92a672bf89c1535bd52dfa6a08b306a420af138914ad9c",
       "expectedSamples": 86400,
       "validSamples": 81486,
+      "averageHz": 50.001391331026184,
       "files": {
         "frequency": "teias/2026/04/20260426.frequency.i16",
         "minute": "teias/2026/04/20260426.minute.json",
@@ -2098,6 +2214,7 @@
       "sha256": "94ffdb7442460fb1dab1af30e77381e0dfc23f6c1f7aa28f1e1189085d4cd2d2",
       "expectedSamples": 86400,
       "validSamples": 81802,
+      "averageHz": 50.007190386543115,
       "files": {
         "frequency": "teias/2026/04/20260427.frequency.i16",
         "minute": "teias/2026/04/20260427.minute.json",
@@ -2113,6 +2230,7 @@
       "sha256": "7bd5ec844a217ff9e245ce8479d75920a466cb687c7e6812e57590f266bd0cbb",
       "expectedSamples": 86400,
       "validSamples": 80822,
+      "averageHz": 49.993604290910895,
       "files": {
         "frequency": "teias/2026/04/20260428.frequency.i16",
         "minute": "teias/2026/04/20260428.minute.json",
@@ -2128,6 +2246,7 @@
       "sha256": "f93bea7b28519d2da9e9837e86993a1a5c1a21f406c26ca8f5c233f660d2ce05",
       "expectedSamples": 86400,
       "validSamples": 81826,
+      "averageHz": 49.996160939065824,
       "files": {
         "frequency": "teias/2026/04/20260429.frequency.i16",
         "minute": "teias/2026/04/20260429.minute.json",
@@ -2143,6 +2262,7 @@
       "sha256": "90aeb7e5cf300b98d526d440879f1418b18cfcfc636e51d0a8bb6a38e699b777",
       "expectedSamples": 86400,
       "validSamples": 82818,
+      "averageHz": 50.00328811369509,
       "files": {
         "frequency": "teias/2026/04/20260430.frequency.i16",
         "minute": "teias/2026/04/20260430.minute.json",
@@ -2158,6 +2278,7 @@
       "sha256": "b6095003587716189fc8b98305382c5db402f60a644877d631f830b93d69f516",
       "expectedSamples": 86400,
       "validSamples": 82791,
+      "averageHz": 50.00327513860203,
       "files": {
         "frequency": "teias/2026/05/20260501.frequency.i16",
         "minute": "teias/2026/05/20260501.minute.json",
@@ -2173,6 +2294,7 @@
       "sha256": "911066a68bd718f481d8722199fecac7b66b7a98ab7de48bf6fac344d99b28ff",
       "expectedSamples": 86400,
       "validSamples": 82814,
+      "averageHz": 49.997285809162705,
       "files": {
         "frequency": "teias/2026/05/20260502.frequency.i16",
         "minute": "teias/2026/05/20260502.minute.json",
@@ -2188,6 +2310,7 @@
       "sha256": "fbad5e0ef7e65ac12a7533a7c31d1fce26b18e37f30ab6030de180d9e2d2ae9c",
       "expectedSamples": 86400,
       "validSamples": 82850,
+      "averageHz": 49.997007229933615,
       "files": {
         "frequency": "teias/2026/05/20260503.frequency.i16",
         "minute": "teias/2026/05/20260503.minute.json",
@@ -2203,6 +2326,7 @@
       "sha256": "9ad4e6b1835fef91836e55c4b981fc3e7cee5fdbe5c06e88e300dcc6cb8f2968",
       "expectedSamples": 86400,
       "validSamples": 82898,
+      "averageHz": 49.99561966513065,
       "files": {
         "frequency": "teias/2026/05/20260504.frequency.i16",
         "minute": "teias/2026/05/20260504.minute.json",
@@ -2218,6 +2342,7 @@
       "sha256": "68decf0f8c7a8a10ccd28be1d47229ae86a4e0d85134d7bf56b65cbc21e16a34",
       "expectedSamples": 86400,
       "validSamples": 82069,
+      "averageHz": 50.00132350826743,
       "files": {
         "frequency": "teias/2026/05/20260505.frequency.i16",
         "minute": "teias/2026/05/20260505.minute.json",
@@ -2233,6 +2358,7 @@
       "sha256": "a31e7e831358f653349bf5dc1f5ba15ffa1c7b65af9303e51bf91adca491d229",
       "expectedSamples": 86400,
       "validSamples": 81376,
+      "averageHz": 50.009989640680296,
       "files": {
         "frequency": "teias/2026/05/20260506.frequency.i16",
         "minute": "teias/2026/05/20260506.minute.json",
@@ -2248,6 +2374,7 @@
       "sha256": "b88c59539cfee5c9b21fbddf4a002eeeccaab19c3dcde7fe0f421c09cd6035ce",
       "expectedSamples": 86400,
       "validSamples": 39175,
+      "averageHz": 50.00117010848756,
       "files": {
         "frequency": "teias/2026/05/20260507.frequency.i16",
         "minute": "teias/2026/05/20260507.minute.json",
@@ -2263,6 +2390,7 @@
       "sha256": "de3ee3eb8abeb3fe3813d1acd23383b714553ffd4273f7190932056b0ead5c67",
       "expectedSamples": 86400,
       "validSamples": 32,
+      "averageHz": 49.987,
       "files": {
         "frequency": "teias/2026/05/20260511.frequency.i16",
         "minute": "teias/2026/05/20260511.minute.json",
@@ -2278,6 +2406,7 @@
       "sha256": "9401ddf84976403dcdb47e0620c43599cbddfdd8e6d0a20c93383a01eeff37f2",
       "expectedSamples": 86400,
       "validSamples": 36000,
+      "averageHz": 49.987,
       "files": {
         "frequency": "teias/2026/05/20260512.frequency.i16",
         "minute": "teias/2026/05/20260512.minute.json",
@@ -2293,6 +2422,7 @@
       "sha256": "39372d41662afba7ca9cf8642f9c9d18be5b215e17412fd08ac4f739f8a8340f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.990572916666665,
       "files": {
         "frequency": "teias/2026/05/20260513.frequency.i16",
         "minute": "teias/2026/05/20260513.minute.json",
@@ -2308,6 +2438,7 @@
       "sha256": "94454e474136d84f26db8ad1f371ccf2e1fd857779a0e39dede9b941e4b4142a",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99980719907408,
       "files": {
         "frequency": "teias/2026/05/20260514.frequency.i16",
         "minute": "teias/2026/05/20260514.minute.json",
@@ -2323,6 +2454,7 @@
       "sha256": "d4f7ceee447595d0d928442fd813be1626cdaad946db697c5e557f3210ef2bcc",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00116435185185,
       "files": {
         "frequency": "teias/2026/05/20260515.frequency.i16",
         "minute": "teias/2026/05/20260515.minute.json",
@@ -2338,6 +2470,7 @@
       "sha256": "a8572d7e3c0aef4a2cdac8718338ac18685f6b5dd138340c3f06776faab02529",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.999022222222216,
       "files": {
         "frequency": "teias/2026/05/20260516.frequency.i16",
         "minute": "teias/2026/05/20260516.minute.json",
@@ -2353,6 +2486,7 @@
       "sha256": "6c438d9e960201aeb0b2d9f5e2d7f163e0ea9ff5ed3e2b9f4289a489ab35d3b5",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99689996527778,
       "files": {
         "frequency": "teias/2026/05/20260517.frequency.i16",
         "minute": "teias/2026/05/20260517.minute.json",
@@ -2368,6 +2502,7 @@
       "sha256": "715b65998601364033a45b67e628b12a31d10d574efdffd17a1ce15b13aabdb6",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99795293981481,
       "files": {
         "frequency": "teias/2026/05/20260518.frequency.i16",
         "minute": "teias/2026/05/20260518.minute.json",
@@ -2383,6 +2518,7 @@
       "sha256": "c79c8216db1118e045cd6c16a7bb48b4f2f37fbcdeab51370b982fc6c42962c0",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00587582175926,
       "files": {
         "frequency": "teias/2026/05/20260519.frequency.i16",
         "minute": "teias/2026/05/20260519.minute.json",
@@ -2398,6 +2534,7 @@
       "sha256": "021b59e95bc042f362896e8aff7e09f8c37ec8a9b26207348207470be2a2afc1",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00372653935185,
       "files": {
         "frequency": "teias/2026/05/20260520.frequency.i16",
         "minute": "teias/2026/05/20260520.minute.json",
@@ -2413,6 +2550,7 @@
       "sha256": "9ca1e5f47900261880b22e305d0499bbc11582b82ba5fd899e82fa0cfde41be4",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.992976550925924,
       "files": {
         "frequency": "teias/2026/05/20260521.frequency.i16",
         "minute": "teias/2026/05/20260521.minute.json",
@@ -2428,6 +2566,7 @@
       "sha256": "5351a3d78b60f23bc38653dfc55cf912db36e928ff7314e978f186799b0a0e82",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.992801319444446,
       "files": {
         "frequency": "teias/2026/05/20260522.frequency.i16",
         "minute": "teias/2026/05/20260522.minute.json",
@@ -2443,6 +2582,7 @@
       "sha256": "3af9d71051b450b5f7fc5835c02b469b0bed14b9ab472ef9cdae39ee890babda",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.9925083912037,
       "files": {
         "frequency": "teias/2026/05/20260523.frequency.i16",
         "minute": "teias/2026/05/20260523.minute.json",
@@ -2458,6 +2598,7 @@
       "sha256": "3859cebe1fbe4f21026dd26458e0c9814da2d40438603010cb32b14225f63fe2",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99856532407407,
       "files": {
         "frequency": "teias/2026/05/20260524.frequency.i16",
         "minute": "teias/2026/05/20260524.minute.json",
@@ -2473,6 +2614,7 @@
       "sha256": "1446cbc0acf874e5947e0a40d34581ac9d80ed910abc0b1649e47d61fd43c48e",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.9922299537037,
       "files": {
         "frequency": "teias/2026/05/20260525.frequency.i16",
         "minute": "teias/2026/05/20260525.minute.json",
@@ -2488,6 +2630,7 @@
       "sha256": "b94f7cd36dd6d0162374c74acf4f2fc4563f7070e89d2e1756dbd211f37f21f1",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99092960648148,
       "files": {
         "frequency": "teias/2026/05/20260526.frequency.i16",
         "minute": "teias/2026/05/20260526.minute.json",
@@ -2503,6 +2646,7 @@
       "sha256": "3f48baf8ddad9349553ffc8acda3690f33a5a0e43c3b1d48d882565996de9985",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00142956018518,
       "files": {
         "frequency": "teias/2026/05/20260527.frequency.i16",
         "minute": "teias/2026/05/20260527.minute.json",
@@ -2518,6 +2662,7 @@
       "sha256": "5248fff3bf6727a8945244659a34bd95e2438021e344185eaa71c7de3c622722",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.004978703703706,
       "files": {
         "frequency": "teias/2026/05/20260528.frequency.i16",
         "minute": "teias/2026/05/20260528.minute.json",
@@ -2533,6 +2678,7 @@
       "sha256": "3e7951011109b5f178a09b1549f02f754f9dbe5598483a4655a0548d5c504ae0",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99505508101851,
       "files": {
         "frequency": "teias/2026/05/20260529.frequency.i16",
         "minute": "teias/2026/05/20260529.minute.json",
@@ -2548,6 +2694,7 @@
       "sha256": "49064c95c274ea4948f3d08e7bb62f2dfbdb0f98fc93bb735ac226e5bedcb3cc",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99324524305555,
       "files": {
         "frequency": "teias/2026/05/20260530.frequency.i16",
         "minute": "teias/2026/05/20260530.minute.json",
@@ -2563,6 +2710,7 @@
       "sha256": "e0bffc7c34624229d56b82efbf2a1f6052b2a06a8f22621fc9686c1eba6fe93e",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.9916511111111,
       "files": {
         "frequency": "teias/2026/05/20260531.frequency.i16",
         "minute": "teias/2026/05/20260531.minute.json",
@@ -2578,6 +2726,7 @@
       "sha256": "f02881d5e73a3209de0d6f587d89a6dd3cfbcc43513007a67a38fb9cc17aa530",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.990201712962964,
       "files": {
         "frequency": "teias/2026/06/20260601.frequency.i16",
         "minute": "teias/2026/06/20260601.minute.json",
@@ -2593,6 +2742,7 @@
       "sha256": "8836b3073e8de29b87c3b2827d66631687069aa2922a6baa734c636a9e5ff7ce",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.992365879629624,
       "files": {
         "frequency": "teias/2026/06/20260602.frequency.i16",
         "minute": "teias/2026/06/20260602.minute.json",
@@ -2608,6 +2758,7 @@
       "sha256": "b6d2ba9a0ba79c1b3a8c7abcab3e8039f91e1003bc892a8b5865931fcdd5ad52",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.9910300462963,
       "files": {
         "frequency": "teias/2026/06/20260603.frequency.i16",
         "minute": "teias/2026/06/20260603.minute.json",
@@ -2623,6 +2774,7 @@
       "sha256": "ef36bf68f65280c5c363e2e3ac4cc8e5ed454eb667f300c5187b1216d20ce14f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.005153935185184,
       "files": {
         "frequency": "teias/2026/06/20260604.frequency.i16",
         "minute": "teias/2026/06/20260604.minute.json",
@@ -2638,6 +2790,7 @@
       "sha256": "20cfc06f0a57e6b274389d4246551c75b515ce23952f2f2719dd40e59fdc43b7",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99786736111111,
       "files": {
         "frequency": "teias/2026/06/20260605.frequency.i16",
         "minute": "teias/2026/06/20260605.minute.json",
@@ -2653,6 +2806,7 @@
       "sha256": "b688debb6d05ceb23fab7c2f85170620bb5e645292affbfe019f3c1dd15847bb",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99692414351852,
       "files": {
         "frequency": "teias/2026/06/20260606.frequency.i16",
         "minute": "teias/2026/06/20260606.minute.json",
@@ -2668,6 +2822,7 @@
       "sha256": "9107d193fb9d25a29840619b038ff93206ab7a4d677d38e3f60e4d56aa7c256d",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.995402453703704,
       "files": {
         "frequency": "teias/2026/06/20260607.frequency.i16",
         "minute": "teias/2026/06/20260607.minute.json",
@@ -2683,6 +2838,7 @@
       "sha256": "2cbdc8408c8e8c5f8c5590b0a609e2b19c1c319cd772fe5f5fdfe3e2930b2f50",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99149658564814,
       "files": {
         "frequency": "teias/2026/06/20260608.frequency.i16",
         "minute": "teias/2026/06/20260608.minute.json",
@@ -2698,6 +2854,7 @@
       "sha256": "289c5672dc10e3f2848eda1c118d48e829d558cfd937f0f1eeea5564ad68a9d1",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99108856481482,
       "files": {
         "frequency": "teias/2026/06/20260609.frequency.i16",
         "minute": "teias/2026/06/20260609.minute.json",
@@ -2713,6 +2870,7 @@
       "sha256": "69fd4d5bd1091c6c8120cbc8fd7a684ceb3efd19792c202c8959be55591e0d6f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.9911164699074,
       "files": {
         "frequency": "teias/2026/06/20260610.frequency.i16",
         "minute": "teias/2026/06/20260610.minute.json",
@@ -2728,6 +2886,7 @@
       "sha256": "3b30db07cfb90a2dd41444be1d839115c3cee49fe00cbee7820bdfd4e2400e0e",
       "expectedSamples": 86400,
       "validSamples": 86399,
+      "averageHz": 49.995116783759066,
       "files": {
         "frequency": "teias/2026/06/20260611.frequency.i16",
         "minute": "teias/2026/06/20260611.minute.json",
@@ -2743,6 +2902,7 @@
       "sha256": "d91164fcaa064d46bb0bf8b1c4f72426e0e568d7e9e7c3be3d0f18054e1222bc",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.004855381944445,
       "files": {
         "frequency": "teias/2026/06/20260612.frequency.i16",
         "minute": "teias/2026/06/20260612.minute.json",
@@ -2758,6 +2918,7 @@
       "sha256": "d81c13eb79b417c4b11de7738fb6ac6e7d4fe3b414b80dc0d338a803aebe1867",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99500916666667,
       "files": {
         "frequency": "teias/2026/06/20260613.frequency.i16",
         "minute": "teias/2026/06/20260613.minute.json",
@@ -2773,6 +2934,7 @@
       "sha256": "91ec68e8399f76b59e64a4bbf923e6a882c249d50472e68f8fafa5e8adb9ce7b",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99677609953704,
       "files": {
         "frequency": "teias/2026/06/20260614.frequency.i16",
         "minute": "teias/2026/06/20260614.minute.json",
@@ -2788,6 +2950,7 @@
       "sha256": "6a1b3fddef5052e09700c255f843b2a60621c6b53f8cb6268c99f321527c877a",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99196274305556,
       "files": {
         "frequency": "teias/2026/06/20260615.frequency.i16",
         "minute": "teias/2026/06/20260615.minute.json",
@@ -2803,6 +2966,7 @@
       "sha256": "046b083ae06248edc288a769f42937bc4292551e764fdbee48428aa9f84620b4",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.994637499999996,
       "files": {
         "frequency": "teias/2026/06/20260616.frequency.i16",
         "minute": "teias/2026/06/20260616.minute.json",
@@ -2818,6 +2982,7 @@
       "sha256": "911fdf25de33df234a6cfcd1b60c628b48baf2ec2f110fab373d43cbfb556d7a",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99366828703704,
       "files": {
         "frequency": "teias/2026/06/20260617.frequency.i16",
         "minute": "teias/2026/06/20260617.minute.json",
@@ -2833,6 +2998,7 @@
       "sha256": "21609ddc366f5c2bc91aec1eaed58fcbc098e3306c7d5f90e6e019141c5d4c34",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.992030462962965,
       "files": {
         "frequency": "teias/2026/06/20260618.frequency.i16",
         "minute": "teias/2026/06/20260618.minute.json",
@@ -2848,6 +3014,7 @@
       "sha256": "2258a867a326f1979ffb14373851ddd82308439caa2997f44a6b72522f413c69",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.993377592592594,
       "files": {
         "frequency": "teias/2026/06/20260619.frequency.i16",
         "minute": "teias/2026/06/20260619.minute.json",
@@ -2863,6 +3030,7 @@
       "sha256": "5b160c757d95112f8990c143f55d6154dd50b906fc74861a52c903919bb2b377",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00212405092593,
       "files": {
         "frequency": "teias/2026/06/20260620.frequency.i16",
         "minute": "teias/2026/06/20260620.minute.json",
@@ -2878,6 +3046,7 @@
       "sha256": "a88353b6fe8f271a9445fe115e4fb6b14543ee8bf25ae6150a10aae7aba1f649",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.993273923611106,
       "files": {
         "frequency": "teias/2026/06/20260621.frequency.i16",
         "minute": "teias/2026/06/20260621.minute.json",
@@ -2893,6 +3062,7 @@
       "sha256": "cdd5a3b0048208eafeee335f406dc88476b6770c5bc02a458da609eaf6f82932",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.98976262731482,
       "files": {
         "frequency": "teias/2026/06/20260622.frequency.i16",
         "minute": "teias/2026/06/20260622.minute.json",
@@ -2908,6 +3078,7 @@
       "sha256": "1e3adea887c24f98674ad3d7c23e29a357c169c887681ed50d033c8a09f27b3d",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.98713165509259,
       "files": {
         "frequency": "teias/2026/06/20260623.frequency.i16",
         "minute": "teias/2026/06/20260623.minute.json",
@@ -2923,6 +3094,7 @@
       "sha256": "a50af88df6049e45af255f4ec4a3aabaad883705f60bc4d63f045fe488dbfb71",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.000326180555554,
       "files": {
         "frequency": "teias/2026/06/20260624.frequency.i16",
         "minute": "teias/2026/06/20260624.minute.json",
@@ -2938,6 +3110,7 @@
       "sha256": "cb8638ca211625ac423d13703c3b133bd7b289bb4f9879c2015773b3b0f31dee",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.01107744212963,
       "files": {
         "frequency": "teias/2026/06/20260625.frequency.i16",
         "minute": "teias/2026/06/20260625.minute.json",
@@ -2953,6 +3126,7 @@
       "sha256": "d5a35373fd6e1e5b0d9f13094d82b0f991f602c15ed6f0b938c15b830550158d",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99198738425926,
       "files": {
         "frequency": "teias/2026/06/20260626.frequency.i16",
         "minute": "teias/2026/06/20260626.minute.json",
@@ -2968,6 +3142,7 @@
       "sha256": "c488919f4713b43508abe1fec93c285875a222c618bb1a91b8418713bbaa9ff1",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.9897359837963,
       "files": {
         "frequency": "teias/2026/06/20260627.frequency.i16",
         "minute": "teias/2026/06/20260627.minute.json",
@@ -2983,6 +3158,7 @@
       "sha256": "5541a79cb0f1afad5e5d536474ba9ce36dae3a1e6291204c0a53875b26fc67a4",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99167813657408,
       "files": {
         "frequency": "teias/2026/06/20260628.frequency.i16",
         "minute": "teias/2026/06/20260628.minute.json",
@@ -2998,6 +3174,7 @@
       "sha256": "75e358d15a68469efbcbb7cf4d41decdf3217ca8061e5b7ebe0e00abf4244330",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.001922800925925,
       "files": {
         "frequency": "teias/2026/06/20260629.frequency.i16",
         "minute": "teias/2026/06/20260629.minute.json",
@@ -3013,6 +3190,7 @@
       "sha256": "4c58717363efde0a4ad9c59b15752cb778e49228497694fde0f0269d985238df",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00516885416666,
       "files": {
         "frequency": "teias/2026/06/20260630.frequency.i16",
         "minute": "teias/2026/06/20260630.minute.json",
@@ -3028,6 +3206,7 @@
       "sha256": "4a753f9057ad21306526abc5862d981876fb1a2c802280f96c31e8ca53fbd2d1",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.001618472222226,
       "files": {
         "frequency": "teias/2026/07/20260701.frequency.i16",
         "minute": "teias/2026/07/20260701.minute.json",
@@ -3043,6 +3222,7 @@
       "sha256": "7d4763d278719e5c21b96e7f038808b847888e7e8f402ff6e2b3b567674d628b",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00198396990741,
       "files": {
         "frequency": "teias/2026/07/20260702.frequency.i16",
         "minute": "teias/2026/07/20260702.minute.json",
@@ -3058,6 +3238,7 @@
       "sha256": "d6a9b676dc1b0686f4cadd43e49f2b8c8909a11459048e5ca80c31274d35a878",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.997274259259264,
       "files": {
         "frequency": "teias/2026/07/20260703.frequency.i16",
         "minute": "teias/2026/07/20260703.minute.json",
@@ -3073,6 +3254,7 @@
       "sha256": "b6d864e8785a12ed3be35c8f11a587daecb7745e03810fd70518e304376bcbec",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.000519849537035,
       "files": {
         "frequency": "teias/2026/07/20260704.frequency.i16",
         "minute": "teias/2026/07/20260704.minute.json",
@@ -3088,6 +3270,7 @@
       "sha256": "f662d9311b0b0bb5f79bba650b95af4251c13ec9efc839bbb4ebae00ca6c1a8f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00124005787037,
       "files": {
         "frequency": "teias/2026/07/20260705.frequency.i16",
         "minute": "teias/2026/07/20260705.minute.json",
@@ -3103,6 +3286,7 @@
       "sha256": "a182b579bdaed7b0fa28f0884fbedc4a0e922b6ee33c4b96290155c1d4f2395b",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00040454861111,
       "files": {
         "frequency": "teias/2026/07/20260706.frequency.i16",
         "minute": "teias/2026/07/20260706.minute.json",
@@ -3118,6 +3302,7 @@
       "sha256": "836c0fe5c32a20cbc02b12da083bd061626c8c3492c0157230cbf2535a8e13b2",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.997921238425924,
       "files": {
         "frequency": "teias/2026/07/20260707.frequency.i16",
         "minute": "teias/2026/07/20260707.minute.json",
@@ -3133,6 +3318,7 @@
       "sha256": "a633a27f8e8e7eacdaafa00a744f6585adf9f4d1513344d6ca981cbbcf702b39",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.9958003125,
       "files": {
         "frequency": "teias/2026/07/20260708.frequency.i16",
         "minute": "teias/2026/07/20260708.minute.json",
@@ -3148,6 +3334,7 @@
       "sha256": "98ee740768a7c9e4b897a7a6247aafde2df552e431e22fb4e0b391d628a4847e",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.000299571759264,
       "files": {
         "frequency": "teias/2026/07/20260709.frequency.i16",
         "minute": "teias/2026/07/20260709.minute.json",
@@ -3163,6 +3350,7 @@
       "sha256": "7e56dbd29bba444df6c69aa0c4b280a2201e00ada688924dfd2743e87acc0c42",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00018043981481,
       "files": {
         "frequency": "teias/2026/07/20260710.frequency.i16",
         "minute": "teias/2026/07/20260710.minute.json",
@@ -3178,6 +3366,7 @@
       "sha256": "81c34fa91b38214a822b6492fe3c7d44fdc80a29e0493c6c2fab19c45c08f25d",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99637827546296,
       "files": {
         "frequency": "teias/2026/07/20260711.frequency.i16",
         "minute": "teias/2026/07/20260711.minute.json",
@@ -3193,6 +3382,7 @@
       "sha256": "2ad83195061686328478d20bfa51e99b33f4f0fede18a83a445e8a732c20556a",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00039092592592,
       "files": {
         "frequency": "teias/2026/07/20260712.frequency.i16",
         "minute": "teias/2026/07/20260712.minute.json",
@@ -3208,6 +3398,7 @@
       "sha256": "2a9595fec65011f1fa1739de9b9f30d1f675ee550d4f459137fb356ff5f13c5f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99825956018519,
       "files": {
         "frequency": "teias/2026/07/20260713.frequency.i16",
         "minute": "teias/2026/07/20260713.minute.json",
@@ -3223,6 +3414,7 @@
       "sha256": "7dc49b20f26beff7059cb8264e09bd408e9d84b07c6f2c34c98721775d82cc72",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99923160879629,
       "files": {
         "frequency": "teias/2026/07/20260714.frequency.i16",
         "minute": "teias/2026/07/20260714.minute.json",
@@ -3238,6 +3430,7 @@
       "sha256": "bc8c9a5a38ca4323dc5718a64c3575cdc5156c1da15d64327f6f3d7644327150",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99530016203704,
       "files": {
         "frequency": "teias/2026/07/20260715.frequency.i16",
         "minute": "teias/2026/07/20260715.minute.json",
@@ -3253,6 +3446,7 @@
       "sha256": "c77771f77c4eb44733ee507c224424a2dba2c59e1df6a3a1cfd9d9897c02cb6c",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.998835335648145,
       "files": {
         "frequency": "teias/2026/07/20260716.frequency.i16",
         "minute": "teias/2026/07/20260716.minute.json",
@@ -3268,6 +3462,7 @@
       "sha256": "a1aa8eca70a3ab6fa4e4b93fdf259c97853159985263dfe15ff336b8951df856",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00747518518518,
       "files": {
         "frequency": "teias/2026/07/20260717.frequency.i16",
         "minute": "teias/2026/07/20260717.minute.json",
@@ -3283,6 +3478,7 @@
       "sha256": "7092a6c8f16071e2b2bfab7923b006c7edc7886b44b17255a6c153f0b2bcff2c",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99808074074074,
       "files": {
         "frequency": "teias/2026/07/20260718.frequency.i16",
         "minute": "teias/2026/07/20260718.minute.json",
@@ -3298,6 +3494,7 @@
       "sha256": "915615bbc8c4261f758282453b4ab13994b28c8c2f92e6889753b1cf2818a792",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99916555555556,
       "files": {
         "frequency": "teias/2026/07/20260719.frequency.i16",
         "minute": "teias/2026/07/20260719.minute.json",
@@ -3313,6 +3510,7 @@
       "sha256": "43b943cda825e3ec5e83abd98ee4b021efca94286c473266a6bdc99981e3afa2",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.997827962962965,
       "files": {
         "frequency": "teias/2026/07/20260720.frequency.i16",
         "minute": "teias/2026/07/20260720.minute.json",
@@ -3328,6 +3526,7 @@
       "sha256": "8f50cde811cdba5f6e275261a493d262f3048eb9682ecdc5728b2d44b81838a4",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99951847222222,
       "files": {
         "frequency": "teias/2026/07/20260721.frequency.i16",
         "minute": "teias/2026/07/20260721.minute.json",
@@ -3343,6 +3542,7 @@
       "sha256": "722c0b7136044a753f6908de7d6f6c141617428ffd60118d4f77662d8b570e72",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.000589178240745,
       "files": {
         "frequency": "teias/2026/07/20260722.frequency.i16",
         "minute": "teias/2026/07/20260722.minute.json",
@@ -3358,6 +3558,7 @@
       "sha256": "c7709551fba86205f6ae533f620d7c2f036a54c4744691b4ba724948098377ad",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.001536539351854,
       "files": {
         "frequency": "teias/2026/07/20260723.frequency.i16",
         "minute": "teias/2026/07/20260723.minute.json",
@@ -3373,6 +3574,7 @@
       "sha256": "3abc5563054f8a1549fa36810eab7030d6fd29e6099110c4acb534c5cc80b6cb",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.000980902777776,
       "files": {
         "frequency": "teias/2026/07/20260724.frequency.i16",
         "minute": "teias/2026/07/20260724.minute.json",
@@ -3388,6 +3590,7 @@
       "sha256": "e1ce8ef33fb0808dc2fef8287e061ab5055e08468d0c2ebc79fd0e0dfb922dcd",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00255892361111,
       "files": {
         "frequency": "teias/2026/07/20260725.frequency.i16",
         "minute": "teias/2026/07/20260725.minute.json",
@@ -3403,6 +3606,7 @@
       "sha256": "345e6c8f5340550eab4d70ae174d05f4c038a4d79b140c3ec388e7b35982e206",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.999271516203706,
       "files": {
         "frequency": "teias/2026/07/20260726.frequency.i16",
         "minute": "teias/2026/07/20260726.minute.json",
@@ -3418,6 +3622,7 @@
       "sha256": "1d430d0ae9a880d73c2381176443535ad2d69c9b718bee5b1752cc6dba8a2fff",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.996669999999995,
       "files": {
         "frequency": "teias/2026/07/20260727.frequency.i16",
         "minute": "teias/2026/07/20260727.minute.json",
@@ -3433,6 +3638,7 @@
       "sha256": "19b53234173e981a8b94db16f9cbdf5192cb4fd9c3a9d236f01c19c3e94bc64e",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00018914351852,
       "files": {
         "frequency": "teias/2026/07/20260728.frequency.i16",
         "minute": "teias/2026/07/20260728.minute.json",
@@ -3448,6 +3654,7 @@
       "sha256": "d81c8eeef8e06bd45999ab3176045f3025161003117a6732f99d8d530c1d7096",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00082416666666,
       "files": {
         "frequency": "teias/2026/07/20260729.frequency.i16",
         "minute": "teias/2026/07/20260729.minute.json",
@@ -3463,6 +3670,7 @@
       "sha256": "fbe1bdf2837851c87d09db7df119579310d3becd791af8034d60f5574ccc81ec",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.9975924537037,
       "files": {
         "frequency": "teias/2026/07/20260730.frequency.i16",
         "minute": "teias/2026/07/20260730.minute.json",
@@ -3478,6 +3686,7 @@
       "sha256": "c2715180b40884fbaf866474d74333e99bf4de591089d76b6fab98d99ab2075f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99864762731482,
       "files": {
         "frequency": "teias/2026/07/20260731.frequency.i16",
         "minute": "teias/2026/07/20260731.minute.json",
@@ -3493,6 +3702,7 @@
       "sha256": "b20cdc441a42b6e113dc2188ecc71d95b63db981e3f6a1c3cda8a222d2aeae98",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99770287037037,
       "files": {
         "frequency": "teias/2026/08/20260801.frequency.i16",
         "minute": "teias/2026/08/20260801.minute.json",
@@ -3508,6 +3718,7 @@
       "sha256": "78fabda26cdb84ac6706b3fa43f49f820a3e142306811aa5fa5d45eb2a14b06d",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99881293981482,
       "files": {
         "frequency": "teias/2026/08/20260802.frequency.i16",
         "minute": "teias/2026/08/20260802.minute.json",
@@ -3523,6 +3734,7 @@
       "sha256": "9fd544aa58d99158082a531a3d5977773b8f2923d468b0b7207c263ebb32f282",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99927993055556,
       "files": {
         "frequency": "teias/2026/08/20260803.frequency.i16",
         "minute": "teias/2026/08/20260803.minute.json",
@@ -3538,6 +3750,7 @@
       "sha256": "4d42cd64b5b4880c776bc03f83f9948698568e25feaa4286df19f3d11e5de3de",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.995384375,
       "files": {
         "frequency": "teias/2026/08/20260804.frequency.i16",
         "minute": "teias/2026/08/20260804.minute.json",
@@ -3553,6 +3766,7 @@
       "sha256": "507ffe7af3019a117dc5dbaba2ca514a1506a32bb2f130d02af3c77f2ce9153d",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.995244282407405,
       "files": {
         "frequency": "teias/2026/08/20260805.frequency.i16",
         "minute": "teias/2026/08/20260805.minute.json",
@@ -3568,6 +3782,7 @@
       "sha256": "132f48bc26f1be2deeb2c79d6b62406c0e3444903e330dd9130482c94c86c60e",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00604030092593,
       "files": {
         "frequency": "teias/2026/08/20260806.frequency.i16",
         "minute": "teias/2026/08/20260806.minute.json",
@@ -3583,6 +3798,7 @@
       "sha256": "20ee36c0cce2cbb691b6483781964ffa0bcfaa3f420a2cf2919df40c8d479dfc",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.006744814814816,
       "files": {
         "frequency": "teias/2026/08/20260807.frequency.i16",
         "minute": "teias/2026/08/20260807.minute.json",
@@ -3598,6 +3814,7 @@
       "sha256": "dce626fa2b8e03391c398f7c0a85c29330918fafdc68dbacebd8edd4ee0aa09d",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.001317962962965,
       "files": {
         "frequency": "teias/2026/08/20260808.frequency.i16",
         "minute": "teias/2026/08/20260808.minute.json",
@@ -3613,6 +3830,7 @@
       "sha256": "c7589cfcaf70752c1b1d08a5393dc700e1ddddbda98d911edee846466d82f6b6",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.000688726851855,
       "files": {
         "frequency": "teias/2026/08/20260809.frequency.i16",
         "minute": "teias/2026/08/20260809.minute.json",
@@ -3628,6 +3846,7 @@
       "sha256": "61f5a3f6905cdb383293143577c91d05249a52dc7c684e52b3c7f1acf7abce18",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99774101851852,
       "files": {
         "frequency": "teias/2026/08/20260810.frequency.i16",
         "minute": "teias/2026/08/20260810.minute.json",
@@ -3643,6 +3862,7 @@
       "sha256": "65639b9ad45cb71c74ae4e35a8cf938b11bae565157bee5e1adb5a6eaa696d67",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99813216435185,
       "files": {
         "frequency": "teias/2026/08/20260811.frequency.i16",
         "minute": "teias/2026/08/20260811.minute.json",
@@ -3658,6 +3878,7 @@
       "sha256": "26b76a19a9527a8d05e7014b705ee3e1b2e1fc8a342fc899ed47d7fca22ea12c",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00007145833333,
       "files": {
         "frequency": "teias/2026/08/20260812.frequency.i16",
         "minute": "teias/2026/08/20260812.minute.json",
@@ -3673,6 +3894,7 @@
       "sha256": "ca777c53a57036b087a22331118b80ea072d5a861556623fde46090550270d55",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99936260416666,
       "files": {
         "frequency": "teias/2026/08/20260813.frequency.i16",
         "minute": "teias/2026/08/20260813.minute.json",
@@ -3688,6 +3910,7 @@
       "sha256": "14bc23b38a1829fc9f58199caf9865b8fd4767fdbbfd3788d868d11b65c45fc8",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.999040613425926,
       "files": {
         "frequency": "teias/2026/08/20260814.frequency.i16",
         "minute": "teias/2026/08/20260814.minute.json",
@@ -3703,6 +3926,7 @@
       "sha256": "5647f460e7e95aec96666d5a523a1dc4e0e19d611f2dd57193dbdb2b799c3418",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.998742337962966,
       "files": {
         "frequency": "teias/2026/08/20260815.frequency.i16",
         "minute": "teias/2026/08/20260815.minute.json",
@@ -3718,6 +3942,7 @@
       "sha256": "f2b77a6c40e73daf8f94140af083cdd3ca670fc34330b64f05999212e2e29999",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00173368055555,
       "files": {
         "frequency": "teias/2026/08/20260816.frequency.i16",
         "minute": "teias/2026/08/20260816.minute.json",
@@ -3733,6 +3958,7 @@
       "sha256": "6ab8233d78e2b64aef3eb4e46a63156d107a9b3477ea588e3bd9fe9ddc925190",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99803194444444,
       "files": {
         "frequency": "teias/2026/08/20260817.frequency.i16",
         "minute": "teias/2026/08/20260817.minute.json",
@@ -3748,6 +3974,7 @@
       "sha256": "b1bcfa3592f44b5f1c645638b90cde58f7ceb630b709ea5aebec35c3a8da64dc",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.994127696759264,
       "files": {
         "frequency": "teias/2026/08/20260818.frequency.i16",
         "minute": "teias/2026/08/20260818.minute.json",
@@ -3763,6 +3990,7 @@
       "sha256": "686cb416e550c81ca9c46dd506ea6ffd3fc053645c2846817bd6418554f682cf",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99767305555555,
       "files": {
         "frequency": "teias/2026/08/20260819.frequency.i16",
         "minute": "teias/2026/08/20260819.minute.json",
@@ -3778,6 +4006,7 @@
       "sha256": "1caa0971e5f6c15ae5a1b3bfe4105186530fe800774f68951385fc6dd5069dac",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99711972222222,
       "files": {
         "frequency": "teias/2026/08/20260820.frequency.i16",
         "minute": "teias/2026/08/20260820.minute.json",
@@ -3793,6 +4022,7 @@
       "sha256": "b64e27d6ce221bdbd8de0ea1ae6e7bf0c7596461c200342e046d2d939e75836f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00563166666667,
       "files": {
         "frequency": "teias/2026/08/20260821.frequency.i16",
         "minute": "teias/2026/08/20260821.minute.json",
@@ -3808,6 +4038,7 @@
       "sha256": "50624b90b7734f050aa1e77c931084f724d612740f67a496ebc06b877d5b699d",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00659041666666,
       "files": {
         "frequency": "teias/2026/08/20260822.frequency.i16",
         "minute": "teias/2026/08/20260822.minute.json",
@@ -3823,6 +4054,7 @@
       "sha256": "42e4d2ef2662eeccacbc5225513c7e16f2cf7df8ddec961b494e4733679e41c2",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.999793761574075,
       "files": {
         "frequency": "teias/2026/08/20260823.frequency.i16",
         "minute": "teias/2026/08/20260823.minute.json",
@@ -3838,6 +4070,7 @@
       "sha256": "f71ffa21d1b8d22a6ac6544b6d487ca716c07b776f760b2a669f9c7088387a2e",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.996342731481484,
       "files": {
         "frequency": "teias/2026/08/20260824.frequency.i16",
         "minute": "teias/2026/08/20260824.minute.json",
@@ -3853,6 +4086,7 @@
       "sha256": "a7d9097a3265070a76d5cf1dadf672ad1787cf1ee166055e93f9b9a32b1da340",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99754737268519,
       "files": {
         "frequency": "teias/2026/08/20260825.frequency.i16",
         "minute": "teias/2026/08/20260825.minute.json",
@@ -3868,6 +4102,7 @@
       "sha256": "2a659278aebdf49e5139d33e7917e8bf0ee96e41139d6696a605fdb61027e3d7",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99275043981482,
       "files": {
         "frequency": "teias/2026/08/20260826.frequency.i16",
         "minute": "teias/2026/08/20260826.minute.json",
@@ -3883,6 +4118,7 @@
       "sha256": "19c48d4358d89bf4497cc98016b216dd456501bca4d7e31f8aed878cc611633a",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.990832650462956,
       "files": {
         "frequency": "teias/2026/08/20260827.frequency.i16",
         "minute": "teias/2026/08/20260827.minute.json",
@@ -3898,6 +4134,7 @@
       "sha256": "5c8d69203c2b7b9648b27e2d0bd7fbe4a758aed41eccfdb600979542eddeed33",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00375478009259,
       "files": {
         "frequency": "teias/2026/08/20260828.frequency.i16",
         "minute": "teias/2026/08/20260828.minute.json",
@@ -3913,6 +4150,7 @@
       "sha256": "61aeedddd15a04de535553c3f8be7f6f97d16c7bd652da0e9b09bf2ea558bbed",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00876356481482,
       "files": {
         "frequency": "teias/2026/08/20260829.frequency.i16",
         "minute": "teias/2026/08/20260829.minute.json",
@@ -3928,6 +4166,7 @@
       "sha256": "c17fec82e71f47e230b3d9c051634bb02bd21f3308c6420fd3e4e11edc101a82",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.008713622685185,
       "files": {
         "frequency": "teias/2026/08/20260830.frequency.i16",
         "minute": "teias/2026/08/20260830.minute.json",
@@ -3943,6 +4182,7 @@
       "sha256": "6d269fdcc53aba010eb5382683e7efd72e26ff66a80abb8c8ccf9e4c0af995b2",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.997296759259264,
       "files": {
         "frequency": "teias/2026/08/20260831.frequency.i16",
         "minute": "teias/2026/08/20260831.minute.json",
@@ -3958,6 +4198,7 @@
       "sha256": "6f6dabbec7a38bfcf747c3e6c4f4660466906a4917741833069eef69246a9842",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.992743946759255,
       "files": {
         "frequency": "teias/2026/09/20260901.frequency.i16",
         "minute": "teias/2026/09/20260901.minute.json",
@@ -3973,6 +4214,7 @@
       "sha256": "04c70cfdfc890a0f79286787f40616f9c786994384238da0d9d58dee91dcc60c",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99539890046296,
       "files": {
         "frequency": "teias/2026/09/20260902.frequency.i16",
         "minute": "teias/2026/09/20260902.minute.json",
@@ -3988,6 +4230,7 @@
       "sha256": "2b36f221ac3122ba0a12b499aa04c10d51ed1bacebc4309e7ef39f65ed3a36e3",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99806517361112,
       "files": {
         "frequency": "teias/2026/09/20260903.frequency.i16",
         "minute": "teias/2026/09/20260903.minute.json",
@@ -4003,6 +4246,7 @@
       "sha256": "00ae16e1bc4304081372319d7613f65b63e4510622957f972a07de86c82491ba",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99756982638889,
       "files": {
         "frequency": "teias/2026/09/20260904.frequency.i16",
         "minute": "teias/2026/09/20260904.minute.json",
@@ -4018,6 +4262,7 @@
       "sha256": "704d582dd147bda7d80fc8dbb43102e18b709352861c6891ce9eb94c359cdf11",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00907101851851,
       "files": {
         "frequency": "teias/2026/09/20260905.frequency.i16",
         "minute": "teias/2026/09/20260905.minute.json",
@@ -4033,6 +4278,7 @@
       "sha256": "7861ffd026a8a2891b01a5299a8edb6fe306a4f8798a1e339579d9b929582758",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00209430555555,
       "files": {
         "frequency": "teias/2026/09/20260906.frequency.i16",
         "minute": "teias/2026/09/20260906.minute.json",
@@ -4048,6 +4294,7 @@
       "sha256": "ec05e50e68a0503ba64f7c93ff36549043b0cc6320c1e53276ce1e9e0f83308d",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99968119212963,
       "files": {
         "frequency": "teias/2026/09/20260907.frequency.i16",
         "minute": "teias/2026/09/20260907.minute.json",
@@ -4063,6 +4310,7 @@
       "sha256": "969969ea94f25ecea9cdef1f2d275c3c2fc50aaa173c659cb1dd860f7b88fa7a",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.999510046296294,
       "files": {
         "frequency": "teias/2026/09/20260908.frequency.i16",
         "minute": "teias/2026/09/20260908.minute.json",
@@ -4078,6 +4326,7 @@
       "sha256": "b844e9cf2c1b84a2c75c6710a4a25860ff0574db8f85303f3afc0b0aa492ef7b",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.9979230787037,
       "files": {
         "frequency": "teias/2026/09/20260909.frequency.i16",
         "minute": "teias/2026/09/20260909.minute.json",
@@ -4093,6 +4342,7 @@
       "sha256": "6621d29514ba268e6a9a35cfc601cc20cf979fba0c5254764f4d3de214a90bda",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99537679398148,
       "files": {
         "frequency": "teias/2026/09/20260910.frequency.i16",
         "minute": "teias/2026/09/20260910.minute.json",
@@ -4108,6 +4358,7 @@
       "sha256": "867d04d42674e9498d313cd10539e09b0838b699d1e4dca56717d580ea1a377f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.993153622685185,
       "files": {
         "frequency": "teias/2026/09/20260911.frequency.i16",
         "minute": "teias/2026/09/20260911.minute.json",
@@ -4123,6 +4374,7 @@
       "sha256": "b3eb7e850f7ee8bfa128559ef5f0cea81be8ca0cd29e458d899321792a67d54d",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99900958333334,
       "files": {
         "frequency": "teias/2026/09/20260912.frequency.i16",
         "minute": "teias/2026/09/20260912.minute.json",
@@ -4138,6 +4390,7 @@
       "sha256": "8cb1b83499ccc745c19e9f9008d07534ceb734796b9c99c03002f57f7d28df5b",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00874186342593,
       "files": {
         "frequency": "teias/2026/09/20260913.frequency.i16",
         "minute": "teias/2026/09/20260913.minute.json",
@@ -4153,6 +4406,7 @@
       "sha256": "156e6ff84dd6e21ecffcea5e09de5d05faf733b84a6c30e58edd1393a2df662b",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00077119212963,
       "files": {
         "frequency": "teias/2026/09/20260914.frequency.i16",
         "minute": "teias/2026/09/20260914.minute.json",
@@ -4168,6 +4422,7 @@
       "sha256": "337119d733e2cf4e3a4c383ce488d25a7806b5383212af7b12cdb03d94d98f2a",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00039298611111,
       "files": {
         "frequency": "teias/2026/09/20260915.frequency.i16",
         "minute": "teias/2026/09/20260915.minute.json",
@@ -4183,6 +4438,7 @@
       "sha256": "ce38962e327ac432933fe32de4fb6a919f9ee77be022cb947685b1fba3564f22",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.991484050925926,
       "files": {
         "frequency": "teias/2026/09/20260916.frequency.i16",
         "minute": "teias/2026/09/20260916.minute.json",
@@ -4198,6 +4454,7 @@
       "sha256": "93991863ea04a7d91c4e9f09aa7bb49d2626ba30241bbfeb6963affa132edb1b",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00013758101852,
       "files": {
         "frequency": "teias/2026/09/20260917.frequency.i16",
         "minute": "teias/2026/09/20260917.minute.json",
@@ -4213,6 +4470,7 @@
       "sha256": "5f50c97496f4b661dcd92efa43d2852f7357a7a93abd823fe0ede5b0de0bfd8a",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99947608796297,
       "files": {
         "frequency": "teias/2026/09/20260918.frequency.i16",
         "minute": "teias/2026/09/20260918.minute.json",
@@ -4228,6 +4486,7 @@
       "sha256": "5d4267b7b700c95a29340979a16cb396aef3517db8b1b727210150e007fe9b45",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.997894027777775,
       "files": {
         "frequency": "teias/2026/09/20260919.frequency.i16",
         "minute": "teias/2026/09/20260919.minute.json",
@@ -4243,6 +4502,7 @@
       "sha256": "07124e1ebbb9f52fbfdd36db19051dee145436475a6c26336cff04ce0192959c",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00124155092592,
       "files": {
         "frequency": "teias/2026/09/20260920.frequency.i16",
         "minute": "teias/2026/09/20260920.minute.json",
@@ -4258,6 +4518,7 @@
       "sha256": "e1afd6b2ced5999e64e5d4210f1497acce570e5b26148c18a6692d38a701d8e6",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99926899305556,
       "files": {
         "frequency": "teias/2026/09/20260921.frequency.i16",
         "minute": "teias/2026/09/20260921.minute.json",
@@ -4273,6 +4534,7 @@
       "sha256": "d636a17d5079748d13105f069333b26dd5385b8e7f7a0c103b536414053a9a9e",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99874912037037,
       "files": {
         "frequency": "teias/2026/09/20260922.frequency.i16",
         "minute": "teias/2026/09/20260922.minute.json",
@@ -4288,6 +4550,7 @@
       "sha256": "06f65b90fd020ceb37e840a3f0f9b754fccf08f08d20cb056d7f96451818b184",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99863925925926,
       "files": {
         "frequency": "teias/2026/09/20260923.frequency.i16",
         "minute": "teias/2026/09/20260923.minute.json",
@@ -4303,6 +4566,7 @@
       "sha256": "933bdc01580f88119200ddcab96b2f4f4d3b41befa6b86c80e7e19677d27b6fb",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99617644675926,
       "files": {
         "frequency": "teias/2026/09/20260924.frequency.i16",
         "minute": "teias/2026/09/20260924.minute.json",
@@ -4318,6 +4582,7 @@
       "sha256": "ec242e3675ed0a73715c2bd14e303399c2b7eb097bf8f09553c855b252b6bfb9",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.0074337962963,
       "files": {
         "frequency": "teias/2026/09/20260925.frequency.i16",
         "minute": "teias/2026/09/20260925.minute.json",
@@ -4333,6 +4598,7 @@
       "sha256": "cce1c208501e4f4b2f8bfd6c77d9c92ed37fbd24c9508676af2db94bcd39798c",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00623710648148,
       "files": {
         "frequency": "teias/2026/09/20260926.frequency.i16",
         "minute": "teias/2026/09/20260926.minute.json",
@@ -4348,6 +4614,7 @@
       "sha256": "c32dedcc5a876c11c49f7bf4bb60f682f00aa238e38ff3f61b0bda4927e9e7ab",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00201171296296,
       "files": {
         "frequency": "teias/2026/09/20260927.frequency.i16",
         "minute": "teias/2026/09/20260927.minute.json",
@@ -4363,6 +4630,7 @@
       "sha256": "69aa4a9de7401cd861b470c7da8eb2ecdfade6ed5b5a450c588009956841d29d",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.9986030787037,
       "files": {
         "frequency": "teias/2026/09/20260928.frequency.i16",
         "minute": "teias/2026/09/20260928.minute.json",
@@ -4378,6 +4646,7 @@
       "sha256": "e445a832388bd64294324b0cb3b510c5fb27ddc1dc99c6b013e1ca158c66dcb5",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99725046296297,
       "files": {
         "frequency": "teias/2026/09/20260929.frequency.i16",
         "minute": "teias/2026/09/20260929.minute.json",
@@ -4393,6 +4662,7 @@
       "sha256": "dc7222c744acdad19991b324a8c5777533843f3ea5837aa3bbd2e21740c3be06",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00791762731481,
       "files": {
         "frequency": "teias/2026/09/20260930.frequency.i16",
         "minute": "teias/2026/09/20260930.minute.json",
@@ -4408,6 +4678,7 @@
       "sha256": "355ebdcc505348805060f10fb7571ff8c2c55481d4dc537075992720e581dd12",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00254056712963,
       "files": {
         "frequency": "teias/2026/10/20261001.frequency.i16",
         "minute": "teias/2026/10/20261001.minute.json",
@@ -4423,6 +4694,7 @@
       "sha256": "437906fa62ad2ea1da23a42d0c7b774701a1b907c54eaa27269d2ea7243ccd0a",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.999923437499994,
       "files": {
         "frequency": "teias/2026/10/20261002.frequency.i16",
         "minute": "teias/2026/10/20261002.minute.json",
@@ -4438,6 +4710,7 @@
       "sha256": "ed0bd8d5fa3c8c2e4ef0ad99f206ea8b5fea91d39c2aaefb2b250f02ac23a8f2",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.999482534722226,
       "files": {
         "frequency": "teias/2026/10/20261003.frequency.i16",
         "minute": "teias/2026/10/20261003.minute.json",
@@ -4453,6 +4726,7 @@
       "sha256": "40d9894de27c0d259adad1aec79ca7258098ad62d6171691c1faf9227ac93088",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.002659675925926,
       "files": {
         "frequency": "teias/2026/10/20261004.frequency.i16",
         "minute": "teias/2026/10/20261004.minute.json",
@@ -4468,6 +4742,7 @@
       "sha256": "b78161616e5560e0829509cb5df54ac23d507b719780517b1ed6e509a8787bfd",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99115740740741,
       "files": {
         "frequency": "teias/2026/10/20261005.frequency.i16",
         "minute": "teias/2026/10/20261005.minute.json",
@@ -4483,6 +4758,7 @@
       "sha256": "9d2796fed40829e2af2b8337706943040fd66bd60df97fcc99c6c199344202ec",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99982376157408,
       "files": {
         "frequency": "teias/2026/10/20261006.frequency.i16",
         "minute": "teias/2026/10/20261006.minute.json",
@@ -4498,6 +4774,7 @@
       "sha256": "ba2028440fe4618766352816b109083892a78aee336cf4a50171943ff55fdae1",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.998651018518515,
       "files": {
         "frequency": "teias/2026/10/20261007.frequency.i16",
         "minute": "teias/2026/10/20261007.minute.json",
@@ -4513,6 +4790,7 @@
       "sha256": "3303d356b55ecea0cbd35c458b93ef390bc33bb7379718f6102a69a80ca2d69f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.997991122685185,
       "files": {
         "frequency": "teias/2026/10/20261008.frequency.i16",
         "minute": "teias/2026/10/20261008.minute.json",
@@ -4528,6 +4806,7 @@
       "sha256": "f63400dd0a43b899ece5246bba5222fccfbf8f4fc2ea14fe4411db691f2d4b45",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.997971041666666,
       "files": {
         "frequency": "teias/2026/10/20261009.frequency.i16",
         "minute": "teias/2026/10/20261009.minute.json",
@@ -4543,6 +4822,7 @@
       "sha256": "71734498c980610aee2c4a2f74b846a5f1a95cb79da07ef082bb2b4896795dd8",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99673806712963,
       "files": {
         "frequency": "teias/2026/10/20261010.frequency.i16",
         "minute": "teias/2026/10/20261010.minute.json",
@@ -4558,6 +4838,7 @@
       "sha256": "53ed12d73c47a4a9bef7ff18424853b27bcde0ac5546eea0f4494e0f5fc6809a",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99721533564815,
       "files": {
         "frequency": "teias/2026/10/20261011.frequency.i16",
         "minute": "teias/2026/10/20261011.minute.json",
@@ -4573,6 +4854,7 @@
       "sha256": "eaaf3e4a90cb9201f335bc8ffdcd871c816782f07b2bac55ecf6ab4981033b0c",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00011824074074,
       "files": {
         "frequency": "teias/2026/10/20261012.frequency.i16",
         "minute": "teias/2026/10/20261012.minute.json",
@@ -4588,6 +4870,7 @@
       "sha256": "7674d78d4077a8fc6780244250000b032a988d9b4c39323fd83d6106369687b3",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99412138888889,
       "files": {
         "frequency": "teias/2026/10/20261013.frequency.i16",
         "minute": "teias/2026/10/20261013.minute.json",
@@ -4603,6 +4886,7 @@
       "sha256": "5f79969cdee7930d4777ae48f31c60afe9ee8d1f8b935e7357807794f36e2bd7",
       "expectedSamples": 86400,
       "validSamples": 82800,
+      "averageHz": 49.99402161835749,
       "files": {
         "frequency": "teias/2026/10/20261014.frequency.i16",
         "minute": "teias/2026/10/20261014.minute.json",
@@ -4618,6 +4902,7 @@
       "sha256": "dc8e54093a7abbadc09c442135cf3653901dd1a376b976307b7f9bc515ccb1d2",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.000041585648155,
       "files": {
         "frequency": "teias/2026/10/20261015.frequency.i16",
         "minute": "teias/2026/10/20261015.minute.json",
@@ -4633,6 +4918,7 @@
       "sha256": "a44bb9cc0b6df54429597d5de04da41c1597efb6f19d1b606fda3852292837cd",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00575821759259,
       "files": {
         "frequency": "teias/2026/10/20261016.frequency.i16",
         "minute": "teias/2026/10/20261016.minute.json",
@@ -4648,6 +4934,7 @@
       "sha256": "91afa99559dbf1ab3ba4c6c8e6b3171b0705f411d6a3b4e4958c874dbecb83d7",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99340320601851,
       "files": {
         "frequency": "teias/2026/10/20261017.frequency.i16",
         "minute": "teias/2026/10/20261017.minute.json",
@@ -4663,6 +4950,7 @@
       "sha256": "93becca07fa0c94a57f18beb19a39fd36c6df71c08a2ec8c9e55ba7aabf311dc",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.994064907407406,
       "files": {
         "frequency": "teias/2026/10/20261018.frequency.i16",
         "minute": "teias/2026/10/20261018.minute.json",
@@ -4678,6 +4966,7 @@
       "sha256": "29c1364bfb738f81dd31bd36993032d9eae375f265d4c6541f20e343b0930ca8",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.006071122685185,
       "files": {
         "frequency": "teias/2026/10/20261019.frequency.i16",
         "minute": "teias/2026/10/20261019.minute.json",
@@ -4693,6 +4982,7 @@
       "sha256": "b6a5d5ce1c2230497455fc36cbb7947e56177f766c543e86170d2fb9281e472c",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.005212696759266,
       "files": {
         "frequency": "teias/2026/10/20261020.frequency.i16",
         "minute": "teias/2026/10/20261020.minute.json",
@@ -4708,6 +4998,7 @@
       "sha256": "98c27bc46b510d359b7ea67faf4f46f6e04024ff56fd64ef233b841a42c5db71",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99356502314815,
       "files": {
         "frequency": "teias/2026/10/20261021.frequency.i16",
         "minute": "teias/2026/10/20261021.minute.json",
@@ -4723,6 +5014,7 @@
       "sha256": "46da4f23cf6c84e873d47d40a7f44befe0afb3e6fe1f1450b4fb8529fc5156f8",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99670440972222,
       "files": {
         "frequency": "teias/2026/10/20261022.frequency.i16",
         "minute": "teias/2026/10/20261022.minute.json",
@@ -4738,6 +5030,7 @@
       "sha256": "84164b664d05841caaee279a50ed895c61bf36ce5bbef0cbacb9fbcd4541cabd",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00838515046296,
       "files": {
         "frequency": "teias/2026/10/20261023.frequency.i16",
         "minute": "teias/2026/10/20261023.minute.json",
@@ -4753,6 +5046,7 @@
       "sha256": "e8298e1de9435858152acb7e8b20c79307386b9349e84d8a5fb6cf5ebd880269",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00781540509259,
       "files": {
         "frequency": "teias/2026/10/20261024.frequency.i16",
         "minute": "teias/2026/10/20261024.minute.json",
@@ -4768,6 +5062,7 @@
       "sha256": "56ba9ef11a8a5c27b49522d1005f104f93ead7aa64e6023083bb114dde114241",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99454386574074,
       "files": {
         "frequency": "teias/2026/10/20261025.frequency.i16",
         "minute": "teias/2026/10/20261025.minute.json",
@@ -4783,6 +5078,7 @@
       "sha256": "822501c1e86ed8901115b610dce85ddfa7584a71febdd44648d21c7474582696",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99227305555556,
       "files": {
         "frequency": "teias/2026/10/20261026.frequency.i16",
         "minute": "teias/2026/10/20261026.minute.json",
@@ -4798,6 +5094,7 @@
       "sha256": "14df885e877c55af64308f29e14db6d50e53e9b7343e0497939b35c4ce8b07fb",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99250951388888,
       "files": {
         "frequency": "teias/2026/10/20261027.frequency.i16",
         "minute": "teias/2026/10/20261027.minute.json",
@@ -4813,6 +5110,7 @@
       "sha256": "434deaae228f895db6b2854c4d42e9408196a0b9e142a5431b334e09c6cb12c4",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00428554398148,
       "files": {
         "frequency": "teias/2026/10/20261028.frequency.i16",
         "minute": "teias/2026/10/20261028.minute.json",
@@ -4828,6 +5126,7 @@
       "sha256": "65e8bbd3712f19f453d677736a1c7be9ee4a183918f1a55c78cd7781a4320270",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00551015046296,
       "files": {
         "frequency": "teias/2026/10/20261029.frequency.i16",
         "minute": "teias/2026/10/20261029.minute.json",
@@ -4843,6 +5142,7 @@
       "sha256": "4151f03da7cf5b99a18452e1073c7200f5d685d8b83b8cee7b3e9aa30308f4c9",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99699482638889,
       "files": {
         "frequency": "teias/2026/10/20261030.frequency.i16",
         "minute": "teias/2026/10/20261030.minute.json",
@@ -4858,6 +5158,7 @@
       "sha256": "1878c09fd97f68d8ae9587c5ea64e4b015499d9492aa75246f9d147e836d1f4d",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.996530729166665,
       "files": {
         "frequency": "teias/2026/10/20261031.frequency.i16",
         "minute": "teias/2026/10/20261031.minute.json",
@@ -4873,6 +5174,7 @@
       "sha256": "5864af1d40185134f282c8aa19fac286977313d3393ed12d7d7091873315aae8",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.997835162037035,
       "files": {
         "frequency": "teias/2026/11/20261101.frequency.i16",
         "minute": "teias/2026/11/20261101.minute.json",
@@ -4888,6 +5190,7 @@
       "sha256": "d3304abe8e1bb6775a1dbf32b963ba64b764d711adf2a3db1c1ddc74580b51da",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99867564814815,
       "files": {
         "frequency": "teias/2026/11/20261102.frequency.i16",
         "minute": "teias/2026/11/20261102.minute.json",
@@ -4903,6 +5206,7 @@
       "sha256": "36fafa8e8874839bc8743d738b6acee32fadcab05f98ae8d3f2708d8463c31d8",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00875021990741,
       "files": {
         "frequency": "teias/2026/11/20261103.frequency.i16",
         "minute": "teias/2026/11/20261103.minute.json",
@@ -4918,6 +5222,7 @@
       "sha256": "ebbb01aa8b9a0e630c919f35dfa4ade68164958f801bd75976e74d6226c42709",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99834324074074,
       "files": {
         "frequency": "teias/2026/11/20261104.frequency.i16",
         "minute": "teias/2026/11/20261104.minute.json",
@@ -4933,6 +5238,7 @@
       "sha256": "270b98f49848a62f2f2570fb9efe9ec6bed451d6aabcb61dda9194bf421019b5",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99853699074074,
       "files": {
         "frequency": "teias/2026/11/20261105.frequency.i16",
         "minute": "teias/2026/11/20261105.minute.json",
@@ -4948,6 +5254,7 @@
       "sha256": "531977230a53b933073e7af2f208f6d930aa312367488c1e9c2722e9efb5f894",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99708890046296,
       "files": {
         "frequency": "teias/2026/11/20261106.frequency.i16",
         "minute": "teias/2026/11/20261106.minute.json",
@@ -4963,6 +5270,7 @@
       "sha256": "8b805e6eabf9d80e23da08ab58cf59f9b562b2a1794bf34fc375b9f95ae15756",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99879184027778,
       "files": {
         "frequency": "teias/2026/11/20261107.frequency.i16",
         "minute": "teias/2026/11/20261107.minute.json",
@@ -4978,6 +5286,7 @@
       "sha256": "f8bf65b506fbc885a21209d0b3e9e869382d204a0cd74a71de55d0eda5401b5b",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.998406145833336,
       "files": {
         "frequency": "teias/2026/11/20261108.frequency.i16",
         "minute": "teias/2026/11/20261108.minute.json",
@@ -4993,6 +5302,7 @@
       "sha256": "81d636f008532fdb99e314bfce8e9b4e9de8a236f2cb512c03f43a92beaeadeb",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.98555832175926,
       "files": {
         "frequency": "teias/2026/11/20261109.frequency.i16",
         "minute": "teias/2026/11/20261109.minute.json",
@@ -5008,6 +5318,7 @@
       "sha256": "44d0251efdb74b52f567c56d113d40730b44ae98b9a425a13781826e5919652f",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00016185185186,
       "files": {
         "frequency": "teias/2026/11/20261110.frequency.i16",
         "minute": "teias/2026/11/20261110.minute.json",
@@ -5023,6 +5334,7 @@
       "sha256": "216261fa75c260125656e04ab25892c9a04b2e8c79390f151a9ff049d55c33e6",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00306341435185,
       "files": {
         "frequency": "teias/2026/11/20261111.frequency.i16",
         "minute": "teias/2026/11/20261111.minute.json",
@@ -5038,6 +5350,7 @@
       "sha256": "c7aafb6ff99c4946d782c4afa8126a877547550b9daf5ad0170cd5dfcd1122b3",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00207849537038,
       "files": {
         "frequency": "teias/2026/11/20261112.frequency.i16",
         "minute": "teias/2026/11/20261112.minute.json",
@@ -5053,6 +5366,7 @@
       "sha256": "c15eded13e3bda7448957b417fc694fd0db5c3d6aa84d27641170ae5a5499abd",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.0122071412037,
       "files": {
         "frequency": "teias/2026/11/20261113.frequency.i16",
         "minute": "teias/2026/11/20261113.minute.json",
@@ -5068,6 +5382,7 @@
       "sha256": "875095c44c2ede85b2e5f5d9d9af113d5bf455a81ca194bf3526a3fb80fca6d0",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00673591435185,
       "files": {
         "frequency": "teias/2026/11/20261114.frequency.i16",
         "minute": "teias/2026/11/20261114.minute.json",
@@ -5083,6 +5398,7 @@
       "sha256": "01ae3b16805e912d85f8a8c736ffd8e30bc83a11f8937c3b9cb77fb23450b167",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.996683113425924,
       "files": {
         "frequency": "teias/2026/11/20261115.frequency.i16",
         "minute": "teias/2026/11/20261115.minute.json",
@@ -5098,6 +5414,7 @@
       "sha256": "c3aef1c1398bc2e54632f9bcc903d9370447b8d61066bb6bc5c24b639ca1898e",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99582585648148,
       "files": {
         "frequency": "teias/2026/11/20261116.frequency.i16",
         "minute": "teias/2026/11/20261116.minute.json",
@@ -5113,6 +5430,7 @@
       "sha256": "d397646616223f901f628411fc6f1b42f9f601e65c9a3ee0d56e2caf587e09f7",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99817803240741,
       "files": {
         "frequency": "teias/2026/11/20261117.frequency.i16",
         "minute": "teias/2026/11/20261117.minute.json",
@@ -5128,6 +5446,7 @@
       "sha256": "2a13130c6fc414af82f276d491e85869e20730a94ebc81abe975bf035a9ebe07",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00002394675926,
       "files": {
         "frequency": "teias/2026/11/20261118.frequency.i16",
         "minute": "teias/2026/11/20261118.minute.json",
@@ -5143,6 +5462,7 @@
       "sha256": "c1387c6f7d0c3e6a858570f4cedf796c39313035a7e8181d8f4fd1069f07c052",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.998397476851856,
       "files": {
         "frequency": "teias/2026/11/20261119.frequency.i16",
         "minute": "teias/2026/11/20261119.minute.json",
@@ -5158,6 +5478,7 @@
       "sha256": "8b85182ca102b768a1c9c4a002fdcc21dbd8caa912585858616acd227951c3c1",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.993630717592595,
       "files": {
         "frequency": "teias/2026/11/20261120.frequency.i16",
         "minute": "teias/2026/11/20261120.minute.json",
@@ -5173,6 +5494,7 @@
       "sha256": "4794c03fc720e1dc6b9f928f40fe4a2ccad400eba3c96e84fe440e2da5c2b47b",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.996338368055554,
       "files": {
         "frequency": "teias/2026/11/20261121.frequency.i16",
         "minute": "teias/2026/11/20261121.minute.json",
@@ -5188,6 +5510,7 @@
       "sha256": "5b5fdc64bfe3c054a1b1e6bbfff2a45e1921c67542a62e48b50b95adef193e42",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00654086805556,
       "files": {
         "frequency": "teias/2026/11/20261122.frequency.i16",
         "minute": "teias/2026/11/20261122.minute.json",
@@ -5203,6 +5526,7 @@
       "sha256": "df1c13d68280609e434f6428101075f0fb09500cd53e0a3d9a3c4411a616ae30",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.007139699074074,
       "files": {
         "frequency": "teias/2026/11/20261123.frequency.i16",
         "minute": "teias/2026/11/20261123.minute.json",
@@ -5218,6 +5542,7 @@
       "sha256": "929d5a5926baf186fafdd608c3377caa3b8d699327fddf620a3fd38caeb8ab90",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99419761574074,
       "files": {
         "frequency": "teias/2026/11/20261124.frequency.i16",
         "minute": "teias/2026/11/20261124.minute.json",
@@ -5233,6 +5558,7 @@
       "sha256": "1c6c4028912a6a063ab3bc5800b2c29e67573a1b1330e5bcca9a265ae5131ed0",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99211916666667,
       "files": {
         "frequency": "teias/2026/11/20261125.frequency.i16",
         "minute": "teias/2026/11/20261125.minute.json",
@@ -5248,6 +5574,7 @@
       "sha256": "0e3b4e65d9f7c966184971be784893bcf9a125dc401c70d8a09ecc7974b24d08",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99664523148148,
       "files": {
         "frequency": "teias/2026/11/20261126.frequency.i16",
         "minute": "teias/2026/11/20261126.minute.json",
@@ -5263,6 +5590,7 @@
       "sha256": "99c33384d923b2eff210d25090b7d79a88f6f2071ee4214d64e3e67ce42fb222",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00618974537037,
       "files": {
         "frequency": "teias/2026/11/20261127.frequency.i16",
         "minute": "teias/2026/11/20261127.minute.json",
@@ -5278,6 +5606,7 @@
       "sha256": "c97f1b4331be2294cee4fcbace358405c3aa0a11553e838ab83e8246cd7ab8a6",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00142956018519,
       "files": {
         "frequency": "teias/2026/11/20261128.frequency.i16",
         "minute": "teias/2026/11/20261128.minute.json",
@@ -5293,6 +5622,7 @@
       "sha256": "e36410f07d5c053bcd8d62da313ad30dce85f415c17716b72f8072133b2bd2bc",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99371048611111,
       "files": {
         "frequency": "teias/2026/11/20261129.frequency.i16",
         "minute": "teias/2026/11/20261129.minute.json",
@@ -5308,6 +5638,7 @@
       "sha256": "e2257ee13cd8fe7be23b19874ae526ea64cb13978d634b5841ce2208a5cc9da2",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00441945601852,
       "files": {
         "frequency": "teias/2026/11/20261130.frequency.i16",
         "minute": "teias/2026/11/20261130.minute.json",
@@ -5323,6 +5654,7 @@
       "sha256": "00c7f773762b27c26ea4f63d684e980422e1d16032fc56976ea26cdc05e19c3d",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00665633101852,
       "files": {
         "frequency": "teias/2026/12/20261201.frequency.i16",
         "minute": "teias/2026/12/20261201.minute.json",
@@ -5338,6 +5670,7 @@
       "sha256": "d3c8cfecc095ea713c7afffe4df7fad32edafb9f7a9f26a3c6ac8ce74065a95d",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99335695601852,
       "files": {
         "frequency": "teias/2026/12/20261202.frequency.i16",
         "minute": "teias/2026/12/20261202.minute.json",
@@ -5353,6 +5686,7 @@
       "sha256": "595f4b90683c93320268847db4ea2b0689a2f259c18022b0ce14fd80b5860d0e",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.9852275462963,
       "files": {
         "frequency": "teias/2026/12/20261203.frequency.i16",
         "minute": "teias/2026/12/20261203.minute.json",
@@ -5368,6 +5702,7 @@
       "sha256": "8a84da0dc51a91c11504ca99d28da71280b25873cdeccdb50be5942f9fb6fba7",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.005083703703704,
       "files": {
         "frequency": "teias/2026/12/20261204.frequency.i16",
         "minute": "teias/2026/12/20261204.minute.json",
@@ -5383,6 +5718,7 @@
       "sha256": "33e55818caf3ba826cc06b6878c06590966ef15ef48aea0aae1899c602df0bbc",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.002976539351856,
       "files": {
         "frequency": "teias/2026/12/20261205.frequency.i16",
         "minute": "teias/2026/12/20261205.minute.json",
@@ -5398,6 +5734,7 @@
       "sha256": "005eeecb0a712257791dfb5d9315d6a5d8f24bd75699a6c1f4e9e053c1b4d8cd",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 50.00572560185185,
       "files": {
         "frequency": "teias/2026/12/20261206.frequency.i16",
         "minute": "teias/2026/12/20261206.minute.json",
@@ -5413,6 +5750,7 @@
       "sha256": "6eefaa2997713cf6855af2e59e13e75b008551787af73bf40ce769f8414a18d6",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.990330937500005,
       "files": {
         "frequency": "teias/2026/12/20261207.frequency.i16",
         "minute": "teias/2026/12/20261207.minute.json",
@@ -5428,6 +5766,7 @@
       "sha256": "c1041542adf8acb05eab4c9def13891664f54f19574bffad3e994dcdd63adacc",
       "expectedSamples": 86400,
       "validSamples": 86400,
+      "averageHz": 49.99675099537038,
       "files": {
         "frequency": "teias/2026/12/20261208.frequency.i16",
         "minute": "teias/2026/12/20261208.minute.json",
@@ -5445,6 +5784,7 @@
       "sha256": "26cb46fc2468b4a393ac1b5bf3fd84b1369e43f2d2ce115db9507d6ac328a581",
       "expectedSamples": 86400,
       "validSamples": 0,
+      "averageHz": null,
       "files": {
         "frequency": "teias/2026/05/20260508.frequency.i16",
         "minute": "teias/2026/05/20260508.minute.json",
@@ -5461,6 +5801,7 @@
       "sha256": "2a15f84de48e899e531071d2c04f0579665770da302eb75fe5a531927c0dfbcc",
       "expectedSamples": 86400,
       "validSamples": 0,
+      "averageHz": null,
       "files": {
         "frequency": "teias/2026/05/20260509.frequency.i16",
         "minute": "teias/2026/05/20260509.minute.json",
@@ -5477,6 +5818,7 @@
       "sha256": "5cbc535ebc2e23381e87cd9b09954f5a4d5ee15d4d71bcec7b4f22408528a5e7",
       "expectedSamples": 86400,
       "validSamples": 0,
+      "averageHz": null,
       "files": {
         "frequency": "teias/2026/05/20260510.frequency.i16",
         "minute": "teias/2026/05/20260510.minute.json",
