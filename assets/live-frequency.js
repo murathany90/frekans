@@ -578,10 +578,12 @@
   async function fetchOneSecondSeries(fromMs, toMs) {
     const normalized = normalizeRawWindow(fromMs, toMs);
     const cached = state.oneSecondCache.get(normalized.key);
-    if (cached) return cached;
+    if (cached && Date.now() - cached.at < POLL_MS) return cached.series;
     const path = `/v1/live/series?from=${encodeURIComponent(new Date(normalized.fromMs).toISOString())}&to=${encodeURIComponent(new Date(normalized.toMs).toISOString())}&resolution=1s`;
     const series = normalizeRawSeries(await fetchJson(path));
-    state.oneSecondCache.set(normalized.key, series);
+    state.oneSecondCache.delete(normalized.key);
+    state.oneSecondCache.set(normalized.key, { at: Date.now(), series });
+    if (state.oneSecondCache.size > 8) state.oneSecondCache.delete(state.oneSecondCache.keys().next().value);
     return series;
   }
 

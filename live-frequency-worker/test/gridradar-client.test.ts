@@ -4,6 +4,13 @@ import { parseGridRadarJson } from "../src/gridradar-client";
 const ts = Date.parse("2026-07-18T00:00:00.000Z");
 
 describe("parseGridRadarJson", () => {
+  it("retains encodable extremes and isolates unencodable rows", () => {
+    const result = parseGridRadarJson({ data: [46.7231, 46.7232, 48, 52, 53.2767, 53.2768]
+      .map((hz, i) => [ts + 1000*i, hz]) });
+    expect(result.samples.map(s => s.frequencyHz)).toEqual([46.7232, 48, 52, 53.2767]);
+    expect(result.rejected).toHaveLength(2);
+  });
+
   it("parses Grafana datapoints as value/timestamp pairs", () => {
     const result = parseGridRadarJson({
       datapoints: [

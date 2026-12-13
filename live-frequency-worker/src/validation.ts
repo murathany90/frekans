@@ -1,4 +1,5 @@
 import type { FrequencySample } from "./types";
+import { fitsFrequencyEncoding } from "./encoding";
 
 export function parseTimestampMs(value: unknown): number | null {
   if (typeof value === "number" && Number.isFinite(value)) {
@@ -20,7 +21,8 @@ export function parseTimestampMs(value: unknown): number | null {
 export function parseFrequencyHz(value: unknown): number | null {
   const frequency = typeof value === "number" ? value : typeof value === "string" ? Number(value) : NaN;
   if (!Number.isFinite(frequency)) return null;
-  if (frequency < 45 || frequency > 55) return null;
+  // Missing seconds have a separate bitmap, so both int16 endpoints are usable.
+  if (!fitsFrequencyEncoding(frequency)) return null;
   return frequency;
 }
 

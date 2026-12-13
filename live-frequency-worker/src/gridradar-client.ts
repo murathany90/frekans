@@ -112,6 +112,7 @@ export async function fetchGridRadarSamples(env: Env, fetcher: typeof fetch = fe
   const baseUrl = env.GRIDRADAR_API_BASE_URL || "https://api.gridradar.net";
   const response = await fetcher(`${baseUrl.replace(/\/$/, "")}/query`, {
     method: "POST",
+    signal: AbortSignal.timeout(20_000),
     headers: {
       Authorization: `Bearer ${env.GRIDRADAR_TOKEN}`,
       Accept: "application/json",
@@ -131,5 +132,8 @@ export async function fetchGridRadarSamples(env: Env, fetcher: typeof fetch = fe
 
   const text = await response.text();
   const parsed = parseGridRadarJson(text);
+  if (!parsed.samples.length && parsed.rejected.length) {
+    return { ok: false, status: 502, message: "GridRadar returned no usable samples" };
+  }
   return { ok: true, status: response.status, samples: parsed.samples };
 }

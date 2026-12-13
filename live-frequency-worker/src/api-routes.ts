@@ -111,7 +111,7 @@ export async function handleApiRequest(
       if (toMs - fromMs > MAX_RAW_RANGE_SECONDS * 1000) {
         return jsonResponse({ error: "range-too-large" }, { status: 400, origin });
       }
-      return maybeCache(request, async () => jsonResponse(await store.getRawSeries(fromMs, toMs), { origin, cacheControl: "public, max-age=300" }), ctx);
+      return maybeCache(request, async () => jsonResponse(await store.getRawSeries(fromMs, toMs), { origin, cacheControl: "public, max-age=60" }), ctx);
     }
     const rangeSeconds = parseRangeSeconds(url.searchParams.get("range"));
     const toMs = Date.now();

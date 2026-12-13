@@ -3,12 +3,17 @@ import { ENCODING_SCALE, NOMINAL_FREQUENCY_HZ } from "./constants";
 const INT16_MIN = -32768;
 const INT16_MAX = 32767;
 
+export function fitsFrequencyEncoding(hz: number): boolean {
+  const code = Math.round((hz - NOMINAL_FREQUENCY_HZ) * ENCODING_SCALE);
+  return code >= INT16_MIN && code <= INT16_MAX;
+}
+
 export function encodeFrequencyHz(frequencyHz: number): number {
   if (!Number.isFinite(frequencyHz)) {
     throw new Error("Frequency must be a finite number");
   }
   const encoded = Math.round((frequencyHz - NOMINAL_FREQUENCY_HZ) * ENCODING_SCALE);
-  if (encoded < INT16_MIN || encoded > INT16_MAX) {
+  if (!fitsFrequencyEncoding(frequencyHz)) {
     throw new Error(`Encoded frequency is outside signed Int16 range: ${encoded}`);
   }
   return encoded;

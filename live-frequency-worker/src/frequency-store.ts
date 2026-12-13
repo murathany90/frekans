@@ -2,6 +2,7 @@ import {
   CHUNK_MILLISECONDS,
   CHUNK_SECONDS,
   GRIDRADAR_METRIC,
+  ENCODING_SCALE,
   NOMINAL_FREQUENCY_HZ,
   POLL_INTERVAL_SECONDS,
   RETENTION_SECONDS,
@@ -179,9 +180,8 @@ export class FrequencyStore implements FrequencyStoreApi {
   }
 
   async alarm(): Promise<void> {
-    await this.ready;
-    const result = await this.collectOnce();
-    await this.scheduleNextAlarm(nextDelaySecondsForCollectionResult(result));
+    // collectOnce schedules exactly once, including on upstream failure.
+    await this.collectOnce();
   }
 
   async getHealth(): Promise<HealthPayload> {
@@ -195,16 +195,13 @@ export class FrequencyStore implements FrequencyStoreApi {
   async getStatus(): Promise<LiveStatusPayload> {
     await this.ready;
     const now = Date.now();
-    const latest = this.latestSample();
-    const earliest = this.earliestSample();
+    const { latest, earliest, count, sum, min, max } = this.windowSummary(now - RETENTION_SECONDS * 1000, now + 60_000);
     const lastCollectionMs = this.getNumberState("last_collection_ms");
     const authError = this.getStringState("auth_error") === "true";
     const upstreamError = this.getStringState("upstream_error") === "true";
-    const raw = await this.getRawSeries(now - RETENTION_SECONDS * 1000, now + 60_000);
-    const values = raw.map((sample) => sample.frequencyHz);
-    const minFrequencyHz = values.length ? Math.min(...values) : null;
-    const maxFrequencyHz = values.length ? Math.max(...values) : null;
-    const meanFrequencyHz = values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
+    const minFrequencyHz = count ? decodeFrequencyValue(min) : null;
+    const maxFrequencyHz = count ? decodeFrequencyValue(max) : null;
+    const meanFrequencyHz = count ? NOMINAL_FREQUENCY_HZ + sum / (count * ENCODING_SCALE) : null;
     const availableHistorySeconds = latest && earliest ? Math.max(0, Math.floor((latest.timestampMs - earliest.timestampMs) / 1000)) : 0;
     const latestMeasurementMs = latest?.timestampMs ?? null;
     const collectorDelaySeconds = lastCollectionMs ? Math.max(0, Math.floor((now - lastCollectionMs) / 1000)) : null;
@@ -232,7 +229,7 @@ export class FrequencyStore implements FrequencyStoreApi {
       resolutionSeconds: 1,
       retentionHours: 24,
       availableHistorySeconds,
-      validSampleRatio: Math.min(1, values.length / Math.max(1, availableHistorySeconds || values.length || 1)),
+      validSampleRatio: count / (availableHistorySeconds + 1),
       minFrequencyHz,
       maxFrequencyHz,
       meanFrequencyHz
@@ -297,12 +294,17 @@ export class FrequencyStore implements FrequencyStoreApi {
     await this.ready;
     let result: CollectionResult = { ok: false, status: 0 };
     try {
-      result = await fetchGridRadarSamples(this.env);
+      try {
+        result = await fetchGridRadarSamples(this.env);
+      } catch {
+        result = { ok: false, status: 503 };
+      }
       const now = Date.now();
+      this.deleteExpiredChunks(now);
       if (!result.ok) {
         this.setState("last_collection_ms", String(now));
         this.setState("auth_error", result.status === 401 || result.status === 403 ? "true" : "false");
-        this.setState("upstream_error", result.status && result.status >= 500 ? "true" : "false");
+        this.setState("upstream_error", result.status !== 401 && result.status !== 403 ? "true" : "false");
         if (result.status === 429) {
           const current = this.getNumberState("rate_limit_errors") || 0;
           this.setState("rate_limit_errors", String(current + 1));
@@ -311,14 +313,13 @@ export class FrequencyStore implements FrequencyStoreApi {
         return result;
       }
       const lastMeasurementMs = this.getNumberState("last_measurement_ms") || 0;
-      const samples = filterSamplesForRetention(result.samples || [], now)
-        .filter((sample) => sample.timestampMs > lastMeasurementMs)
-        .sort((a, b) => a.timestampMs - b.timestampMs);
+      // A response can repair old seconds. The watermark only records progress.
+      const samples = filterSamplesForRetention(result.samples || [], now);
       if (samples.length) {
         this.upsertSamples(samples);
-        this.setState("last_measurement_ms", String(samples.at(-1)!.timestampMs));
+        const latest = samples.reduce((max, sample) => Math.max(max, sample.timestampMs), lastMeasurementMs);
+        if (latest > lastMeasurementMs) this.setState("last_measurement_ms", String(latest));
       }
-      this.deleteExpiredChunks(now);
       this.setState("last_collection_ms", String(now));
       this.setState("auth_error", "false");
       this.setState("upstream_error", "false");
@@ -377,9 +378,15 @@ export class FrequencyStore implements FrequencyStoreApi {
       const existingRow = this.query<FrequencyChunkRow>("SELECT * FROM frequency_chunks WHERE chunk_start_ms = ?", startMs)[0];
       const chunk = existingRow ? rowToChunk(existingRow) : incomingChunk;
       if (existingRow) {
-        for (const sample of samples.filter((item) => chunkStartMs(item.timestampMs) === startMs)) {
-          setChunkSample(chunk, sample);
+        let changed = false;
+        for (let i = 0; i < CHUNK_SECONDS; i++) {
+          if (!isBitSet(incomingChunk.validityBitmap, i)) continue;
+          if (isBitSet(chunk.validityBitmap, i) && chunk.samples[i] === incomingChunk.samples[i]) continue;
+          chunk.samples[i] = incomingChunk.samples[i];
+          setBit(chunk.validityBitmap, i);
+          changed = true;
         }
+        if (!changed) continue;
       }
       const summary = summarizeChunk(chunk);
       this.state.storage.sql.exec(
@@ -411,30 +418,46 @@ export class FrequencyStore implements FrequencyStoreApi {
     this.state.storage.sql.exec("DELETE FROM frequency_chunks WHERE chunk_start_ms < ?", oldestChunk);
   }
 
-  private latestSample(): FrequencySample | null {
-    const rows = this.query<FrequencyChunkRow>("SELECT * FROM frequency_chunks ORDER BY chunk_start_ms DESC LIMIT 2");
-    for (const row of rows) {
-      const chunk = rowToChunk(row);
-      for (let index = CHUNK_SECONDS - 1; index >= 0; index -= 1) {
-        if (isBitSet(chunk.validityBitmap, index)) {
-          return { timestampMs: chunk.chunkStartMs + index * 1000, frequencyHz: decodeFrequencyValue(chunk.samples[index]) };
-        }
+  private windowSummary(fromMs: number, toMs: number) {
+    // Read scalar summaries for interior chunks. Only the two boundary chunks
+    // need their validity bitmaps to clip timestamps and find the first/last sample.
+    const rows = this.query<Omit<FrequencyChunkRow, "samples" | "validity_bitmap">>(
+      `SELECT chunk_start_ms, sample_count, min_value, max_value, sum_value FROM frequency_chunks
+       WHERE chunk_start_ms BETWEEN ? AND ? AND sample_count > 0 ORDER BY chunk_start_ms`,
+      chunkStartMs(fromMs), chunkStartMs(toMs)
+    );
+    let earliest: FrequencySample | null = null;
+    let latest: FrequencySample | null = null;
+    let count = 0, sum = 0, min = Infinity, max = -Infinity;
+    for (let r = 0; r < rows.length; r++) {
+      const row = rows[r];
+      // If a boundary contained only expired/future samples, inspect its neighbor too.
+      const needLast = r === rows.length - 1 ||
+        (r === rows.length - 2 && rows[r + 1].chunk_start_ms === chunkStartMs(toMs));
+      if (earliest && !needLast) {
+        count += row.sample_count;
+        sum += row.sum_value!;
+        min = Math.min(min, row.min_value!);
+        max = Math.max(max, row.max_value!);
+        continue;
+      }
+      const chunk = rowToChunk(this.query<FrequencyChunkRow>(
+        "SELECT * FROM frequency_chunks WHERE chunk_start_ms = ?", row.chunk_start_ms
+      )[0]);
+      for (let i = 0; i < CHUNK_SECONDS; i++) {
+        if (!isBitSet(chunk.validityBitmap, i)) continue;
+        const timestampMs = chunk.chunkStartMs + i * 1000;
+        if (timestampMs < fromMs || timestampMs > toMs) continue;
+        const value = chunk.samples[i];
+        count++;
+        sum += value;
+        min = Math.min(min, value);
+        max = Math.max(max, value);
+        latest = { timestampMs, frequencyHz: decodeFrequencyValue(value) };
+        if (!earliest) earliest = latest;
       }
     }
-    return null;
-  }
-
-  private earliestSample(): FrequencySample | null {
-    const rows = this.query<FrequencyChunkRow>("SELECT * FROM frequency_chunks ORDER BY chunk_start_ms ASC LIMIT 2");
-    for (const row of rows) {
-      const chunk = rowToChunk(row);
-      for (let index = 0; index < CHUNK_SECONDS; index += 1) {
-        if (isBitSet(chunk.validityBitmap, index)) {
-          return { timestampMs: chunk.chunkStartMs + index * 1000, frequencyHz: decodeFrequencyValue(chunk.samples[index]) };
-        }
-      }
-    }
-    return null;
+    return { earliest, latest, count, sum, min, max };
   }
 
   private async scheduleNextAlarm(delaySeconds: number): Promise<void> {
