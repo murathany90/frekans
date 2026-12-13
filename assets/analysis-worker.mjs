@@ -72,7 +72,7 @@ export function typed(value) {
 
 export function spectrogramTransfers(result) {
   if (!result) return [];
-  if (result.requested && result.delivered && result.frequency) return [result.frequency.buffer, result.requested.buffer, result.delivered.buffer, ...(result.socSeries ? [result.socSeries.buffer] : [])];
+  if (result.requested && result.delivered && result.frequency) return [...new Set(['frequency','requested','delivered','socSeries','recovery','net','readyUp','readyDown','flags'].map(k=>result[k]).filter(ArrayBuffer.isView).map(a=>a.buffer))];
   const transfers = [];
   if (result.series instanceof Float64Array && result.series.buffer instanceof ArrayBuffer) {
     transfers.push(result.series.buffer);

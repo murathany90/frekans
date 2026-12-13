@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {computePfkSimulation as run,normalizePfkOptions as norm,computePfkReplay as replay} from "../assets/pfk-simulation.mjs";
+import {computePfkSimulation as run,normalizePfkOptions as norm,computePfkReplay as replay,pfkCapacityCheck as capacity,pfkHourStatus as status} from "../assets/pfk-simulation.mjs";
 const opts={mw:50,capacity:100,reserve:20,soc:50};
 const constant=(f,n=3600)=>new Float32Array(n).fill(f);
 const zero=run(constant(50),opts);assert.equal(zero.summary.demand,0);assert.ok(Number.isNaN(zero.summary.reserveRatio));assert.equal(zero.summary.endSoc,50);
@@ -21,3 +21,13 @@ const noDemand=replay(constant(50),{...opts,scan:true});assert.equal(noDemand.sc
 const missing=replay(gap,{...opts,scan:true});assert.equal(missing.scan.bestTestedMw,null);
 const full=run(constant(50.2),{...opts,soc:95});assert.equal(full.summary.endSoc,95);assert.equal(full.summary.reserveRatio,0);
 console.log("PFK sizing and bound checks passed");
+
+const cap=capacity(norm({mw:50,capacity:50,reserve:40,soc:50}));assert.equal(cap.met,false);assert.equal(cap.maxReserve,36);
+const empty=run(constant(50),{...opts,soc:5});assert.equal(empty.summary.readyRatio,0);assert.equal(empty.readyUp[0],0);assert.equal(empty.summary.demand,0);
+const rec=run(constant(50),{...opts,soc:30,recoveryMode:"deadband"});assert.equal(rec.recovery[0],-2);assert.equal(rec.net[0],-2);assert.equal(rec.summary.demand,0);assert.ok(rec.summary.endSoc>30);assert.ok(Math.abs(rec.summary.energyBalanceError)<1e-8);
+const near=run(constant(50),{...opts,soc:48.999,targetTolerance:0,recoveryMode:"deadband"},[]);assert.ok(near.summary.endSoc<=50.0000001);
+const combined=run(constant(50.2),{...opts,soc:30,recoveryMode:"combined"});assert.ok(combined.recovery.at(-1)<=0&&combined.recovery.at(-1)>=-4);assert.ok(combined.summary.reserveRatio===1);
+const opposite=run(constant(49.8),{...opts,soc:30,recoveryMode:"combined"});assert.equal(opposite.recovery.at(-1),0);
+assert.equal(status(3600,3600,360,true,true),"provided");assert.equal(status(3600,3600,361,true,true),"notProvided");assert.equal(status(3600,3600,1799,true,true),"notProvided");assert.equal(status(3600,3600,1800,true,true),"notParticipated");assert.equal(status(3600,3600,0,false,true),"notParticipated");assert.equal(status(3600,3599,0,true,true),"unknown");
+assert.ok(Number.isNaN(g.readyUp[6]));assert.equal(g.flags[5],1);assert.equal(g.flags[6],2);assert.equal(scan.scan.rows.length<=5,true);
+console.log("PFK readiness, recovery, capacity and hourly checks passed");
