@@ -149,7 +149,6 @@
     rawHourSeries: [],
     rangeSeconds: 3600,
     hourOffset: 0,
-    lastTimestampMs: 0,
     lastSeriesSyncMs: 0,
     visibilityBound: false,
     controlsBound: false,
@@ -759,11 +758,6 @@
     }
   }
 
-  function updateLastTimestampFromStatus() {
-    const latest = state.status?.latestMeasurementTime ? Date.parse(state.status.latestMeasurementTime) : 0;
-    if (Number.isFinite(latest)) state.lastTimestampMs = Math.max(state.lastTimestampMs, latest || 0);
-  }
-
   async function syncMinuteSeries() {
     const series = await fetchJson("/v1/live/series?range=24h&resolution=60s");
     state.minuteSeries = Array.isArray(series) ? series : [];
@@ -786,7 +780,6 @@
           syncMinuteSeries()
         ]);
         state.status = status;
-        updateLastTimestampFromStatus();
         await renderChart();
         updateStatusFromFreshness();
         renderKpis();
@@ -808,15 +801,9 @@
     if (!state.active || document.hidden || !apiBaseUrl() || state.pollInFlight) return;
     state.pollInFlight = (async () => {
       try {
-        const [status, delta] = await Promise.all([
-          fetchJson("/v1/live/status"),
-          fetchJson(`/v1/live/delta?after=${state.lastTimestampMs || 0}`)
-        ]);
-        state.status = status;
-        updateLastTimestampFromStatus();
-        if (Array.isArray(delta) && delta.length) {
-          state.lastTimestampMs = Math.max(...delta.map((point) => Number(point.timestampMs) || 0), state.lastTimestampMs);
-        }
+        // Refresh the chart from the bounded series endpoints, which also
+        // return corrected samples behind the latest measurement timestamp.
+        state.status = await fetchJson("/v1/live/status");
         let shouldRender = state.rangeSeconds === 3600;
         if (Date.now() - state.lastSeriesSyncMs >= SUMMARY_SYNC_MS) {
           await syncMinuteSeries();

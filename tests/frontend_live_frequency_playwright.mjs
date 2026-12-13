@@ -341,10 +341,10 @@ try {
     const interval = window.__liveIntervals.find((item) => item.active && item.delay === 60000);
     await interval?.callback?.();
   });
-  await waitFor(() => deltaCalls > beforeManualPoll.deltaCalls, "60s poll must refresh delta data.");
   if (statusCalls <= beforeManualPoll.statusCalls) {
     throw new Error(`60s poll must refresh status: ${JSON.stringify({ beforeManualPoll, statusCalls, series60Calls, deltaCalls })}`);
   }
+  if (deltaCalls !== 0) throw new Error("The browser fetched delta records without applying them.");
 
   await page.click('[data-tab="tab-chart"]');
   await page.waitForFunction(() => document.querySelector(".tab-button.active")?.dataset.tab === "tab-chart");

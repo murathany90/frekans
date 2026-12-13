@@ -59,6 +59,22 @@ try {
     const metadata = result.metadata;
     const preview = $("analysisReportPreview").textContent;
     const reportVisible = !$("analysisExport").hidden;
+    $("analysisTypeSelect").value = "spectrogram";
+    updateAnalysisAvailability();
+    $("analysisDateMode").value = "range";
+    $("analysisStartDate").value = dates[0];
+    $("analysisEndDate").value = dates[1];
+    $("windowSec").value = "256";
+    $("stepSec").value = "256";
+    $("bandMin").value = "0.05";
+    $("bandMax").value = "0.25";
+    await runAnalysisLab();
+    const spectrogram = state.analysis.lastResult?.chart?.spectrogram;
+    if (!spectrogram) throw new Error($("analysisStatus").textContent);
+    const early = spectrogram.ridgePoints.find(point => point.accepted && point.timeSeconds > 1024);
+    const late = spectrogram.ridgePoints.find(point => point.accepted && point.timeSeconds > 88000);
+    const spectrogramCheck = [early?.frequencyHz, late?.frequencyHz,
+      state.analysis.lastResult.metadata.sampling.totalSamples, spectrogram.analysisStartEpochMs];
     state.tr.set("2027-01-03", state.tr.get(dates[1]));
     const gap = await prepareSpectralRange("psd", "tr", [dates[1], "2027-01-03"]);
     const controller = new AbortController();
@@ -76,7 +92,7 @@ try {
     return {
       powers, reportVisible, preview: preview.slice(0,160), dates:metadata.parameters.dateRange,
       count:metadata.sampling.totalSamples, start:metadata.parameters.calculation.analysisStartEpochMs,
-      missing:gap.input.sampling.missingRatio, aborted, methods,
+      missing:gap.input.sampling.missingRatio, aborted, methods, spectrogramCheck,
       visible: !select.closest("[data-param-key]").hidden
     };
   });
@@ -84,6 +100,7 @@ try {
   assert.equal(ranges.start, Date.parse("2026-12-30T21:00:00Z"));
   assert.equal(ranges.count, 172800);
   assert.ok(ranges.powers.every(power => power > 0.01), JSON.stringify(ranges));
+  assert.deepEqual(ranges.spectrogramCheck, [0.125, 0.1875, 172800, Date.parse("2026-12-30T21:00:00Z")]);
   assert.ok(Math.abs(ranges.missing - 1/3) < 1e-10);
   assert.equal(ranges.aborted, true);
   assert.equal(ranges.visible, true);

@@ -10657,16 +10657,29 @@
     }
 
     function measuredAnalysisSeries(source, current) {
-      const raw = sourceSeries(source, current.rawSeries || current);
-      if (!raw) throw new Error(t('analysisNoSeries'));
-      return Float32Array.from(raw, value => isValidFrequency(value) ? value : NaN);
+      const raw = current.rawSeries || current;
+      if (['both', 'common', 'diff', 'differential'].includes(source)) {
+        const isDifference = source === 'diff' || source === 'differential';
+        const length = Math.min(raw.tr?.length || 0, raw.de?.length || 0);
+        const series = new Float32Array(length).fill(NaN);
+        for (let i = 0; i < length; i++) {
+          const tr = raw.tr[i], de = raw.de[i];
+          if (!isValidFrequency(tr) || !isValidFrequency(de)) continue;
+          series[i] = isDifference ? tr - de + state.settings.nominalFrequency : (tr + de) / 2;
+        }
+        return series;
+      }
+      const values = sourceSeries(source, raw);
+      if (!values) throw new Error(t('analysisNoSeries'));
+      return Float32Array.from(values, value => isValidFrequency(value) ? value : NaN);
     }
 
     function prepareAnalysisInput(type, source, current, validation = validateAnalysisSelection(type, source, $('analysisResolution')?.value || 'auto')) {
       if (type === 'trend') return prepareDailyTrendInputFromCurrent(source, current, validation);
       const intervalSeconds = RESOLUTION_SECONDS[validation.resolution] || 1;
-      const method = 'mean';
-      const baseSeries = shouldUseAnalysisWorker(type) ? measuredAnalysisSeries(source, current) : sourceSeries(source, current);
+      const useMeasured = shouldUseAnalysisWorker(type);
+      const method = intervalSeconds === 1 && useMeasured ? 'raw-second' : 'mean';
+      const baseSeries = useMeasured ? measuredAnalysisSeries(source, current) : sourceSeries(source, current);
       if (!baseSeries) throw new Error(t('analysisNoSeries'));
       const windowed = analysisWindowSeries(baseSeries);
       const series = intervalSeconds === 1 && isSpectralAnalysis(type) ? windowed : resampleSeries(windowed, intervalSeconds, method);
