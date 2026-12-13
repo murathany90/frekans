@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "source": "netztransparenz",
   "year": 2026,
-  "updatedAtUtc": "2026-12-13T22:51:49Z",
+  "updatedAtUtc": "2026-12-13T22:59:06Z",
   "availableDates": [
     "2026-01-01",
     "2026-01-02",
@@ -348,7 +348,8 @@
     "2026-12-08",
     "2026-12-09",
     "2026-12-10",
-    "2026-12-11"
+    "2026-12-11",
+    "2026-12-12"
   ],
   "excludedDates": [],
   "days": {
@@ -6408,6 +6409,24 @@
         "minute": "netztransparenz/2026/12/20261211.minute.json",
         "hourly": "netztransparenz/2026/12/20261211.hourly.json",
         "meta": "netztransparenz/2026/12/20261211.meta.json"
+      },
+      "sourceMethod": "official_zip",
+      "forwardFilledSeconds": 0
+    },
+    "2026-12-12": {
+      "date": "2026-12-12",
+      "timezone": "Europe/Berlin",
+      "status": "complete",
+      "qualityScore": 100,
+      "sha256": "b2c30cc66669b50116a97e1cfa06cb8087fb641a4f6d670d96824539f93928e7",
+      "expectedSamples": 86400,
+      "validSamples": 86400,
+      "averageHz": 49.99783744212963,
+      "files": {
+        "frequency": "netztransparenz/2026/12/20261212.frequency.i16",
+        "minute": "netztransparenz/2026/12/20261212.minute.json",
+        "hourly": "netztransparenz/2026/12/20261212.hourly.json",
+        "meta": "netztransparenz/2026/12/20261212.meta.json"
       },
       "sourceMethod": "official_zip",
       "forwardFilledSeconds": 0
