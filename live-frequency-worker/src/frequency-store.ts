@@ -467,6 +467,8 @@ export class FrequencyStore implements FrequencyStoreApi {
 }
 
 function numberParam(url: URL, key: string): number | undefined {
-  const value = Number(url.searchParams.get(key));
+  const raw = url.searchParams.get(key);
+  if (raw === null || raw === "") return undefined;
+  const value = Number(raw);
   return Number.isFinite(value) ? value : undefined;
 }

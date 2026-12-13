@@ -81,3 +81,13 @@ it("bounds explicit bootstrap and expired cursors to the same recent hour", asyn
   expect((await store.getDelta(0)).map(sample => sample.frequencyHz)).toEqual([50.01, 50.02]);
   expect((await store.getDelta(now - 2000)).map(sample => sample.frequencyHz)).toEqual([50.02]);
 });
+
+it("applies default window bounds on /internal/raw-series when from/to query params are omitted", async () => {
+  store.upsertSamples([
+    { timestampMs: now - 2 * 3600_000, frequencyHz: 49.95 },
+    { timestampMs: now - 1000, frequencyHz: 50.02 }
+  ]);
+  const res = await store.fetch(new Request("https://store.internal/internal/raw-series"));
+  const rows = await res.json();
+  expect(rows.map(r => r.frequencyHz)).toEqual([50.02]);
+});

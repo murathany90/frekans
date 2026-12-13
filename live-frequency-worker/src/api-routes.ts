@@ -69,13 +69,28 @@ function hasUnexpectedParameters(params: URLSearchParams, allowed: string[]): bo
   return false;
 }
 
-async function maybeCache(request: Request, responseFactory: () => Promise<Response>, ctx?: ExecutionContextLike): Promise<Response> {
+async function maybeCache(
+  request: Request,
+  origin: string | null,
+  responseFactory: () => Promise<Response>,
+  ctx?: ExecutionContextLike
+): Promise<Response> {
   if (request.method !== "GET" || new URL(request.url).pathname.includes("/delta") || typeof caches === "undefined") {
     return responseFactory();
   }
   const cache = caches.default;
   const cached = await cache.match(request);
-  if (cached) return cached;
+  if (cached) {
+    const headers = new Headers(cached.headers);
+    headers.set("Vary", "Origin");
+    if (origin) headers.set("Access-Control-Allow-Origin", origin);
+    else headers.delete("Access-Control-Allow-Origin");
+    return new Response(cached.body, {
+      status: cached.status,
+      statusText: cached.statusText,
+      headers
+    });
+  }
   const response = await responseFactory();
   if (response.ok && ctx) ctx.waitUntil(cache.put(request, response.clone()));
   return response;
@@ -106,12 +121,13 @@ export async function handleApiRequest(
   if (url.pathname === "/health") {
     return maybeCache(
       request,
+      origin,
       async () => jsonResponse({ service: "gridfreq-live-api", worker: "ok", ...(await store.getHealth()) }, { origin, cacheControl: "public, max-age=15" }),
       ctx
     );
   }
   if (url.pathname === "/v1/live/status") {
-    return maybeCache(request, async () => jsonResponse(await store.getStatus(), { origin, cacheControl: "public, max-age=15" }), ctx);
+    return maybeCache(request, origin, async () => jsonResponse(await store.getStatus(), { origin, cacheControl: "public, max-age=15" }), ctx);
   }
   if (url.pathname === "/v1/live/series") {
     const params = url.searchParams;
@@ -138,7 +154,7 @@ export async function handleApiRequest(
       params.set("from", new Date(fromMs).toISOString());
       params.set("to", new Date(toMs).toISOString());
       params.sort();
-      return maybeCache(new Request(url, request), async () => jsonResponse(await store.getRawSeries(retainedFrom, retainedTo), { origin, cacheControl: "public, max-age=60" }), ctx);
+      return maybeCache(new Request(url, request), origin, async () => jsonResponse(await store.getRawSeries(retainedFrom, retainedTo), { origin, cacheControl: "public, max-age=60" }), ctx);
     }
     if (hasUnexpectedParameters(params, ["resolution", "range"])) {
       return jsonResponse({ error: "invalid-parameters" }, { status: 400, origin });
@@ -150,7 +166,7 @@ export async function handleApiRequest(
     params.set("resolution", "60s");
     if (!params.has("range")) params.set("range", "24h");
     params.sort();
-    return maybeCache(new Request(url, request), async () => jsonResponse(await store.getMinuteSeries(fromMs, toMs), { origin, cacheControl: "public, max-age=30" }), ctx);
+    return maybeCache(new Request(url, request), origin, async () => jsonResponse(await store.getMinuteSeries(fromMs, toMs), { origin, cacheControl: "public, max-age=30" }), ctx);
   }
   if (url.pathname === "/v1/live/delta") {
     const cursor = url.searchParams.get("after");

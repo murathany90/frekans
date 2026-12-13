@@ -172,4 +172,43 @@ describe("public API routes", () => {
     expect(await outside.json()).toEqual([]);
     expect(getRawSeries).toHaveBeenCalledTimes(1);
   });
+
+  it("isolates Access-Control-Allow-Origin per validated origin across cache hits", async () => {
+    const cacheMap = new Map<string, Response>();
+    vi.stubGlobal("caches", {
+      default: {
+        match: async (req: Request) => cacheMap.get(req.url)?.clone(),
+        put: async (req: Request, res: Response) => { cacheMap.set(req.url, res); }
+      }
+    });
+    const ctx = { waitUntil: (p: Promise<unknown>) => { void p; } };
+    try {
+      const r1 = await handleApiRequest(
+        new Request("https://worker.example/v1/live/status", { headers: { Origin: "https://www.gridfreq.com" } }),
+        store,
+        env,
+        ctx
+      );
+      expect(r1.headers.get("Access-Control-Allow-Origin")).toBe("https://www.gridfreq.com");
+
+      const r2 = await handleApiRequest(
+        new Request("https://worker.example/v1/live/status", { headers: { Origin: "https://gridfreq.com" } }),
+        store,
+        env,
+        ctx
+      );
+      expect(r2.headers.get("Access-Control-Allow-Origin")).toBe("https://gridfreq.com");
+      expect(r2.headers.get("Vary")).toBe("Origin");
+
+      const r3 = await handleApiRequest(
+        new Request("https://worker.example/v1/live/status"),
+        store,
+        env,
+        ctx
+      );
+      expect(r3.headers.get("Access-Control-Allow-Origin")).toBeNull();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
 });
