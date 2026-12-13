@@ -2,6 +2,15 @@
 
 This log begins with a documented baseline; it does not imply earlier version tags or a stable release certification.
 
+## Unreleased — analysis and data integrity
+
+- Added four independent damping estimators, support checks for paired statistics and a consistent phase convention. Multi-day Welch PSD and spectrogram calculations preserve calendar gaps.
+- Repaired 361 TEİAŞ days from hash-matched originals. Replaced 1,083 erroneous samples and restored 2,167 missing measurements, including a verified 48.959 Hz excursion.
+- Preserved the 23-hour and 25-hour Berlin days during UTC alignment, counted missing days in monthly coverage, and made archive indexes and status work across year boundaries.
+- Retained delayed GridRadar samples and revisions, bounded live raw caches, and reduced redundant polling and status processing.
+- Reduced the Pages build size by compacting JSON summaries in the publication copy. Stored measurements and summary values are preserved.
+- Added accessible, responsive chart controls and an analysis report with PDF printing, JSON and CSV. Frontend CI builds the site once and runs the browser and numerical regression suites.
+
 ## Unreleased — repository documentation
 
 - English-first README and preserved Turkish technical reference.

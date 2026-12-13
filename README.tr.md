@@ -38,6 +38,8 @@ Mevcut manifest özetinde TEİAŞ ve Netztransparenz günleri ayrı tutulur. Tü
 
 ## Mimari
 
+TEİAŞ arşivindeki 361 günlük onarımda özgün kaynakların SHA-256 özetleri doğrulandı. [Onarım kaydı](reports/teias_legacy_repair.csv) ve [15 günlük UTC karşılaştırması](reports/real_data_acceptance.csv) sonuçları içerir. Karşılaştırma NumPy ve SciPy kurulu ortamda `python scripts/verify_archive_acceptance.py` ile yeniden üretilebilir.
+
 Uygulama tek HTML dosyası etrafında çalışan statik bir ön yüz ve önceden optimize edilmiş veri dosyalarından oluşur.
 
 - `frekans_rapor_v1.html`: Sekmeler, grafikler, takvim, veri yükleme UI'ı, günlük karşılaştırma ve analiz ekranları.

@@ -137,6 +137,8 @@ Node.js is needed for JavaScript tests; Python test dependencies and Playwright 
 
 ## Reliability and maintenance
 
+The TEİAŞ archive repair matched 361 source files to their recorded hashes. See the [repair log](reports/teias_legacy_repair.csv) and the [15-day UTC comparison](reports/real_data_acceptance.csv) for measured results. To regenerate the comparison, install NumPy and SciPy and run `python scripts/verify_archive_acceptance.py`.
+
 The public [commit history](https://github.com/murathany90/frekans/commits/main/) and [Actions history](https://github.com/murathany90/frekans/actions) document maintenance and automated source updates. A successful workflow does not by itself establish data freshness, full test coverage or scientific correctness. The source-health view distinguishes availability and delayed publication.
 
 Maintained by the repository owner, [murathany90](https://github.com/murathany90). Review the [contribution guide](CONTRIBUTING.md) for issue reporting and proposed changes, and [security guidance](SECURITY.md) for sensitive reports.
