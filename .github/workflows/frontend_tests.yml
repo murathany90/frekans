@@ -138,6 +138,7 @@ jobs:
           node tests/frontend_daily_trend_playwright.mjs
           node tests/frontend_band_violation_playwright.mjs
           node tests/frontend_pfk_playwright.mjs
+          node tests/pfk_real_data_acceptance.mjs
 
       - name: Upload Playwright artifacts
         if: always()

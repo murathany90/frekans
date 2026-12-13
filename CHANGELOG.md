@@ -52,3 +52,8 @@ Existing capabilities documented at this baseline: browser-based daily frequency
 ### PFK/FCR simulation (feature branch)
 - Add BESS and zero-deadband conventional historical replay, native source days, SOC/headroom limits, hourly required SOC and optional bounded reserve scan.
 - Add compact inputs, linked UTC plots, local-hour results, full on-demand CSV/JSON, deterministic regression and targeted browser test. No historical data, retention, cron or live Worker configuration changes.
+
+### PFK v2 — SOC recovery and reserve readiness
+- Add optional SOC recovery (10% deadband / 20% supporting direction), 15-minute readiness and separate 1.25 usable AC energy screen; preserve default replay and conventional zero deadband.
+- Add BESS hourly model classification, four compact KPI cards, adaptive raw-second zoom and exact timestamp tooltips, complete hourly PDF and expanded full exports.
+- Add deterministic edge tests and reproducible archive-based acceptance. No archive, retention, cron or live Worker configuration changes.
