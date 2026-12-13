@@ -218,6 +218,20 @@ jobs:
             git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
           fi
 
+      - name: Record failed status without publishing unvalidated days
+        if: failure() && steps.commit.outcome == 'skipped' && github.event.inputs.dry_run != 'true'
+        run: |
+          git show HEAD:data/status.json > data/status.json
+          python scripts/record_netz_failure.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/status.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(data): record failed Netztransparenz update" -- data/status.json
+            git pull --rebase --autostash origin "$GITHUB_REF_NAME"
+            git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          fi
+
       - name: Comment or open issue on failure
         if: (failure() || steps.fetch.outputs.partial == 'true') && github.event.inputs.dry_run != 'true'
         env:

@@ -1,6 +1,6 @@
 """Skip Pages rebuilds for same-day polling heartbeat-only commits.
 
-Compare the triggering writer's starting commit with checked-out main. If the
+Compare the public site's recorded build commit with checked-out main. If the
 comparison cannot be proven safe, publish rather than suppress a needed update.
 """
 from __future__ import annotations

@@ -77,6 +77,14 @@ def validate_day(meta_path: Path, meta: dict, issues: list[str]) -> int | None:
 
 def validate_data_root(data_root: Path) -> dict:
     issues, warnings = [], []
+    from scripts.retention_manager import STATE_FILE, expired_files, load_cutoff
+    if (data_root / STATE_FILE).exists():
+        try:
+            expired = expired_files(data_root, load_cutoff(data_root))
+            if expired:
+                issues.append(f"{len(expired)} archive files are outside the retained date range")
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            issues.append(f"Invalid retention state: {error}")
     total_bytes = sum(p.stat().st_size for p in data_root.rglob("*") if p.is_file())
 
     def read_json(path: Path) -> dict:
