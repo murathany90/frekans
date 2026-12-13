@@ -13,6 +13,7 @@ const gap=constant(49.9,20);gap[5]=NaN;const g=run(gap,opts);assert.equal(g.summ
 const eff=run(constant(49.8),{...opts,etaCharge:.95,etaDischarge:.95});assert.ok(eff.summary.endSoc<up.summary.endSoc);assert.ok(Math.abs(eff.summary.energyBalanceError)<1e-8);
 const multi=run(constant(49.8,7200),opts,[{date:"a",length:3600,startEpochMs:0},{date:"b",length:3600,startEpochMs:3600000}]);assert.equal(multi.requested[3600],multi.requested[3599]);assert.ok(multi.hours[1].startSoc<50);
 assert.throws(()=>norm({...opts,reserve:51}));assert.throws(()=>norm({...opts,soc:""}));assert.throws(()=>norm({...opts,soc:1}));
+assert.equal(norm({mode:"classic",mw:100,reserve:10,base:80,pmin:40,deadbandMhz:15}).deadbandMhz,0);
 console.log("PFK simulation regressions passed");
 const s=run(constant(49.9),{...opts,summaryOnly:true});assert.equal(s.requested,null);assert.equal(s.delivered,null);assert.equal(s.socSeries,null);assert.equal(s.summary.reserveRatio,1);
 const scan=replay(constant(49.9),{...opts,scan:true});assert.ok(scan.scan.rows.length<=5);assert.ok(scan.scan.bestTestedMw>0);

@@ -9,7 +9,7 @@ export function normalizePfkOptions(o = {}) {
   };
   const mw = number("mw",50,0.000001,1000000);
   const reserve = number("reserve",20,0.000001,mw);
-  const deadbandMhz = number("deadbandMhz",mode==="classic"?0:10,0,199);
+  const deadbandMhz = mode === "classic" ? 0 : number("deadbandMhz", 10, 0, 199);
   const tau = number("tau",7.5,0,3600);
   const capacity = mode==="bess" ? number("capacity",100,0.000001,10000000) : null;
   const socMin = mode==="bess" ? number("socMin",5,0,100) : null;

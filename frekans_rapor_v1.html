@@ -3133,18 +3133,17 @@
         <section id="pfkControls" hidden>
           <div class="analysis-controls compact">
             <div class="field"><label for="pfkMode" data-i18n="pfkMode">Tesis tipi</label><select id="pfkMode"><option value="bess" data-i18n="pfkBess">BESS</option><option value="classic" data-i18n="pfkClassic">Konvansiyonel</option></select></div>
-            <div class="field"><label for="pfkMw" data-i18n="pfkMw">pfkMw</label><input id="pfkMw" type="number" value="50" step="0.1" min="0.000001" ></div>
-            <div id="pfkBessCapacity"><div class="field"><label for="pfkCapacity" data-i18n="pfkCapacity">pfkCapacity</label><input id="pfkCapacity" type="number" value="100" step="0.1" min="0.000001" ></div></div>
-            <div class="field"><label for="pfkReserve" data-i18n="pfkReserve">pfkReserve</label><input id="pfkReserve" type="number" value="20" step="0.1" min="0.000001" ></div>
-            <div id="pfkBessSoc"><div class="field"><label for="pfkSoc" data-i18n="pfkStartSoc">pfkStartSoc</label><input id="pfkSoc" type="number" value="50" step="1" min="0" max="100"></div></div>
-            <div id="pfkClassicBase" hidden><div class="field"><label for="pfkBase" data-i18n="pfkBase">pfkBase</label><input id="pfkBase" type="number" value="25" step="0.1" min="0" ></div></div>
-            <div id="pfkClassicMin" hidden><div class="field"><label for="pfkPmin" data-i18n="pfkPmin">pfkPmin</label><input id="pfkPmin" type="number" value="0" step="0.1" min="0" ></div></div>
+            <div class="field"><label for="pfkMw" data-i18n="pfkMw">Kurulu güç (MW)</label><input id="pfkMw" type="number" value="50" step="0.1" min="0.000001"></div>
+            <div id="pfkBessCapacity"><div class="field"><label for="pfkCapacity" data-i18n="pfkCapacity">Enerji kapasitesi (MWh)</label><input id="pfkCapacity" type="number" value="100" step="0.1" min="0.000001"></div></div>
+            <div class="field"><label for="pfkReserve" data-i18n="pfkReserve">PFK rezervi (±MW)</label><input id="pfkReserve" type="number" value="20" step="0.1" min="0.000001"></div>
+            <div id="pfkBessSoc"><div class="field"><label for="pfkSoc" data-i18n="pfkStartSoc">Başlangıç SOC (%)</label><input id="pfkSoc" type="number" value="50" step="1" min="0" max="100"></div></div>
+            <div id="pfkClassicBase" hidden><div class="field"><label for="pfkBase" data-i18n="pfkBase">Başlangıç üretimi (MW)</label><input id="pfkBase" type="number" value="25" step="0.1" min="0"></div></div>
+            <div id="pfkClassicMin" hidden><div class="field"><label for="pfkPmin" data-i18n="pfkPmin">Minimum üretim (MW)</label><input id="pfkPmin" type="number" value="0" step="0.1" min="0"></div></div>
           </div>
           <details class="advanced-panel"><summary data-i18n="analysisExpertSettingsTitle">Gelişmiş</summary><div class="analysis-controls compact">
-            <div class="field"><label for="pfkTau" data-i18n="pfkTau">pfkTau</label><input id="pfkTau" type="number" value="7.5" step="0.1" min="0" ></div>
-            <div class="field" id="pfkScanField"><label><input type="checkbox" id="pfkScanEnabled"> <span data-i18n="pfkScan">Rezerv taraması</span></label></div><div id="pfkEfficiency"><div class="field"><label for="pfkEtaC" data-i18n="pfkEtaC">pfkEtaC</label><input id="pfkEtaC" type="number" value="100" step="0.1" min="0.1" max="100"></div><div class="field"><label for="pfkEtaD" data-i18n="pfkEtaD">pfkEtaD</label><input id="pfkEtaD" type="number" value="100" step="0.1" min="0.1" max="100"></div></div>
+            <div class="field"><label for="pfkTau" data-i18n="pfkTau">Tepki zaman sabiti (s)</label><input id="pfkTau" type="number" value="7.5" step="0.1" min="0"></div>
+            <div class="field" id="pfkScanField"><label><input type="checkbox" id="pfkScanEnabled"> <span data-i18n="pfkScan">Rezerv taraması (isteğe bağlı)</span></label></div><div id="pfkEfficiency"><div class="field"><label for="pfkEtaC" data-i18n="pfkEtaC">Şarj verimi (%)</label><input id="pfkEtaC" type="number" value="100" step="0.1" min="0.1" max="100"></div><div class="field"><label for="pfkEtaD" data-i18n="pfkEtaD">Deşarj verimi (%)</label><input id="pfkEtaD" type="number" value="100" step="0.1" min="0.1" max="100"></div></div>
           </div></details>
-          <button type="button" class="btn btn-secondary" id="pfkFullCsv" data-i18n="pfkFullCsv" hidden>1 s CSV</button> <button type="button" class="btn btn-secondary" id="pfkFullJson" data-i18n="pfkFullJson" hidden>1 s JSON</button>
         </section>
 
         <div id="spectralQuickControls" class="spectral-quick-controls" hidden>
@@ -3283,6 +3282,8 @@
         <div class="actions">
           <button type="button" class="btn btn-secondary" id="analysisDownloadJson">JSON</button>
           <button type="button" class="btn btn-secondary" id="analysisDownloadCsv">CSV</button>
+          <button type="button" class="btn btn-secondary" id="pfkFullJson" data-i18n="pfkFullJson" hidden>Saniyelik JSON</button>
+          <button type="button" class="btn btn-secondary" id="pfkFullCsv" data-i18n="pfkFullCsv" hidden>Saniyelik CSV</button>
           <button type="button" class="btn btn-secondary" id="analysisPrint" data-i18n="analysisPrintLabel">Yazdır / PDF</button>
         </div>
         <div class="report-preview" id="analysisReportPreview"></div>
@@ -10806,12 +10807,13 @@
 
     // PFK replay uses native source days; never aligns independent grids by copying wall-clock seconds.
     function updatePfkControls(type) {
+      if ($('pfkFullCsv')) $('pfkFullCsv').hidden = type !== 'pfk' || state.analysis.lastResult?.type !== 'pfk';
+      if ($('pfkFullJson')) $('pfkFullJson').hidden = $('pfkFullCsv')?.hidden ?? true;
       const controls=$('pfkControls'); if(!controls) return;
       controls.hidden=type!=='pfk'; if(controls.hidden) return;
       const bess=$('pfkMode').value==='bess';
       for(const id of ['pfkBessCapacity','pfkBessSoc','pfkEfficiency','pfkScanField']) $(id).hidden=!bess;
       for(const id of ['pfkClassicBase','pfkClassicMin']) $(id).hidden=bess;
-      $('pfkFullCsv').hidden=state.analysis.lastResult?.type!=='pfk'; $('pfkFullJson').hidden=$('pfkFullCsv').hidden;
     }
     function pfkInputOptions() {
       const v=id=>$(id).value;
@@ -10829,11 +10831,14 @@
           return {date,length,startEpochMs};
         });
         const values=new Float32Array(days.reduce((s,d)=>s+d.length,0)).fill(NaN);
-        let offset=0;
-        for(const day of days){
+        const loaded=await mapWithConcurrency(days,MAX_ANALYSIS_DAY_CONCURRENCY,async day=>{
           signal.throwIfAborted();
-          const available=state.dataMode==='auto' ? await loadAutoDay(autoSource,day.date,{signal}) : !isAutoLoaded(autoSource,day.date)&&target.has(day.date);
-          const raw=available?target.get(day.date):null;
+          return state.dataMode==='auto'?await loadAutoDay(autoSource,day.date,{signal}):(!isAutoLoaded(autoSource,day.date)&&target.has(day.date));
+        });
+        let offset=0;
+        for(let idx=0;idx<days.length;idx++){
+          const day=days[idx];
+          const raw=loaded[idx]?target.get(day.date):null;
           if(raw?.length===day.length) for(let i=0;i<raw.length;i++) if(isValidFrequency(raw[i])) values[offset+i]=raw[i];
           offset+=day.length;
         }
@@ -10855,14 +10860,16 @@
       const name=src=>src==='tr'?'TR':'CE';
       const num=(x,d=2)=>Number.isFinite(x)?fmt(x,d):'—';
       const pct=x=>Number.isFinite(x)?num(x*100,1)+'%':'—';
+      const secUnit=lang==='en'?'s':'sn';
       const per=fn=>runs.map(({src,run})=>(runs.length>1?name(src)+': ':'')+fn(run.summary)).join(' / ');
+      const partialSuffix=s=>s.complete?'':` (${t('pfkPartialTag')})`;
       result.title=t('analysisPfk')+' · '+t(bess?'pfkBess':'pfkClassic')+' · '+result.metadata.parameters.dateRange.join(' – ');
       result.description=t('pfkDesc');result.methodology=t('pfkMethod');result.limitations=t('pfkLimit');
       result.cards=[
-        [t('pfkReserveRatio'),per(s=>pct(s.reserveRatio)+(s.complete?'':' *'))],
+        [t('pfkReserveRatio'),per(s=>pct(s.reserveRatio)+partialSuffix(s))],
         [t(bess?'pfkSocRange':'pfkHeadroom'),per(s=>bess?num(s.minSoc,1)+' / '+num(s.maxSoc,1)+'%':num(s.upHeadroom,1)+' / '+num(s.downHeadroom,1)+' MW')],
         [t(bess?'pfkEnergyHours':'pfkLimited'),per(s=>bess?s.energyEnough+'/'+s.assessedHours:durationText(s.limited))],
-        [t('pfkShortfall'),per(s=>num(s.shortfall,3)+' MWh'+(s.complete?'':' *'))]
+        [t('pfkShortfall'),per(s=>num(s.shortfall,3)+' MWh'+partialSuffix(s))]
       ];
       result.detailRows=[
         {label:t('pfkSimCoverage'),value:per(s=>pct(s.simulationCoverage))},
@@ -10879,8 +10886,15 @@
         for(const row of run.scan.rows) result.detailRows.push({label:name(src)+' · '+num(row.reserve,2)+' MW',value:pct(row.ratio)+' · '+(row.complete?num(row.shortfall,4)+' MWh':t('pfkUnknown'))});
       }
       result.tableTitle=t('pfkHourly');
-      const stamp=(epoch,zone)=>new Intl.DateTimeFormat(lang==='en'?'en-GB':'tr-TR',{timeZone:zone,day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZoneName:'shortOffset'}).format(epoch);
-      result.tableRows=runs.flatMap(({src,run})=>run.hours.map(h=>({source:name(src),hour:stamp(h.startEpochMs,sourceTimezoneForAnalysis(src)),coverage:pct(h.coverage),simCoverage:pct(h.simCoverage),startSoc:num(h.startSoc,2),minSoc:num(h.minRequired,2),maxSoc:num(h.maxRequired,2),endSoc:num(h.endSoc,2),shortfall:h.simCoverage?num(h.shortfall,4):'—',limited:h.simCoverage?String(h.limitedSeconds)+' s':'—',status:h.simCoverage<1?t('pfkUnknown'):bess&&h.energyEnough===false?t('pfkEnergyInsufficient'):h.violationSeconds?t('pfkOutsideTolerance'):t('pfkWithinModel'),startSecond:h.startEpochMs,endSecond:h.startEpochMs+(h.endSecond-h.startSecond)*1000})));
+      const locale=lang==='en'?'en-GB':'tr-TR';
+      const fmtCache=new Map();
+      const stamp=(epoch,zone)=>{
+        let dtf=fmtCache.get(zone);
+        if(!dtf){dtf=new Intl.DateTimeFormat(locale,{timeZone:zone,day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZoneName:'shortOffset'});fmtCache.set(zone,dtf);}
+        return dtf.format(epoch);
+      };
+      const pctCell=x=>Number.isFinite(x)?num(x,2)+'%':'—';
+      result.tableRows=runs.flatMap(({src,run})=>{const zone=sourceTimezoneForAnalysis(src);return run.hours.map(h=>({source:name(src),hour:stamp(h.startEpochMs,zone),coverage:pct(h.coverage),simCoverage:pct(h.simCoverage),startSoc:pctCell(h.startSoc),minSoc:pctCell(h.minRequired),maxSoc:pctCell(h.maxRequired),endSoc:pctCell(h.endSoc),shortfall:h.simCoverage?num(h.shortfall,4)+' MWh':'—',limited:h.simCoverage?`${h.limitedSeconds} ${secUnit}`:'—',status:h.simCoverage<1?t('pfkUnknown'):bess&&h.energyEnough===false?t('pfkEnergyInsufficient'):h.violationSeconds?t('pfkOutsideTolerance'):t('pfkWithinModel'),startSecond:h.startEpochMs,endSecond:h.startEpochMs+(h.endSecond-h.startSecond)*1000}));});
       result.tableRows.sort((a,b)=>a.startSecond-b.startSecond||a.source.localeCompare(b.source));
       if(runs.some(x=>!x.run.summary.complete)) result.description+=' '+t('pfkPartial');
     }
@@ -10899,28 +10913,46 @@
     }
     function renderPfkChart(result) {
       const bess=result.pfkOptions.mode==='bess', count=bess?3:2, series=[],p=result.pfkOptions;
-      $('analysisMainChart').style.height=bess?'700px':'510px';
+      $('analysisMainChart').style.height=bess?'720px':'520px';
       $('analysisMainChart').classList.remove('quality-chart');state.oscillationChart.resize();
-      const labels=[t('pfkFrequency'),t('pfkPower'),t('pfkSoc')],tops=bess?[10,39,68]:[12,54];
+      const tops=bess?[8,38,68]:[10,54];
       for(const {src,run} of result.pfkRuns){
-        const prefix=src==='tr'?'TR':'CE', color=src==='tr'?'#102a43':'#176b9c';
-        const add=(key,values,axis,col,dashed=false,transform=x=>x,markLine)=>series.push({name:prefix+' '+t(key),type:'line',xAxisIndex:axis,yAxisIndex:axis,showSymbol:false,connectNulls:false,lineStyle:{width:1.4,type:dashed?'dashed':'solid',color:col},itemStyle:{color:col},data:pfkChartPoints(run,values,transform),...(markLine?{markLine}: {})});
-        add('pfkFrequency',run.frequency,0,color,false,x=>x,{silent:true,symbol:'none',data:[{yAxis:50-p.deadbandMhz/1000},{yAxis:50+p.deadbandMhz/1000}]});
-        add('pfkExpected',run.requested,1,color,true,x=>x+p.base);
+        const prefix=src==='tr'?'TR':'CE';
+        const freqColor=src==='tr'?'#0f2942':'#1d4ed8';
+        const expColor=src==='tr'?'#64748b':'#475569';
+        const delivColor=src==='tr'?'#15803d':'#0284c7';
+        const socColor=src==='tr'?'#0f766e':'#2563eb';
+        const add=(key,values,axis,col,lineType='solid',width=1.5,transform=x=>x,markLine,unit='')=>series.push({name:prefix+' '+t(key),type:'line',xAxisIndex:axis,yAxisIndex:axis,showSymbol:false,connectNulls:false,lineStyle:{width,type:lineType,color:col},itemStyle:{color:col},tooltipUnit:unit,data:pfkChartPoints(run,values,transform),...(markLine?{markLine}:{})});
+        add('pfkFrequency',run.frequency,0,freqColor,'solid',1.5,x=>x,{silent:true,symbol:'none',lineStyle:{color:'#94a3b8',type:'dashed',width:1},data:[{yAxis:50-p.deadbandMhz/1000},{yAxis:50+p.deadbandMhz/1000}]},'Hz');
+        add('pfkExpected',run.requested,1,expColor,'dashed',1.3,x=>x+p.base,null,'MW');
         if(bess){
-          add('pfkToleranceLow',run.requested,1,'#d97706',true,(x,i)=>Number.isFinite(run.frequency[i])?p.base+x-p.reserve*(run.frequency[i]>50.01?.2:.1):NaN);
-          add('pfkToleranceHigh',run.requested,1,'#d97706',true,(x,i)=>Number.isFinite(run.frequency[i])?p.base+x+p.reserve*(run.frequency[i]<49.99?.2:.1):NaN);
+          add('pfkToleranceLow',run.requested,1,'#ea580c','dotted',1.2,(x,i)=>Number.isFinite(run.frequency[i])?p.base+x-p.reserve*(run.frequency[i]>50.01?.2:.1):NaN,null,'MW');
+          add('pfkToleranceHigh',run.requested,1,'#dc2626','dotted',1.2,(x,i)=>Number.isFinite(run.frequency[i])?p.base+x+p.reserve*(run.frequency[i]<49.99?.2:.1):NaN,null,'MW');
         }
-        add('pfkDelivered',run.delivered,1,src==='tr'?'#15803d':'#0891b2',false,x=>x+p.base,{silent:true,symbol:'none',data:[{yAxis:p.pmin},{yAxis:p.mw},...(!bess?[{yAxis:p.base}]:[])]});
+        add('pfkDelivered',run.delivered,1,delivColor,'solid',1.8,x=>x+p.base,{silent:true,symbol:'none',lineStyle:{color:'#94a3b8',type:'dashed',width:1},data:[{yAxis:p.pmin},{yAxis:p.mw},...(!bess?[{yAxis:p.base}]:[])]},'MW');
         if(bess){
-          add('pfkSoc',run.socSeries,2,color,false,x=>x,{silent:true,symbol:'none',data:[{yAxis:p.socMin},{yAxis:p.socMax}]});
-          for(const [key,prop,col] of [['pfkMinRequired','minRequired','#d97706'],['pfkMaxRequired','maxRequired','#7c3aed']]) series.push({name:prefix+' '+t(key),type:'line',step:'end',xAxisIndex:2,yAxisIndex:2,showSymbol:false,connectNulls:false,lineStyle:{type:'dashed',color:col},itemStyle:{color:col},data:run.hours.map(h=>[h.startEpochMs,Number.isFinite(h[prop])?h[prop]:null])});
+          add('pfkSoc',run.socSeries,2,socColor,'solid',1.8,x=>x,{silent:true,symbol:'none',lineStyle:{color:'#94a3b8',type:'dashed',width:1},data:[{yAxis:p.socMin},{yAxis:p.socMax}]},'%');
+          for(const [key,prop,col,dash] of [['pfkMinRequired','minRequired','#d97706','dashed'],['pfkMaxRequired','maxRequired','#7c3aed',[6,3,2,3]]]) series.push({name:prefix+' '+t(key),type:'line',step:'end',xAxisIndex:2,yAxisIndex:2,showSymbol:false,connectNulls:false,lineStyle:{width:1.4,type:dash,color:col},itemStyle:{color:col},tooltipUnit:'%',data:run.hours.map(h=>[h.startEpochMs,Number.isFinite(h[prop])?h[prop]:null])});
         }
       }
-      const grid=Array.from({length:count},(_,i)=>({left:64,right:26,top:tops[i]+'%',height:(bess?22:32)+'%'}));
+      const grid=Array.from({length:count},(_,i)=>({left:64,right:46,top:tops[i]+'%',height:(bess?23:34)+'%'}));
       const axes=grid.map((_,i)=>({type:'time',gridIndex:i,axisLabel:{show:i===count-1},axisPointer:{show:true}}));
       const yAxis=grid.map((_,i)=>({type:'value',gridIndex:i,name:i===0?'Hz':i===1?'MW':'%',scale:i!==2,...(i===2?{min:0,max:100}:{})}));
-      state.oscillationChart.setOption({animation:false,legend:{type:'scroll',top:0},tooltip:{trigger:'axis'},axisPointer:{link:[{xAxisIndex:'all'}]},grid,xAxis:axes,yAxis,series,dataZoom:[{type:'inside',xAxisIndex:axes.map((_,i)=>i),filterMode:'none'},{type:'slider',bottom:2,xAxisIndex:axes.map((_,i)=>i),filterMode:'none'}],useUTC:true},true);
+      const tooltipFormatter=params=>{
+        const items=Array.isArray(params)?params:[params];
+        if(!items.length) return '';
+        const ms=Number(items[0]?.value?.[0]??items[0]?.axisValue);
+        const header=Number.isFinite(ms)?new Date(ms).toISOString().replace('T',' ').slice(0,19)+' UTC':'';
+        const lines=items.map(it=>{
+          const val=Array.isArray(it.value)?it.value[1]:it.value;
+          if(!Number.isFinite(val)) return '';
+          const unit=series[it.seriesIndex]?.tooltipUnit||'';
+          const dec=unit==='Hz'?4:unit==='MW'?3:2;
+          return `${it.marker}${escapeHtml(it.seriesName)}: <b>${fmt(val,dec)} ${unit}</b>`;
+        }).filter(Boolean);
+        return lines.length?`${header}<br>${lines.join('<br>')}`:'';
+      };
+      state.oscillationChart.setOption({animation:false,legend:{type:'scroll',top:2,left:10,right:225},tooltip:{trigger:'axis',confine:true,formatter:tooltipFormatter},axisPointer:{link:[{xAxisIndex:'all'}]},grid,xAxis:axes,yAxis,series,dataZoom:[{type:'inside',xAxisIndex:axes.map((_,i)=>i),filterMode:'none'},{type:'slider',bottom:2,xAxisIndex:axes.map((_,i)=>i),filterMode:'none'}],useUTC:true},true);
       setQualityZoomResetVisible(true);
     }
     function exportPfkFull(format='csv'){
@@ -15130,6 +15162,10 @@
       if (!state.oscillationChart) return;
       state.oscillationChart.off('click');
       if (result.type === 'pfk') { renderPfkChart(result); return; }
+      if ($('analysisMainChart')?.style.height) {
+        $('analysisMainChart').style.height = '';
+        state.oscillationChart.resize();
+      }
       const richAnalysisChart = result.chart.kind === 'quality' || result.chart.kind === 'stats' || result.chart.kind === 'bandViolation' || result.chart.kind === 'rocof';
       $('analysisMainChart')?.classList.toggle('quality-chart', richAnalysisChart);
       if (!richAnalysisChart) {
@@ -17687,7 +17723,7 @@
         const start = Math.max(range.start, eventStart - 30);
         const end = Math.min(range.end, eventEnd + 30);
         if (result.type === 'pfk') {
-          state.oscillationChart?.dispatchAction({ type: 'dataZoom', startValue: eventStart, endValue: eventEnd });
+          state.oscillationChart?.dispatchAction({ type: 'dataZoom', dataZoomIndex: 0, startValue: eventStart, endValue: eventEnd });
           setQualityZoomResetVisible(true);
         } else if (result.chart?.kind === 'welch' && Number.isFinite(Number(row.dataset.frequencyHz))) {
           const frequency = Number(row.dataset.frequencyHz);
@@ -21571,8 +21607,8 @@
 
     Object.assign(i18n.tr,{"analysisPfk":"PFK/FCR Simülasyonu","pfkMode":"Tesis tipi","pfkBess":"BESS","pfkClassic":"Konvansiyonel","pfkMw":"Kurulu güç (MW)","pfkCapacity":"Enerji kapasitesi (MWh)","pfkReserve":"PFK rezervi (±MW)","pfkStartSoc":"Başlangıç SOC (%)","pfkBase":"Başlangıç üretimi (MW)","pfkPmin":"Minimum üretim (MW)","pfkTau":"Tepki zaman sabiti (s)","pfkEtaC":"Şarj verimi (%)","pfkEtaD":"Deşarj verimi (%)","pfkFullCsv":"Saniyelik CSV","pfkDesc":"Tarihsel frekansla referans PFK ve fiziksel güç/SOC sınırı simülasyonu.","pfkMethod":"50 Hz, ±200 mHz doyum, KPR = rezerv / 0,2. BESS ±10 mHz, konvansiyonel 0 mHz ölü bant. 7,5 s varsayılan referans zaman sabiti; nominal batarya enerji dengesi.","pfkLimit":"Ölçülmüş santral tepkisi veya resmi PFK kabul testi değildir. Eksik frekans sonrası BESS SOC ve teslimat bilinmez; sonuçlar yalnızca hesaplanabilen süreyi kapsar. CE verisine aynı Türkiye referans profili uygulanır. Grafik zamanı UTC.","pfkHour":"Saat (yerel)","pfkSimCoverage":"Simülasyon kapsamı","pfkMinRequired":"Gerekli min. SOC (%)","pfkMaxRequired":"Gerekli maks. SOC (%)","pfkEndSoc":"Son SOC (%)","pfkShortfall":"Karşılanamayan rezerv","pfkLimited":"Güç kısıtlı süre","pfkStatus":"Model sonucu","pfkRangeError":"1–31 günlük tarih aralığı seçin.","pfkPartial":"Eksik veri: yalnız hesaplanabilir süre; BESS SOC boşluktan sonra bilinmiyor.","pfkReserveRatio":"Rezerv karşılama","pfkSocRange":"Min / maks SOC","pfkHeadroom":"Pozitif / negatif marj","pfkEnergyHours":"Enerji yeterli / incelenen saat","pfkDeadband":"Ölü bant","pfkUpDown":"Pozitif / negatif karşılama","pfkChargeDischarge":"Çekiş / veriş enerjisi","pfkLoss":"Enerji kaybı","pfkEnergyRatio":"Nominal MWh / rezerv MW","pfkHourly":"Saatlik PFK sonuçları","pfkUnknown":"Veri yetersiz","pfkEnergyInsufficient":"Enerji yetersiz","pfkOutsideTolerance":"Tolerans dışı","pfkWithinModel":"Model içinde","pfkFrequency":"Frekans","pfkPower":"Güç","pfkExpected":"Beklenen güç","pfkDelivered":"Simüle güç","pfkSoc":"SOC"});
     Object.assign(i18n.en,{"analysisPfk":"FCR/PFK Simulation","pfkMode":"Plant type","pfkBess":"BESS","pfkClassic":"Conventional","pfkMw":"Rated power (MW)","pfkCapacity":"Energy capacity (MWh)","pfkReserve":"FCR reserve (±MW)","pfkStartSoc":"Initial SOC (%)","pfkBase":"Initial generation (MW)","pfkPmin":"Minimum generation (MW)","pfkTau":"Response time constant (s)","pfkEtaC":"Charge efficiency (%)","pfkEtaD":"Discharge efficiency (%)","pfkFullCsv":"1-second CSV","pfkDesc":"Historical frequency replay with reference FCR and physical power/SOC constraints.","pfkMethod":"50 Hz, ±200 mHz saturation, KPR = reserve / 0.2. BESS ±10 mHz, conventional 0 mHz deadband. Default 7.5 s reference time constant and nominal battery energy balance.","pfkLimit":"Not measured plant performance or official certification. BESS SOC and delivery are unknown after missing frequency; results cover only simulated periods. CE data uses the same Turkish reference profile. Chart time UTC.","pfkHour":"Hour (local)","pfkSimCoverage":"Simulation coverage","pfkMinRequired":"Required min SOC (%)","pfkMaxRequired":"Required max SOC (%)","pfkEndSoc":"End SOC (%)","pfkShortfall":"Unserved reserve energy","pfkLimited":"Power-limited duration","pfkStatus":"Model result","pfkRangeError":"Select a date range of 1–31 days.","pfkPartial":"Missing data: simulated periods only; BESS SOC unknown after gap.","pfkReserveRatio":"Reserve delivery","pfkSocRange":"Min / max SOC","pfkHeadroom":"Up / down headroom","pfkEnergyHours":"Energy sufficient / assessed hours","pfkDeadband":"Deadband","pfkUpDown":"Up / down delivery","pfkChargeDischarge":"Import / export energy","pfkLoss":"Energy loss","pfkEnergyRatio":"Nominal MWh / reserve MW","pfkHourly":"Hourly FCR results","pfkUnknown":"Insufficient data","pfkEnergyInsufficient":"Insufficient energy","pfkOutsideTolerance":"Outside tolerance","pfkWithinModel":"Within model","pfkFrequency":"Frequency","pfkPower":"Power","pfkExpected":"Expected power","pfkDelivered":"Simulated power","pfkSoc":"SOC"});
-    Object.assign(i18n.tr,{pfkScan:'Rezerv taraması (isteğe bağlı)',pfkBestTested:'En yüksek başarılı denenmiş rezerv',pfkFullJson:'Saniyelik JSON',pfkToleranceLow:'Alt tolerans',pfkToleranceHigh:'Üst tolerans'});
-    Object.assign(i18n.en,{pfkScan:'Reserve scan (optional)',pfkBestTested:'Highest successful tested reserve',pfkFullJson:'1-second JSON',pfkToleranceLow:'Lower tolerance',pfkToleranceHigh:'Upper tolerance'});
+    Object.assign(i18n.tr,{pfkScan:'Rezerv taraması (isteğe bağlı)',pfkBestTested:'En yüksek başarılı denenmiş rezerv',pfkFullJson:'Saniyelik JSON',pfkToleranceLow:'Alt tolerans',pfkToleranceHigh:'Üst tolerans',pfkPartialTag:'kısmi'});
+    Object.assign(i18n.en,{pfkScan:'Reserve scan (optional)',pfkBestTested:'Highest successful tested reserve',pfkFullJson:'1-second JSON',pfkToleranceLow:'Lower tolerance',pfkToleranceHigh:'Upper tolerance',pfkPartialTag:'partial'});
     function t(key, vars) {
       let val = i18n[lang]?.[key] ?? i18n.tr[key];
       if (val === undefined) return key;
