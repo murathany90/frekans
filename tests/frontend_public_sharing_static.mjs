@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 
 const html = readFileSync("frekans_rapor_v1.html", "utf8");
@@ -76,8 +76,9 @@ for (const marker of ['- "LICENSE"', "node tests/frontend_public_sharing_static.
   }
 }
 
-rmSync("dist", { recursive: true, force: true });
-execFileSync("python", ["scripts/build_site.py"], { stdio: "pipe" });
+if (process.env.GRIDFREQ_TEST_DIST_READY !== "1") {
+  execFileSync("python", ["scripts/build_site.py"], { stdio: "pipe" });
+}
 if (!existsSync("dist/LICENSE")) throw new Error("dist/LICENSE must be published with the site.");
 const distIndex = readFileSync("dist/index.html", "utf8");
 if (!distIndex.includes('og:title" content="GridFreq | Türkiye ve Kıta Avrupası')) {

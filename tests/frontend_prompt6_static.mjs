@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 
 const html = readFileSync("frekans_rapor_v1.html", "utf8");
@@ -104,8 +104,9 @@ for (const pathMarker of [
   }
 }
 
-rmSync("dist", { recursive: true, force: true });
-execFileSync("python", ["scripts/build_site.py"], { stdio: "pipe" });
+if (process.env.GRIDFREQ_TEST_DIST_READY !== "1") {
+  execFileSync("python", ["scripts/build_site.py"], { stdio: "pipe" });
+}
 
 const distIndex = readFileSync("dist/index.html", "utf8");
 const distCname = readFileSync("dist/CNAME", "utf8").trim();

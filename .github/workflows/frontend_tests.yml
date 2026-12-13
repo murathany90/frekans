@@ -52,6 +52,8 @@ jobs:
 
       - name: Run static frontend checks
         run: |
+          python scripts/build_site.py
+          export GRIDFREQ_TEST_DIST_READY=1
           node tests/frontend_static_smoke.mjs
           node tests/frontend_prompt2_static.mjs
           node tests/frontend_prompt3_static.mjs
