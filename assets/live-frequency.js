@@ -157,6 +157,7 @@
     refreshInFlight: null,
     pollInFlight: null,
     chartRequestId: 0,
+    abortController: null,
     oneSecondCache: new Map(),
     zoomRaw: null,
     zoomFetchKey: "",
@@ -261,10 +262,10 @@
     return `${hours} saat ${minutes} dakika`;
   }
 
-  async function fetchJson(path) {
+  async function fetchJson(path, signal = state.abortController?.signal) {
     const base = apiBaseUrl();
     if (!base) throw new Error("live-api-not-configured");
-    const response = await fetch(`${base}${path}`, { headers: { Accept: "application/json" } });
+    const response = await fetch(`${base}${path}`, { headers: { Accept: "application/json" }, signal });
     if (!response.ok) {
       const message = response.status === 401 || response.status === 403 ? "auth" : `http-${response.status}`;
       throw new Error(message);
@@ -683,6 +684,7 @@
   }
 
   async function renderOneHourChart(requestId) {
+    if (!state.active) return;
     const chart = ensureChart();
     if (!chart) return;
     const windowRange = currentHourWindow();
@@ -691,7 +693,7 @@
     state.lastZoom = null;
     try {
       const raw = await fetchOneSecondSeries(windowRange.fromMs, windowRange.toMs);
-      if (requestId !== state.chartRequestId) return;
+      if (!state.active || requestId !== state.chartRequestId) return;
       state.rawHourSeries = raw;
       const series = [{
         name: copy("seriesRaw"),
@@ -706,7 +708,8 @@
       chart.setOption(chartBaseOption(series), true);
       state.suppressZoom = false;
       renderKpis();
-    } catch {
+    } catch (error) {
+      if (error?.name === "AbortError" || !state.active || requestId !== state.chartRequestId) return;
       state.rawHourSeries = [];
       setStatus(copy("rawFallback"), "warn");
       renderSummaryChart();
@@ -746,9 +749,11 @@
       state.zoomFetchKey = normalized.key;
       try {
         const points = await fetchOneSecondSeries(normalized.fromMs, normalized.toMs);
-        if (state.rangeSeconds === 3600) return;
+        if (!state.active || state.rangeSeconds === 3600) return;
         state.zoomRaw = { key: normalized.key, points };
         renderSummaryChart(true);
+      } catch (error) {
+        if (error?.name !== "AbortError") throw error;
       } finally {
         state.zoomFetchKey = "";
       }
@@ -779,12 +784,15 @@
           fetchJson("/v1/live/status"),
           syncMinuteSeries()
         ]);
+        if (!state.active) return;
         state.status = status;
         await renderChart();
+        if (!state.active) return;
         updateStatusFromFreshness();
         renderKpis();
         renderBufferNotice();
       } catch (error) {
+        if (error?.name === "AbortError" || !state.active) return;
         const message = error?.message === "auth" ? copy("connectionErrorAuth") : copy("connectionError");
         setStatus(message, "warn");
         renderKpis();
@@ -804,16 +812,20 @@
         // Refresh the chart from the bounded series endpoints, which also
         // return corrected samples behind the latest measurement timestamp.
         state.status = await fetchJson("/v1/live/status");
+        if (!state.active) return;
         let shouldRender = state.rangeSeconds === 3600;
         if (Date.now() - state.lastSeriesSyncMs >= SUMMARY_SYNC_MS) {
           await syncMinuteSeries();
+          if (!state.active) return;
           shouldRender = true;
         }
         if (shouldRender) await renderChart();
+        if (!state.active) return;
         updateStatusFromFreshness();
         renderKpis();
         renderBufferNotice();
-      } catch {
+      } catch (error) {
+        if (error?.name === "AbortError" || !state.active) return;
         setStatus(copy("pollWarn"), "warn");
       }
     })();
@@ -874,6 +886,8 @@
   async function start() {
     if (state.active) return;
     state.active = true;
+    state.abortController?.abort();
+    state.abortController = new AbortController();
     bindControls();
     bindLanguageObserver();
     renderStaticCopy();
@@ -882,6 +896,7 @@
       state.visibilityBound = true;
     }
     await refreshAll();
+    if (!state.active) return;
     schedulePolling();
     window.addEventListener("resize", resize);
   }
@@ -892,6 +907,9 @@
 
   function stop() {
     state.active = false;
+    state.chartRequestId += 1;
+    state.abortController?.abort();
+    state.abortController = null;
     clearPolling();
     window.removeEventListener("resize", resize);
     if (state.chart) {

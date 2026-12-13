@@ -1,6 +1,75 @@
 const PACKAGE_BASE = 'docs/raporlar_tr_en/gridfreq_reports_package_12';
 const APP_TITLE = 'GridFreq';
-const state = { articles: [], loadPromise: null, renderedSlug: null, lightbox: null, lastFocus: null };
+const state = { articles: [], loadPromise: null, renderedSlug: undefined, renderedLang: null, lightbox: null, lastFocus: null };
+const REPORT_COPY = {
+  tr: {
+    pageTitle: 'Raporlar & Makaleler',
+    pageDesc: 'Şebeke frekansı, güç sistemi dinamikleri, yan hizmetler, enerji depolama ve GridFreq analiz yöntemlerine ilişkin teknik yayınlar.',
+    eyebrow: 'GridFreq yayınları',
+    heading: 'Raporlar &amp; Makaleler',
+    searchPlaceholder: 'Raporlarda ara...',
+    searchAria: 'Raporlarda ara',
+    filterAria: 'Raporları filtrele',
+    categoryAria: 'Kategori filtresi',
+    allCategories: 'Tüm kategoriler',
+    empty: 'Aramanızla eşleşen makale bulunamadı.',
+    readArticle: 'Makaleyi Oku',
+    readArticleAria: 'makalesini oku',
+    coverAlt: 'kapak görseli',
+    headerAlt: 'başlık görseli',
+    viewPdf: 'PDF olarak görüntüle',
+    breadcrumbRoot: 'Raporlar',
+    navAria: 'Makale gezinme',
+    prevArticle: '← Önceki makale',
+    nextArticle: 'Sonraki makale →',
+    backAll: '← Tüm Raporlara Dön',
+    enlargeImage: 'Görseli büyüt',
+    lightboxAria: 'Görsel büyütme penceresi',
+    closeImage: 'Görseli kapat',
+    loading: 'Yayınlar yükleniyor…',
+    notFound: 'İstenen makale bulunamadı.',
+    loadErrPrefix: 'Raporlar yüklenirken bir sorun oluştu:',
+    contentErr: 'İçerik yüklenemedi',
+    articleErr: 'Makale yüklenemedi'
+  },
+  en: {
+    pageTitle: 'Reports & Articles',
+    pageDesc: 'Technical publications on grid frequency, power system dynamics, ancillary services, energy storage, and GridFreq analysis methods.',
+    eyebrow: 'GridFreq publications',
+    heading: 'Reports &amp; Articles',
+    searchPlaceholder: 'Search reports...',
+    searchAria: 'Search reports',
+    filterAria: 'Filter reports',
+    categoryAria: 'Category filter',
+    allCategories: 'All categories',
+    empty: 'No articles matched your search.',
+    readArticle: 'Read Article',
+    readArticleAria: 'read article',
+    coverAlt: 'cover image',
+    headerAlt: 'header image',
+    viewPdf: 'View as PDF',
+    breadcrumbRoot: 'Reports',
+    navAria: 'Article navigation',
+    prevArticle: '← Previous article',
+    nextArticle: 'Next article →',
+    backAll: '← Back to All Reports',
+    enlargeImage: 'Enlarge image',
+    lightboxAria: 'Image lightbox',
+    closeImage: 'Close image',
+    loading: 'Loading publications…',
+    notFound: 'Requested article was not found.',
+    loadErrPrefix: 'Failed to load reports:',
+    contentErr: 'Failed to load content',
+    articleErr: 'Failed to load article'
+  }
+};
+function currentLang() {
+  const lang = document.documentElement.getAttribute('data-current-lang') || document.documentElement.lang || 'tr';
+  return String(lang).toLowerCase().startsWith('en') ? 'en' : 'tr';
+}
+function rc(key) {
+  return REPORT_COPY[currentLang()]?.[key] ?? REPORT_COPY.tr[key] ?? key;
+}
 const root = () => document.getElementById('reportsApp');
 const escapeHtml = value => String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 const baseMetadata = {
@@ -20,8 +89,8 @@ function reportSlugFromHash() {
 }
 
 function setMetadata(article = null) {
-  const title = article ? `${article.title} | ${APP_TITLE}` : `Raporlar & Makaleler | ${APP_TITLE}`;
-  const description = article?.subtitle || 'Şebeke frekansı, güç sistemi dinamikleri, yan hizmetler, enerji depolama ve GridFreq analiz yöntemlerine ilişkin teknik yayınlar.';
+  const title = article ? `${article.title} | ${APP_TITLE}` : `${rc('pageTitle')} | ${APP_TITLE}`;
+  const description = article?.subtitle || rc('pageDesc');
   document.title = title;
   const descriptionTag = document.querySelector('meta[name="description"]');
   const ogTitle = document.querySelector('meta[property="og:title"]');
@@ -46,12 +115,12 @@ function resetMetadata() {
 
 async function fetchJson(url) {
   const response = await fetch(url);
-  if (!response.ok) throw new Error(`İçerik yüklenemedi (${response.status}).`);
+  if (!response.ok) throw new Error(`${rc('contentErr')} (${response.status}).`);
   return response.json();
 }
 async function fetchText(url) {
   const response = await fetch(url);
-  if (!response.ok) throw new Error(`Makale yüklenemedi (${response.status}).`);
+  if (!response.ok) throw new Error(`${rc('articleErr')} (${response.status}).`);
   return response.text();
 }
 async function loadArticles() {
@@ -72,18 +141,18 @@ async function loadArticles() {
 function cardTemplate(article) {
   const pdf = article.pdf ? `<a class="reports-action reports-action-secondary" href="${escapeHtml(articleUrl(article, article.pdf))}" target="_blank" rel="noopener">PDF<span class="reports-sr-only">: ${escapeHtml(article.title)}</span></a>` : '';
   return `<article class="reports-card">
-    <a class="reports-card-visual" href="#/reports/${encodeURIComponent(article.slug)}" aria-label="${escapeHtml(article.title)} makalesini oku"><img src="${escapeHtml(article.heroUrl)}" alt="${escapeHtml(article.title)} kapak görseli" width="1280" height="720" loading="lazy" decoding="async"></a>
+    <a class="reports-card-visual" href="#/reports/${encodeURIComponent(article.slug)}" aria-label="${escapeHtml(article.title)} ${escapeHtml(rc('readArticleAria'))}"><img src="${escapeHtml(article.heroUrl)}" alt="${escapeHtml(article.title)} ${escapeHtml(rc('coverAlt'))}" width="1280" height="720" loading="lazy" decoding="async"></a>
     <div class="reports-card-body"><span class="reports-category">${escapeHtml(article.category)}</span><h3>${escapeHtml(article.title)}</h3><p class="reports-card-summary">${escapeHtml(article.subtitle || '')}</p>
-      <div class="reports-card-footer"><span class="reports-reading-time">${escapeHtml(article.reading_time || '')}</span><div class="reports-card-actions"><a class="reports-card-link" href="#/reports/${encodeURIComponent(article.slug)}">Makaleyi Oku</a>${pdf}</div></div>
+      <div class="reports-card-footer"><span class="reports-reading-time">${escapeHtml(article.reading_time || '')}</span><div class="reports-card-actions"><a class="reports-card-link" href="#/reports/${encodeURIComponent(article.slug)}">${escapeHtml(rc('readArticle'))}</a>${pdf}</div></div>
     </div></article>`;
 }
 
 function listTemplate(articles) {
-  const categories = [...new Set(articles.map(article => article.category).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'tr'));
+  const categories = [...new Set(articles.map(article => article.category).filter(Boolean))].sort((a, b) => a.localeCompare(b, currentLang()));
   return `<div class="reports-shell">
-    <header class="reports-hero"><span class="reports-eyebrow">GridFreq yayınları</span><h2>Raporlar &amp; Makaleler</h2><p>Şebeke frekansı, güç sistemi dinamikleri, yan hizmetler, enerji depolama ve GridFreq analiz yöntemlerine ilişkin teknik yayınlar.</p></header>
-    <div class="reports-toolbar" aria-label="Raporları filtrele"><input id="reportsSearch" class="reports-search" type="search" placeholder="Raporlarda ara..." autocomplete="off" aria-label="Raporlarda ara"><select id="reportsCategory" class="reports-category-filter" aria-label="Kategori filtresi"><option value="">Tüm kategoriler</option>${categories.map(category => `<option value="${escapeHtml(category)}">${escapeHtml(category)}</option>`).join('')}</select></div>
-    <div id="reportsGrid" class="reports-grid">${articles.map(cardTemplate).join('')}</div><p id="reportsEmpty" class="reports-empty" hidden>Aramanızla eşleşen makale bulunamadı.</p>
+    <header class="reports-hero"><span class="reports-eyebrow">${escapeHtml(rc('eyebrow'))}</span><h2>${rc('heading')}</h2><p>${escapeHtml(rc('pageDesc'))}</p></header>
+    <div class="reports-toolbar" aria-label="${escapeHtml(rc('filterAria'))}"><input id="reportsSearch" class="reports-search" type="search" placeholder="${escapeHtml(rc('searchPlaceholder'))}" autocomplete="off" aria-label="${escapeHtml(rc('searchAria'))}"><select id="reportsCategory" class="reports-category-filter" aria-label="${escapeHtml(rc('categoryAria'))}"><option value="">${escapeHtml(rc('allCategories'))}</option>${categories.map(category => `<option value="${escapeHtml(category)}">${escapeHtml(category)}</option>`).join('')}</select></div>
+    <div id="reportsGrid" class="reports-grid">${articles.map(cardTemplate).join('')}</div><p id="reportsEmpty" class="reports-empty" hidden>${escapeHtml(rc('empty'))}</p>
   </div>`;
 }
 
@@ -138,7 +207,7 @@ function inlineMarkdown(value, article) {
 }
 function imageTemplate(alt, src, article) {
   const url = safeHref(src, article);
-  return `<figure class="reports-figure"><button type="button" data-report-lightbox="${escapeHtml(url)}" aria-label="${escapeHtml(alt || 'Görseli büyüt')}"><img src="${escapeHtml(url)}" alt="${escapeHtml(alt || '')}" loading="lazy" decoding="async"></button>${alt ? `<figcaption>${escapeHtml(alt)}</figcaption>` : ''}</figure>`;
+  return `<figure class="reports-figure"><button type="button" data-report-lightbox="${escapeHtml(url)}" aria-label="${escapeHtml(alt || rc('enlargeImage'))}"><img src="${escapeHtml(url)}" alt="${escapeHtml(alt || '')}" loading="lazy" decoding="async"></button>${alt ? `<figcaption>${escapeHtml(alt)}</figcaption>` : ''}</figure>`;
 }
 function isTableDivider(line) { return line.trim().replace(/^\||\|$/g, '').split('|').every(cell => /^\s*:?-{3,}:?\s*$/.test(cell)); }
 function tableCells(line) { return line.trim().replace(/^\||\|$/g, '').split('|').map(cell => cell.trim()); }
@@ -180,24 +249,24 @@ function renderMarkdown(markdown, article) {
 
 function neighborTemplate(article, direction) {
   if (!article) return '<div></div>';
-  const label = direction === 'previous' ? '← Önceki makale' : 'Sonraki makale →';
+  const label = direction === 'previous' ? rc('prevArticle') : rc('nextArticle');
   return `<a class="reports-neighbor ${direction === 'next' ? 'next' : ''}" href="#/reports/${encodeURIComponent(article.slug)}"><span>${label}</span><strong>${escapeHtml(article.title)}</strong></a>`;
 }
 async function detailTemplate(article) {
   const markdown = await fetchText(articleUrl(article, 'article.md'));
   const index = state.articles.findIndex(item => item.slug === article.slug);
-  const pdf = article.pdf ? `<a class="reports-action reports-action-secondary" href="${escapeHtml(articleUrl(article, article.pdf))}" target="_blank" rel="noopener">PDF olarak görüntüle</a>` : '';
+  const pdf = article.pdf ? `<a class="reports-action reports-action-secondary" href="${escapeHtml(articleUrl(article, article.pdf))}" target="_blank" rel="noopener">${escapeHtml(rc('viewPdf'))}</a>` : '';
   return `<div class="reports-shell">
-    <header class="reports-detail-header"><a class="reports-breadcrumb" href="#/reports">Raporlar <span aria-hidden="true">&nbsp;/&nbsp;</span> ${escapeHtml(article.title)}</a><div class="reports-category">${escapeHtml(article.category)}</div><h2>${escapeHtml(article.title)}</h2>${article.subtitle ? `<p class="reports-detail-subtitle">${escapeHtml(article.subtitle)}</p>` : ''}<div class="reports-detail-meta"><span class="reports-reading-time">${escapeHtml(article.reading_time || '')}</span></div><div class="reports-hero-image"><img src="${escapeHtml(article.heroUrl)}" alt="${escapeHtml(article.title)} başlık görseli" decoding="async"></div><div class="reports-detail-actions" style="margin-top:16px">${pdf}</div></header>
-    <article class="reports-content-shell"><div class="reports-content">${renderMarkdown(markdown, article)}</div></article><nav class="reports-neighbors" aria-label="Makale gezinme">${neighborTemplate(state.articles[index - 1], 'previous')}${neighborTemplate(state.articles[index + 1], 'next')}</nav><div class="reports-all-row"><a class="reports-all-link" href="#/reports">← Tüm Raporlara Dön</a></div>
+    <header class="reports-detail-header"><a class="reports-breadcrumb" href="#/reports">${escapeHtml(rc('breadcrumbRoot'))} <span aria-hidden="true">&nbsp;/&nbsp;</span> ${escapeHtml(article.title)}</a><div class="reports-category">${escapeHtml(article.category)}</div><h2>${escapeHtml(article.title)}</h2>${article.subtitle ? `<p class="reports-detail-subtitle">${escapeHtml(article.subtitle)}</p>` : ''}<div class="reports-detail-meta"><span class="reports-reading-time">${escapeHtml(article.reading_time || '')}</span></div><div class="reports-hero-image"><img src="${escapeHtml(article.heroUrl)}" alt="${escapeHtml(article.title)} ${escapeHtml(rc('headerAlt'))}" decoding="async"></div><div class="reports-detail-actions" style="margin-top:16px">${pdf}</div></header>
+    <article class="reports-content-shell"><div class="reports-content">${renderMarkdown(markdown, article)}</div></article><nav class="reports-neighbors" aria-label="${escapeHtml(rc('navAria'))}">${neighborTemplate(state.articles[index - 1], 'previous')}${neighborTemplate(state.articles[index + 1], 'next')}</nav><div class="reports-all-row"><a class="reports-all-link" href="#/reports">${escapeHtml(rc('backAll'))}</a></div>
   </div>`;
 }
 
 function ensureLightbox() {
   if (state.lightbox) return state.lightbox;
   const lightbox = document.createElement('div');
-  lightbox.className = 'reports-lightbox'; lightbox.hidden = true; lightbox.setAttribute('role', 'dialog'); lightbox.setAttribute('aria-modal', 'true'); lightbox.setAttribute('aria-label', 'Görsel büyütme penceresi');
-  lightbox.innerHTML = '<div class="reports-lightbox-dialog"><button class="reports-lightbox-close" type="button" aria-label="Görseli kapat">×</button><img alt=""></div>';
+  lightbox.className = 'reports-lightbox'; lightbox.hidden = true; lightbox.setAttribute('role', 'dialog'); lightbox.setAttribute('aria-modal', 'true'); lightbox.setAttribute('aria-label', rc('lightboxAria'));
+  lightbox.innerHTML = `<div class="reports-lightbox-dialog"><button class="reports-lightbox-close" type="button" aria-label="${escapeHtml(rc('closeImage'))}">×</button><img alt=""></div>`;
   document.body.append(lightbox);
   const close = () => { if (!lightbox.hidden) { lightbox.hidden = true; lightbox.querySelector('img').removeAttribute('src'); state.lastFocus?.focus?.(); } };
   lightbox.querySelector('button').addEventListener('click', close);
@@ -215,15 +284,17 @@ function enableLightbox() {
 async function render() {
   const app = root(); if (!app) return;
   const slug = reportSlugFromHash();
-  if (state.renderedSlug === slug && state.articles.length) return;
-  state.renderedSlug = slug; app.innerHTML = '<div class="reports-loading">Yayınlar yükleniyor…</div>';
+  const activeLang = currentLang();
+  if (state.renderedSlug === slug && state.renderedLang === activeLang && state.articles.length) return;
+  state.renderedSlug = slug; state.renderedLang = activeLang;
+  app.innerHTML = `<div class="reports-loading">${escapeHtml(rc('loading'))}</div>`;
   try {
     const articles = await loadArticles(); if (state.renderedSlug !== slug) return;
     const article = slug ? articles.find(item => item.slug === slug) : null;
-    if (slug && !article) { setMetadata(); app.innerHTML = '<div class="reports-error">İstenen makale bulunamadı. <a href="#/reports">Tüm raporlara dönün.</a></div>'; return; }
+    if (slug && !article) { setMetadata(); app.innerHTML = `<div class="reports-error">${escapeHtml(rc('notFound'))} <a href="#/reports">${escapeHtml(rc('backAll'))}</a></div>`; return; }
     if (!article) { setMetadata(); app.innerHTML = listTemplate(articles); enableListFiltering(articles); return; }
     setMetadata(article); app.innerHTML = await detailTemplate(article); if (state.renderedSlug === slug) enableLightbox();
-  } catch (error) { if (state.renderedSlug === slug) app.innerHTML = `<div class="reports-error">Raporlar yüklenirken bir sorun oluştu: ${escapeHtml(error.message)}</div>`; }
+  } catch (error) { if (state.renderedSlug === slug) app.innerHTML = `<div class="reports-error">${escapeHtml(rc('loadErrPrefix'))} ${escapeHtml(error.message)}</div>`; }
 }
 function activateReportsWhenNeeded() {
   if (document.getElementById('tab-reports')?.classList.contains('active') || reportSlugFromHash()) {
@@ -232,10 +303,14 @@ function activateReportsWhenNeeded() {
   }
   if (state.renderedSlug !== undefined) {
     state.renderedSlug = undefined;
+    state.renderedLang = null;
     resetMetadata();
   }
 }
 window.addEventListener('hashchange', activateReportsWhenNeeded);
 window.addEventListener('popstate', activateReportsWhenNeeded);
-window.addEventListener('gridfreq:tabchange', event => { if (event.detail?.tabId === 'tab-reports') render(); });
+window.addEventListener('gridfreq:tabchange', () => activateReportsWhenNeeded());
+new MutationObserver(() => {
+  if (document.getElementById('tab-reports')?.classList.contains('active') || reportSlugFromHash()) render();
+}).observe(document.documentElement, { attributes: true, attributeFilter: ['data-current-lang', 'lang'] });
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', activateReportsWhenNeeded); else activateReportsWhenNeeded();
