@@ -49,3 +49,5 @@ Existing capabilities documented at this baseline: browser-based daily frequency
 - Selected spectrogram region KPIs numerically, counted significant window centers per hour, and separated raw coverage, accepted-window ratio and accepted-window validity.
 - Used current date and actual successful source-check timestamps for source health; restricted production Worker deployment to main and fail explicitly when credentials are missing.
 - Added targeted regression checks. Full browser/performance acceptance and independent dual-series rendering remain pending.
+
+- Separated lightweight analysis contexts from daily-report summaries; single-source analyses no longer fetch the unrelated archive. Preserved explicit range endpoints and internal gaps in trend presets. Independent quality, violation and RoCoF dual-source selection accepts non-overlapping days. Updated the static coherence contract and added cache/calendar regressions.

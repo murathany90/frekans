@@ -34,3 +34,15 @@ assert.equal(health({latestDate:"2026-12-01",delayDays:NaN,lastCheck:new Date().
 const v=new Float64Array(4).fill(50), times=Float64Array.from({length:4},(_,i)=>Date.parse("2026-12-01T20:59:58Z")+i*1000);
 assert.deepEqual(computeDailyFrequencyTrend(v,times,{timeZone:"Europe/Istanbul"}).dailyStats.map(x=>x.date),["2026-12-01","2026-12-02"]);
 console.log("post-merge analysis regressions ok");
+
+const cacheState = {auto:{autoDataCache:new Map(),loadedDays:new Set()},tr:new Map(),de:new Map(),quality:[]};
+for(let i=0;i<65;i++){const date=String(i);const series=new Float32Array(86400),quality={source:"tr",date};cacheState.auto.autoDataCache.set(date,{series,quality});cacheState.tr.set(date,series);cacheState.quality.push(quality);cacheState.auto.loadedDays.add("teias:"+date);}
+const trim=new Function("state","loadingDates","STATE_TO_AUTO_SOURCE","isAutoLoaded",fn("trimAutoDataCache")+"\nreturn trimAutoDataCache;")(cacheState,new Map(),{tr:"teias",de:"netztransparenz"},()=>true);
+trim();assert.equal(cacheState.auto.autoDataCache.size,64);assert.equal(cacheState.tr.has("0"),false);assert.equal(cacheState.tr.has("64"),true);
+const valsById={analysisDateSelect:{value:"2026-12-05"},analysisDateMode:{value:"range"},analysisStartDate:{value:"2026-12-01"},analysisEndDate:{value:"2026-12-07"}};
+const datesFor=new Function("$","reportDatesForAnalysisSource","reportDatesForCurrentMode","latestCommonDate","LIMITED_DATE_MODE_ANALYSES","SPECTRAL_DATE_MODE_ANALYSES","QUALITY_DATE_MODES","calendarSpan","addDays",fn("resolveAnalysisDates")+"\nreturn resolveAnalysisDates;")(id=>valsById[id],()=>["2026-12-02","2026-12-05"],()=>[],()=>null,new Set(["quality","stats","events","rocof"]),new Set(["psd","spectrogram"]),new Set(["single","range"]),x=>1+(Date.parse(x.at(-1))-Date.parse(x[0]))/86400000,(d,n)=>new Date(Date.parse(d)+86400000*n).toISOString().slice(0,10));
+for(const type of ["quality","stats","events","rocof","psd","spectrogram","trend"]){const days=datesFor("tr",type);assert.equal(days.length,7);assert.equal(days[0],"2026-12-01");assert.equal(days.at(-1),"2026-12-07");}
+assert.match(html,/needTr \? \[loadAutoDay\('teias'/);
+assert.match(html,/if \(!needDe\) deDates\.clear\(\)/);
+assert.match(html,/if \(analysisSource\) \{[\s\S]*?analysisOnly: true/);
+console.log("cache and calendar regressions ok");

@@ -6604,7 +6604,7 @@
       if (syncUrl) updateRoute({ path: routePathForTab(tabId) }, { mode: 'push' });
       window.dispatchEvent(new CustomEvent('gridfreq:tabchange', { detail: { tabId } }));
       if (tabId === 'tab-regions') renderRegionsView();
-      if (tabId === 'tab-chart' && $('dateSelect')?.value && (!state.current || state.current.date !== $('dateSelect').value)) {
+      if (tabId === 'tab-chart' && $('dateSelect')?.value && (!state.current || state.current.analysisOnly || state.current.date !== $('dateSelect').value)) {
         selectDate($('dateSelect').value, { pushHistory: false, immediate: true });
       }
       setTimeout(() => {
@@ -7306,7 +7306,7 @@
             if (!$('analysisDateSelect').value) setPickerDate('analysis', initial);
           }
           const currentRoute = parseHashRoute({ normalizeInvalid: false });
-          if (currentRoute.path === 'daily' && initial && (!state.current || state.current.date !== initial)) {
+          if (currentRoute.path === 'daily' && initial && (!state.current || state.current.analysisOnly || state.current.date !== initial)) {
             selectDate(initial, { pushHistory: false, immediate: true });
           }
         }
@@ -7789,15 +7789,20 @@
         const start = $('analysisStartDate').value || rangeFallback;
         const end = $('analysisEndDate').value || rangeFallback;
         const selectedDates = dates.filter(date => date >= start && date <= end);
-        if (['quality', 'stats', 'events', 'rocof'].includes(type) && selectedDates.length) {
-          const first = selectedDates[0], last = selectedDates.at(-1);
-          return Array.from({ length: calendarSpan([first, last]) }, (_, i) => addDays(first, i));
+        if (['quality', 'stats', 'events', 'rocof', 'psd', 'spectrogram', 'trend'].includes(type) && selectedDates.length) {
+          const span = calendarSpan([start, end]);
+          if (!Number.isInteger(span) || span < 1 || span > 3660) return [];
+          return Array.from({ length: span }, (_, i) => addDays(start, i));
         }
         return selectedDates;
       }
       if (mode === 'last7' || mode === 'last30') {
         const limit = mode === 'last7' ? 7 : 30;
-        return dates.filter(date => date <= selected).slice(-limit);
+        const available = dates.filter(date => date <= selected).slice(-limit);
+        if (type === 'trend' && available.length) {
+          return Array.from({ length: calendarSpan(available) }, (_, i) => addDays(available[0], i));
+        }
+        return available;
       }
       if (mode === 'month') {
         const month = selected.slice(0, 7);
@@ -7985,7 +7990,7 @@
       return Boolean(files?.frequency);
     }
 
-    async function ensureAutoDataForReport(date, alignmentMode = null, { signal } = {}) {
+    async function ensureAutoDataForReport(date, alignmentMode = null, { signal, analysisSource = null } = {}) {
       if (state.dataMode !== 'auto') return true;
       await ensureManifestYearLoaded(dateToYear(date), { signal });
       const alignment = getAlignment(date, alignmentMode);
@@ -7999,21 +8004,24 @@
         deDates.add(shiftSecondLabel(86399, -deltaSeconds, date).date);
       }
       if (hasDirectDeCandidate || !hasTrCandidate) deDates.add(date);
+      const needTr = analysisSource !== 'de';
+      const needDe = analysisSource !== 'tr';
+      if (!needDe) deDates.clear();
 
       state.busy = true;
       setBanner('loadStatus', t('autoDataLoading', { date: displayDate(date) }), 'warn');
       try {
         await Promise.all([
-          loadAutoDay('teias', date, { signal }),
+          ...(needTr ? [loadAutoDay('teias', date, { signal })] : []),
           ...[...deDates].map(deDate => loadAutoDay('netztransparenz', deDate, { signal }))
         ]);
         updateInventory();
-        const trLoaded = state.tr.has(date);
-        const deLoaded = [...deDates].some(deDate => state.de.has(deDate));
+        const trLoaded = needTr && state.tr.has(date);
+        const deLoaded = needDe && [...deDates].some(deDate => state.de.has(deDate));
         if (!trLoaded && !deLoaded) throw new Error(t('autoDataNoAny', { date: displayDate(date) }));
-        if (!trLoaded) {
+        if (needTr && !trLoaded) {
           setBanner('loadStatus', t('autoDataNoTrDeOnly', { date: displayDate(date) }), 'warn');
-        } else if (!deLoaded) {
+        } else if (needDe && !deLoaded) {
           setBanner('loadStatus', t('autoDataNoDe', { date: displayDate(date) }), 'warn');
         }
         return true;
@@ -8234,7 +8242,7 @@
         setPickerDate('daily', selected);
         renderCalendar();
         updateAlignmentInfo();
-        if (currentRoutePath() === 'daily' && (!state.current || state.current.date !== selected)) {
+        if (currentRoutePath() === 'daily' && (!state.current || state.current.analysisOnly || state.current.date !== selected)) {
           queueDailyDateChange(selected, { pushHistory: false, immediate: true });
         }
       } else {
@@ -8435,12 +8443,12 @@
     // -----------------------------
     const loadingDates = new Map();
 
-    async function prepareDailyContext(date, alignmentMode = null, { signal } = {}) {
+    async function prepareDailyContext(date, alignmentMode = null, { signal, analysisSource = null } = {}) {
       signal?.throwIfAborted();
       const dates = [addDays(date, -1), date, addDays(date, 1)];
       for (const key of dates) loadingDates.set(key, (loadingDates.get(key) || 0) + 1);
       try {
-        const context = await readDailyContext(date, alignmentMode, { signal });
+        const context = await readDailyContext(date, alignmentMode, { signal, analysisSource });
         signal?.throwIfAborted();
         return context;
       } finally {
@@ -8452,21 +8460,34 @@
       }
     }
 
-    async function readDailyContext(date, alignmentMode, { signal }) {
+    async function readDailyContext(date, alignmentMode, { signal, analysisSource = null }) {
       if (state.dataMode === 'auto') {
-        await ensureAutoDataForReport(date, alignmentMode, { signal });
+        await ensureAutoDataForReport(date, alignmentMode, { signal, analysisSource });
       }
 
       const alignment = getAlignment(date, alignmentMode);
       const deltaSeconds = Math.round(alignment.deltaHours * 3600);
-      const hasTrDay = state.tr.has(date);
+      const hasTrDay = analysisSource !== 'de' && state.tr.has(date);
       const trRaw = hasTrDay ? state.tr.get(date) : emptyFrequencySeries();
       const tr = sanitizeAndInterpolate(trRaw, state.settings);
-      const deAligned = alignedEuropeanDay(date, alignment);
+      const deAligned = analysisSource === 'tr' ? emptyFrequencySeries() : alignedEuropeanDay(date, alignment);
 
       const de = sanitizeAndInterpolate(deAligned, state.settings);
       if (!hasFiniteSamples(tr) && !hasFiniteSamples(de)) {
         throw new Error(t('autoDataNoAny', { date: displayDate(date) }));
+      }
+      if (analysisSource) {
+        let pairedCount = 0;
+        if (analysisSource !== 'tr' && analysisSource !== 'de') {
+          for (let i = 0; i < Math.min(trRaw.length, deAligned.length); i++) {
+            if (isValidFrequency(trRaw[i]) && isValidFrequency(deAligned[i])) pairedCount++;
+          }
+        }
+        return { date, alignment, deltaSeconds, tr, de, overall: { pairedCount },
+          rawSeries: { tr: trRaw, de: deAligned }, displaySeries: null,
+          analysisSeries: { tr, de }, analysisOnly: true, dataMode: state.dataMode,
+          manifestUpdatedAtUtc: state.auto.manifest?.updatedAtUtc || null,
+          statusUpdatedAtUtc: state.auto.status?.updatedAtUtc || null };
       }
       const overall = pairedStats(tr, de, 0, 86400, state.settings.nominalFrequency);
       const pairedRatio = overall.pairedCount / 86400 * 100;
@@ -8500,7 +8521,7 @@
         return;
       }
       const previousChartView = persistedChartView(state.chartView);
-      if (!force && state.current?.date === date && requestId === state.dateRequestSequence) {
+      if (!force && !state.current?.analysisOnly && state.current?.date === date && requestId === state.dateRequestSequence) {
         renderFrequencyChart(state.current);
         updateDateNavButtons('daily');
         return state.current;
@@ -8731,6 +8752,7 @@
     }
 
     function renderKpis(current) {
+      if (current?.analysisOnly) return;
       const grid = $('kpiGrid');
       const kpiMeta = [
         [t('kpiTeiasMean'), t('kpiTeiasMeanHelp')],
@@ -8763,6 +8785,7 @@
     }
 
     function renderFrequencyChart(current, requestedView = state.chartView) {
+      if (current?.analysisOnly) return;
       if (!state.frequencyChart || !current) return;
       const view = requestedView || { mode: 'day', start: 0, end: 86400, label: '24 saat • dakikalık' };
       state.chartView = { ...view };
@@ -9108,6 +9131,7 @@
     }
 
     function renderQuarterHeatmap(current) {
+      if (current?.analysisOnly) return;
       const root = $('quarterHeatmap');
       if (!current || !Array.isArray(current.quarters)) {
         root.innerHTML = Array.from({ length: 96 }, (_, quarter) => `<div class="quarter-hour" tabindex="0" style="background:#eef3f6">${quarterLabel(quarter)}<br>—</div>`).join('');
@@ -9181,6 +9205,7 @@
     }
 
     function renderHourBlocks(current) {
+      if (current?.analysisOnly) return;
       const root = $('hourBlocks');
       if (!current || !Array.isArray(current.hourly)) {
         root.innerHTML = `<div class="empty-state">${t('hourBlockEmpty')}</div>`;
@@ -10528,6 +10553,10 @@
         return;
       }
       const dateList = resolveAnalysisDates(source, type);
+      if (!dateList.length) {
+        setBanner('analysisStatus', t('analysisNoSeries'), 'error');
+        return;
+      }
       const spectralDateError = validateSpectralDateList(type, dateList);
       if (spectralDateError) {
         setBanner('analysisStatus', spectralDateError, 'error');
@@ -10575,7 +10604,7 @@
         const spectralRange = isSpectralAnalysis(type) && dateList.length > 1
           ? await prepareSpectralRange(type, source, dateList, signal)
           : null;
-        const current = spectralRange?.current || await prepareDailyContext(date, $('analysisAlignment').value, { signal });
+        const current = spectralRange?.current || await prepareDailyContext(date, $('analysisAlignment').value, { signal, analysisSource: source });
         if (!isCurrentAnalysisRun(runToken)) return;
         state.current = current;
         state.analysis.rawSeries = current.rawSeries;
@@ -10619,10 +10648,10 @@
       const series = new Float32Array(calendarSpan(dates) * 86400).fill(NaN);
       let current, pairedCount = 0;
       await mapWithConcurrency(dates, MAX_ANALYSIS_DAY_CONCURRENCY, async (date, index) => {
-        const day = await prepareDailyContext(date, $('analysisAlignment').value, { signal });
+        const day = await rangeContext(date, source, signal);
         const offset = (Date.parse(date) - Date.parse(dates[0])) / 1000;
         series.set(measuredAnalysisSeries(source, day), offset);
-        pairedCount += day.overall.pairedCount;
+        pairedCount += day.overall?.pairedCount || 0;
         if (index === dates.length - 1) current = day;
       });
       signal?.throwIfAborted();
@@ -10688,7 +10717,9 @@
     }
 
     function requiresPairedSource(source, type) {
-      return ['both', 'diff', 'common', 'differential'].includes(source) || analysisDefinition(type).requiresPairedSeries;
+      return ['diff', 'common', 'differential'].includes(source)
+        || (source === 'both' && !['quality', 'events', 'rocof'].includes(type))
+        || analysisDefinition(type).requiresPairedSeries;
     }
 
     function shouldUseAnalysisWorker(type) {
@@ -11004,7 +11035,7 @@
       const trendItems = trendDates.map((date, index) => ({ date, index }));
       const trendResults = await mapWithConcurrency(trendItems, MAX_ANALYSIS_DAY_CONCURRENCY, async ({ date, index }) => {
         if (!isCurrentAnalysisRun(runToken)) return null;
-        const current = await prepareDailyContext(date, $('analysisAlignment').value, { signal });
+        const current = await rangeContext(date, source, signal);
         if (!isCurrentAnalysisRun(runToken)) return null;
         const baseSeries = measuredAnalysisSeries(source, current);
         if (!baseSeries) return null;
@@ -12057,9 +12088,11 @@
       if (available.length && !available.includes(date)) {
         // A calendar gap must split events and derivatives at both edges.
         const tr = emptyFrequencySeries(), de = emptyFrequencySeries();
-        return { date, tr, de, rawSeries: { tr, de } };
+        return { date, tr, de, rawSeries: { tr, de }, overall: { pairedCount: 0 },
+          analysisOnly: true, dataMode: state.dataMode,
+          manifestUpdatedAtUtc: state.auto.manifest?.updatedAtUtc || null };
       }
-      return prepareDailyContext(date, $('analysisAlignment').value, { signal });
+      return prepareDailyContext(date, $('analysisAlignment').value, { signal, analysisSource: source });
     }
 
     function qualityCounters(quality) {

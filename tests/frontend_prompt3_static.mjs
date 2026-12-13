@@ -30,8 +30,11 @@ mustContain('inFlightAutoLoads');
 mustContain('analysis-worker.mjs');
 mustContain('runAnalysisWorker');
 mustContain('computeWelchPsd');
-mustContain('computeMagnitudeSquaredCoherence');
-mustContain('computeCrossPowerSpectralDensity');
+mustContain('computeCoherenceAndCrossPsd');
+const core = readFileSync("assets/analysis-core.mjs", "utf8");
+for (const api of ["computeMagnitudeSquaredCoherence", "computeCrossPowerSpectralDensity", "computeCoherenceAndCrossPsd"]) {
+  if (!core.includes("export function " + api + "(")) throw new Error("Missing scientific API: " + api);
+}
 mustContain('computeStftSpectrogram');
 mustContain('manifest-summary.json');
 mustContain('manifest/${year}.json');
