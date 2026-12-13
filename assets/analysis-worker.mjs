@@ -1,3 +1,4 @@
+import { computePfkSimulation } from "./pfk-simulation.mjs";
 import {
   computeBasicStats,
   computeCrossCorrelation,
@@ -42,6 +43,7 @@ if (workerScope) workerScope.onmessage = event => {
 };
 
 function runAnalysis(type, payload, parameters) {
+  if (type === "pfk") return computePfkSimulation(payload.series, parameters, payload.days);
   const series = typed(payload.series);
   const timestamps = typed(payload.timestamps);
   const a = typed(payload.a);
@@ -70,6 +72,7 @@ export function typed(value) {
 
 export function spectrogramTransfers(result) {
   if (!result) return [];
+  if (result.requested && result.delivered && result.frequency) return [result.frequency.buffer, result.requested.buffer, result.delivered.buffer, ...(result.socSeries ? [result.socSeries.buffer] : [])];
   const transfers = [];
   if (result.series instanceof Float64Array && result.series.buffer instanceof ArrayBuffer) {
     transfers.push(result.series.buffer);

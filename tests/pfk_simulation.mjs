@@ -1,0 +1,16 @@
+import assert from "node:assert/strict";
+import {computePfkSimulation as run,normalizePfkOptions as norm} from "../assets/pfk-simulation.mjs";
+const opts={mw:50,capacity:100,reserve:20,soc:50};
+const constant=(f,n=3600)=>new Float32Array(n).fill(f);
+const zero=run(constant(50),opts);assert.equal(zero.summary.demand,0);assert.ok(Number.isNaN(zero.summary.reserveRatio));assert.equal(zero.summary.endSoc,50);
+const dead=run(constant(49.995),opts);assert.equal(dead.summary.demand,0);
+const classic=run(constant(49.995),{mode:"classic",mw:100,reserve:10,base:80,pmin:40});assert.ok(classic.summary.demand>0);assert.equal(classic.params.deadbandMhz,0);
+const up=run(constant(49.8),opts);assert.ok(Math.abs(up.requested.at(-1)-20)<.001);assert.ok(Math.abs(up.summary.energyBalanceError)<1e-8);assert.ok(up.summary.endSoc<50);assert.equal(up.summary.reserveRatio,1);
+const down=run(constant(50.2),opts);assert.ok(down.summary.endSoc>50);
+const bounded=run(constant(49.8),{...opts,soc:5});assert.equal(bounded.summary.endSoc,5);assert.equal(bounded.summary.reserveRatio,0);assert.ok(bounded.hours[0].minRequired>5);
+const capped=run(constant(49.8),{mode:"classic",mw:100,reserve:10,base:98,pmin:40});assert.ok(capped.delivered.at(-1)<=2);assert.ok(capped.summary.shortfall>0);
+const gap=constant(49.9,20);gap[5]=NaN;const g=run(gap,opts);assert.equal(g.summary.simulated,5);assert.ok(Number.isNaN(g.summary.endSoc));assert.ok(Number.isNaN(g.delivered[6]));
+const eff=run(constant(49.8),{...opts,etaCharge:.95,etaDischarge:.95});assert.ok(eff.summary.endSoc<up.summary.endSoc);assert.ok(Math.abs(eff.summary.energyBalanceError)<1e-8);
+const multi=run(constant(49.8,7200),opts,[{date:"a",length:3600,startEpochMs:0},{date:"b",length:3600,startEpochMs:3600000}]);assert.equal(multi.requested[3600],multi.requested[3599]);assert.ok(multi.hours[1].startSoc<50);
+assert.throws(()=>norm({...opts,reserve:51}));assert.throws(()=>norm({...opts,soc:""}));assert.throws(()=>norm({...opts,soc:1}));
+console.log("PFK simulation regressions passed");
