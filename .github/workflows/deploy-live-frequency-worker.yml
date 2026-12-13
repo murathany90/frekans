@@ -37,7 +37,7 @@ jobs:
   deploy:
     needs: test
     runs-on: ubuntu-latest
-    if: ${{ github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main' }}
+    if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
     defaults:
       run:
         working-directory: live-frequency-worker
@@ -62,7 +62,8 @@ jobs:
             echo "available=true" >> "$GITHUB_OUTPUT"
           else
             echo "available=false" >> "$GITHUB_OUTPUT"
-            echo "Cloudflare secrets are not configured; skipping deploy."
+            echo "::error::Cloudflare deployment credentials are unavailable; production deployment did not occur."
+            exit 1
           fi
 
       - name: Deploy Worker

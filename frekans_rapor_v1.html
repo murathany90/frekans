@@ -7141,8 +7141,14 @@
       return `${AUTO_DATA_BASE}${String(relativePath || '').replace(/^\.?\/?data\//, '').replace(/^\/+/, '')}`;
     }
 
-    async function fetchJson(relativePath, { signal } = {}) {
-      const response = await fetch(autoDataUrl(relativePath), { cache: 'no-store', signal });
+    function versionedDataUrl(relativePath, version) {
+      const url = autoDataUrl(relativePath);
+      if (!version || version === 'local') return url;
+      return url + (url.includes('?') ? '&' : '?') + 'v=' + encodeURIComponent(version);
+    }
+
+    async function fetchJson(relativePath, { signal, version } = {}) {
+      const response = await fetch(versionedDataUrl(relativePath, version), { cache: version && version !== 'local' ? 'default' : 'no-store', signal });
       if (!response.ok) throw new Error(`${relativePath} HTTP ${response.status}`);
       return response.json();
     }
@@ -7400,9 +7406,7 @@
       const teiasLatest = status.lastSuccessfulTeiasDataDate || teias.latestDate || latestMapDate(state.tr);
       const netzStatus = status.netztransparenz || {};
       const netzLatest = netzStatus.lastSuccessfulDataDate || netz.latestDate || latestMapDate(state.de);
-      const teiasDelay = Number.isFinite(Number(status.teiasDataDelayDays))
-        ? Number(status.teiasDataDelayDays)
-        : dataDelayDays(teiasLatest);
+      const teiasDelay = dataDelayDays(teiasLatest);
       const netzDelay = dataDelayDays(netzLatest);
       const teiasMissing = (status.missingDates || []).length
         ? status.missingDates
@@ -7412,7 +7416,7 @@
         buildSourceHealthCard({
           label: t('sourceTr'),
           workflow: status.lastWorkflowResult || t('statusUnknown'),
-          lastCheck: status.lastSuccessfulTeiasCheckUtc || status.updatedAtUtc,
+          lastCheck: status.lastSuccessfulTeiasCheckUtc,
           latestDate: teiasLatest,
           delayDays: teiasDelay,
           missingDates: teiasMissing,
@@ -7423,7 +7427,7 @@
         buildSourceHealthCard({
           label: t('sourceDe'),
           workflow: netzStatus.status || status.lastWorkflowResult || t('statusUnknown'),
-          lastCheck: netzStatus.lastSuccessfulRunAt || netzStatus.lastRunAt || status.updatedAtUtc,
+          lastCheck: netzStatus.lastSuccessfulRunAt,
           latestDate: netzLatest,
           delayDays: netzDelay,
           missingDates: netzMissing,
@@ -7568,16 +7572,18 @@
       const euLatest = netzStatus.lastSuccessfulDataDate || status.lastSuccessfulNetztransparenzDataDate || netz.latestDate || latestMapDate(state.de);
       const trDay = teias.days?.[trLatest] || {};
       const euDay = netz.days?.[euLatest] || {};
-      const trDelay = Number.isFinite(Number(status.teiasDataDelayDays)) ? Number(status.teiasDataDelayDays) : dataDelayDays(trLatest);
-      const euDelay = dataDelayDays(euLatest, netzStatus.lastSuccessfulRunAt || status.updatedAtUtc || new Date());
+      const trDelay = dataDelayDays(trLatest);
+      const euDelay = dataDelayDays(euLatest);
       const trHealth = sourceHealthState({
         latestDate: trLatest,
         delayDays: trDelay,
+        lastCheck: status.lastSuccessfulTeiasCheckUtc,
         lastError: status.lastErrorMessage || status.lastError?.message
       });
       const euHealth = sourceHealthState({
         latestDate: euLatest,
         delayDays: euDelay,
+        lastCheck: netzStatus.lastSuccessfulRunAt,
         lastError: netzStatus.lastError?.message || netzStatus.lastError
       });
       const trMethod = formatDetailedSourceMethod(latestManifestSourceMethod(teias), 'teias');
@@ -7679,7 +7685,11 @@
       if (info.lastError) return { className: 'bad', text: t('healthBad') };
       if (!info.latestDate) return { className: 'muted', text: t('healthMuted') };
       const delay = Number(info.delayDays);
-      if (!Number.isFinite(delay) || delay <= 1) return { className: 'good', text: t('healthGood') };
+      if (!Number.isFinite(delay)) return { className: 'muted', text: t('healthMuted') };
+      const checkAge = Date.now() - Date.parse(info.lastCheck);
+      if (!Number.isFinite(checkAge) || checkAge < 0) return { className: 'muted', text: t('healthMuted') };
+      if (checkAge > 48 * 3600 * 1000) return { className: 'warn', text: t('healthCheckStale') };
+      if (delay <= 1) return { className: 'good', text: t('healthGood') };
       if (delay <= 3) return { className: 'warn', text: t('healthWarn') };
       if (delay <= 7) return { className: 'orange', text: t('healthOrange') };
       return { className: 'bad', text: t('healthBad') };
@@ -7862,7 +7872,7 @@
 
     function prepareDailyTrendInputFromCurrent(source, current, validation = validateAnalysisSelection('trend', source, $('analysisResolution')?.value || 'auto')) {
       const bounds = analysisWindowBounds();
-      const baseSeries = sourceSeries(source, current);
+      const baseSeries = measuredAnalysisSeries(source, current);
       if (!baseSeries) throw new Error(t('analysisNoSeries'));
       const series = Float64Array.from(analysisWindowSeries(baseSeries), value => Number(value));
       const timestamps = dailyTrendTimestampSeries(current.date || $('analysisDateSelect')?.value || '1970-01-01', series.length, bounds, source);
@@ -7993,10 +8003,10 @@
       state.busy = true;
       setBanner('loadStatus', t('autoDataLoading', { date: displayDate(date) }), 'warn');
       try {
-        await loadAutoDay('teias', date, { signal });
-        for (const deDate of deDates) {
-          await loadAutoDay('netztransparenz', deDate, { signal });
-        }
+        await Promise.all([
+          loadAutoDay('teias', date, { signal }),
+          ...[...deDates].map(deDate => loadAutoDay('netztransparenz', deDate, { signal }))
+        ]);
         updateInventory();
         const trLoaded = state.tr.has(date);
         const deLoaded = [...deDates].some(deDate => state.de.has(deDate));
@@ -8045,8 +8055,8 @@
       const task = (async () => {
         state.datePerf.startedFetches += 1;
         const [binaryResponse, meta] = await Promise.all([
-          fetch(autoDataUrl(files.frequency), { cache: 'no-store', signal }),
-          fetchJson(files.meta, { signal })
+          fetch(versionedDataUrl(files.frequency, version), { cache: version !== 'local' ? 'default' : 'no-store', signal }),
+          fetchJson(files.meta, { signal, version })
         ]);
         if (!binaryResponse.ok) throw new Error(`${files.frequency} HTTP ${binaryResponse.status}`);
         const series = decodeFrequencyBinary(await binaryResponse.arrayBuffer(), meta);
@@ -8082,12 +8092,17 @@
       }
     }
 
-    function trimAutoDataCache(limit = 10) {
+    function trimAutoDataCache(limit = 64) {
+      // A cache entry is one source-day, not a paired calendar day.
+      const byteLimit = limit === 0 ? 0 : 32 * 1024 * 1024;
+      let bytes = 0;
+      for (const entry of state.auto.autoDataCache.values()) bytes += entry.series.byteLength;
       for (const [key, { series, quality }] of state.auto.autoDataCache) {
-        if (state.auto.autoDataCache.size <= limit) break;
+        if (state.auto.autoDataCache.size <= limit && bytes <= byteLimit) break;
         const { source, date } = quality;
         if (loadingDates.has(date)) continue;
         state.auto.autoDataCache.delete(key);
+        bytes -= series.byteLength;
         const target = source === 'de' ? state.de : state.tr;
         if (target.get(date) !== series || !isAutoLoaded(STATE_TO_AUTO_SOURCE[source], date)) continue;
         target.delete(date);
@@ -10209,7 +10224,7 @@
       if (!current) return null;
       if (source === 'de') return current.de;
       if (source === 'both' || source === 'common') return combineSeries(current.tr, current.de, 'common');
-      if (source === 'diff' || source === 'differential') return combineSeries(current.tr, current.de, 'diff');
+      if (source === 'diff' || source === 'differential') return combineSeries(current.tr, current.de, source);
       return current.tr;
     }
 
@@ -10220,7 +10235,9 @@
         const a = tr?.[i];
         const b = de?.[i];
         if (!Number.isFinite(a) || !Number.isFinite(b)) continue;
-        out[i] = mode === 'diff' ? a - b + state.settings.nominalFrequency : (a + b) / 2;
+        out[i] = mode === 'diff' || mode === 'differential'
+          ? (a - b) * (mode === 'differential' ? 0.5 : 1) + state.settings.nominalFrequency
+          : (a + b) / 2;
       }
       return out;
     }
@@ -10687,7 +10704,9 @@
         for (let i = 0; i < length; i++) {
           const tr = raw.tr[i], de = raw.de[i];
           if (!isValidFrequency(tr) || !isValidFrequency(de)) continue;
-          series[i] = isDifference ? tr - de + state.settings.nominalFrequency : (tr + de) / 2;
+          series[i] = isDifference
+            ? (tr - de) * (source === 'differential' ? 0.5 : 1) + state.settings.nominalFrequency
+            : (tr + de) / 2;
         }
         return series;
       }
@@ -10957,10 +10976,7 @@
       if (type === 'trend') return core.computeDailyFrequencyTrend(payload.series, payload.timestamps, parameters);
       if (type === 'crossCorrelation') return core.computeCrossCorrelation(payload.a, payload.b, parameters);
       if (type === 'coherence') {
-        return {
-          coherence: core.computeMagnitudeSquaredCoherence(payload.a, payload.b, parameters),
-          crossPsd: core.computeCrossPowerSpectralDensity(payload.a, payload.b, parameters)
-        };
+        return core.computeCoherenceAndCrossPsd(payload.a, payload.b, parameters);
       }
       return null;
     }
@@ -10990,7 +11006,7 @@
         if (!isCurrentAnalysisRun(runToken)) return null;
         const current = await prepareDailyContext(date, $('analysisAlignment').value, { signal });
         if (!isCurrentAnalysisRun(runToken)) return null;
-        const baseSeries = sourceSeries(source, current);
+        const baseSeries = measuredAnalysisSeries(source, current);
         if (!baseSeries) return null;
         const series = Float64Array.from(analysisWindowSeries(baseSeries), value => Number(value));
         const timestamps = dailyTrendTimestampSeries(date, series.length, bounds, source);
@@ -12598,8 +12614,8 @@
         methodDiscardCount += item.methodDiscardCount || 0;
         for (const value of item.rocofSeries || []) {
           if (!Number.isFinite(value)) continue;
-          maxPositive = Math.max(maxPositive, value);
-          maxNegative = Math.min(maxNegative, value);
+          if (value >= 0) maxPositive = Math.max(maxPositive, value);
+          if (value <= 0) maxNegative = Math.min(maxNegative, value);
           sumAbs += Math.abs(value);
           sumSquares += value * value;
           rocofSampleCount += 1;
@@ -13027,7 +13043,9 @@
             [t('spectralSnrDb'), `${fmt(dominant.snrDb, 2)} dB`],
             [t('spectralSegmentUsage'), `${dominant.acceptedSegmentCount || 0}/${dominant.candidateSegmentCount || 0}`],
             [t('spectralPeakStatus'), peak.peakStatus ? spectralPeakStatusLabel(peak.peakStatus) : '—'],
-            [t('spectralDataQuality'), percent(dominant.meanValidRatio || 0)]
+            [t('spectralRawCoverage'), percent(prepared.sampling?.totalSamples ? 1 - prepared.sampling.missingRatio : 0)],
+            [t('spectralAcceptedWindowRatio'), percent(dominant.candidateSegmentCount ? dominant.acceptedSegmentCount / dominant.candidateSegmentCount : 0)],
+            [t('spectralAcceptedWindowValidity'), percent(dominant.meanValidRatio || 0)]
           ],
           detailRows: spectralDetailRows(dominant),
           advancedDetailRows: spectralAdvancedDetailRows(dominant),
@@ -13070,7 +13088,9 @@
             [t('spectralPsdLevel'), spectrogramPeakPsdLabel(spectrogram)],
             [t('spectrogramWindowQualityTitle'), `${spectrogram.acceptedSegmentCount || 0}/${spectrogram.candidateSegmentCount || 0}`],
             [t('spectrogramImputedSamples'), String(spectrogram.totalImputedSampleCount || 0)],
-            [t('spectralDataQuality'), percent(spectrogram.meanValidRatio || 0)]
+            [t('spectralRawCoverage'), percent(prepared.sampling?.totalSamples ? 1 - prepared.sampling.missingRatio : 0)],
+            [t('spectralAcceptedWindowRatio'), percent(spectrogram.candidateSegmentCount ? spectrogram.acceptedSegmentCount / spectrogram.candidateSegmentCount : 0)],
+            [t('spectralAcceptedWindowValidity'), percent(spectrogram.meanValidRatio || 0)]
           ],
           detailRows: spectralDetailRows(spectrogram),
           advancedDetailRows: spectralAdvancedDetailRows(spectrogram),
@@ -13090,7 +13110,9 @@
       }
       if (type === 'crossCorrelation') {
         const corr = workerResult || core.computeCrossCorrelation(prepared.a, prepared.b, workerAnalysisParameters(type));
-        const classification = corr.classification === 'common-mode-indicator' ? t('classCommonModeIndicator') : t('corrWeak');
+        const classification = corr.classification === 'common-mode-indicator' ? t('classCommonModeIndicator')
+          : corr.classification === 'anti-correlated-indicator' ? t('corrStrongNegative')
+          : corr.classification === 'moderate-correlation' ? t('corrModerate') : t('corrWeak');
         const bounds = analysisWindowBounds();
         return {
           type,
@@ -13117,10 +13139,7 @@
         };
       }
       if (type === 'coherence') {
-        const result = workerResult || {
-          coherence: core.computeMagnitudeSquaredCoherence(prepared.a, prepared.b, workerAnalysisParameters('coherence')),
-          crossPsd: core.computeCrossPowerSpectralDensity(prepared.a, prepared.b, workerAnalysisParameters('coherence'))
-        };
+        const result = workerResult || core.computeCoherenceAndCrossPsd(prepared.a, prepared.b, workerAnalysisParameters('coherence'));
         const coh = result.coherence;
         const peak = coh.points.find(point => point.frequencyHz === coh.maxCoherenceFrequencyHz && Number.isFinite(point.coherence));
         const phase = peak && Number.isFinite(peak.phaseDegrees) ? fmt(peak.phaseDegrees, 1) + '°' : '—';
@@ -13133,7 +13152,7 @@
           cards: [
             [t('coherence'), fmt(coh.maxCoherence, 3)],
             [t('phaseDifference'), phase],
-            [t('dominantFrequency'), peak ? fmt(peak.frequencyHz, 3) + ' Hz' : '—'],
+            [t('maximumCoherenceFrequency'), peak ? fmt(peak.frequencyHz, 3) + ' Hz' : '—'],
             [t('classification'), classification]
           ],
           events: peak ? [{ ...analysisWindowBounds(), type: t('analysisCoherence'), value: coh.maxCoherence, classification }] : [],
@@ -13514,6 +13533,32 @@
       return merged;
     }
 
+    function spectrogramSummaryKpis(spectrogram = {}) {
+      const regions = mergeSpectrogramRegions(spectrogram.timeFrequencyRegions || [], spectrogram);
+      let strongest = null;
+      for (const region of regions) {
+        if (Number.isFinite(region.peakPsd) && (!strongest || region.peakPsd > strongest.peakPsd)) strongest = region;
+      }
+      const hours = new Map();
+      for (const point of spectrogram.peaksByTime || []) {
+        if (!point.significant || !Number.isFinite(point.timeSeconds)) continue;
+        const hour = Math.floor(point.timeSeconds / 3600);
+        hours.set(hour, (hours.get(hour) || 0) + 1);
+      }
+      let densestHour = null, maxCount = 0;
+      for (const [hour, count] of hours) {
+        if (count > maxCount || (count === maxCount && hour < densestHour)) {
+          densestHour = hour;
+          maxCount = count;
+        }
+      }
+      const lastCenter = spectrogram.timeBinsSeconds?.at(-1) ?? spectrogram.timeBins?.at(-1);
+      const end = Number.isFinite(lastCenter) ? lastCenter + (spectrogram.effectiveSegmentSeconds || 0) / 2 : Infinity;
+      return { strongest, densest: densestHour === null ? null : {
+        start: densestHour * 3600, end: Math.min((densestHour + 1) * 3600, end), count: maxCount
+      } };
+    }
+
     function spectrogramRegionRows(spectrogram = {}, source, { limit = Infinity } = {}) {
       const merged = mergeSpectrogramRegions(spectrogram.timeFrequencyRegions || [], spectrogram);
       const rows = [];
@@ -13754,14 +13799,16 @@
         );
       } else if (result.type === 'spectrogram') {
         const spectrogram = result.chart?.spectrogram || {};
-        const region = (result.regionRows || [])[0];
+        const { strongest, densest } = spectrogramSummaryKpis(spectrogram);
         cards.push(
-          simpleAnalysisCard('spectrogramStrongestBand', region?.dominantFrequency || spectrogramDominantFrequencyLabel(spectrogram)),
-          region
-            ? simpleAnalysisCard('spectrogramDensestTimeRange', `${region.start} – ${region.end}`)
+          simpleAnalysisCard('spectrogramStrongestBand', strongest ? `${fmt(strongest.medianFrequencyHz, 4)} Hz` : '—'),
+          densest
+            ? simpleAnalysisCard('spectrogramDensestTimeRange', `${spectrogramTimeLabel(spectrogram, densest.start)} – ${spectrogramTimeLabel(spectrogram, densest.end)}`)
             : simpleAnalysisCard('spectrogramRegionCount', numberText((result.regionRows || []).length)),
           simpleAnalysisCard('spectrogramPeakPowerLevel', spectrogramPeakPsdLabel(spectrogram)),
-          simpleAnalysisCard('spectralDataQuality', percent(spectrogram.meanValidRatio || 0))
+          simpleAnalysisCard('spectralRawCoverage', percent(result.metadata?.sampling?.totalSamples ? 1 - result.metadata.sampling.missingRatio : 0)),
+          simpleAnalysisCard('spectralAcceptedWindowRatio', percent(spectrogram.candidateSegmentCount ? spectrogram.acceptedSegmentCount / spectrogram.candidateSegmentCount : 0)),
+          simpleAnalysisCard('spectralAcceptedWindowValidity', percent(spectrogram.meanValidRatio || 0))
         );
       } else if (result.type === 'oscillation') {
         const best = result.candidates?.[0] || {};
@@ -18439,8 +18486,15 @@
         dominantPeriod: 'Baskın periyot',
         spectralPeakPower: 'Tepe güç',
         spectralHighlightedBand: 'Öne çıkan bant',
-        spectrogramStrongestBand: 'En güçlü salınım bandı',
-        spectrogramDensestTimeRange: 'En yoğun saat aralığı',
+        spectrogramStrongestBand: 'En güçlü anlamlı bölge',
+        spectrogramDensestTimeRange: 'En yoğun saatlik blok',
+        healthCheckStale: 'Kaynak kontrolü 48 saatten eski',
+        spectralRawCoverage: 'Ham seri kapsaması',
+        spectralAcceptedWindowRatio: 'Kabul edilen pencere oranı',
+        spectralAcceptedWindowValidity: 'Kabul edilen pencerelerin geçerliliği',
+        maximumCoherenceFrequency: 'Maksimum koherens frekansı',
+        corrStrongNegative: 'Güçlü negatif korelasyon',
+        corrModerate: 'Orta korelasyon',
         spectrogramRegionCount: 'Anlamlı bölge sayısı',
         spectrogramPeakPowerLevel: 'Tepe güç seviyesi',
         oscillationStrongestCandidate: 'En güçlü aday',
@@ -19253,8 +19307,15 @@
         dominantPeriod: 'Dominant period',
         spectralPeakPower: 'Peak power',
         spectralHighlightedBand: 'Highlighted band',
-        spectrogramStrongestBand: 'Strongest oscillation band',
-        spectrogramDensestTimeRange: 'Densest time interval',
+        spectrogramStrongestBand: 'Strongest significant region',
+        spectrogramDensestTimeRange: 'Densest hourly block',
+        healthCheckStale: 'Source check older than 48 hours',
+        spectralRawCoverage: 'Raw series coverage',
+        spectralAcceptedWindowRatio: 'Accepted window ratio',
+        spectralAcceptedWindowValidity: 'Validity of accepted windows',
+        maximumCoherenceFrequency: 'Maximum coherence frequency',
+        corrStrongNegative: 'Strong negative correlation',
+        corrModerate: 'Moderate correlation',
         spectrogramRegionCount: 'Meaningful region count',
         spectrogramPeakPowerLevel: 'Peak power level',
         oscillationStrongestCandidate: 'Strongest candidate',

@@ -91,6 +91,7 @@ jobs:
           node tests/data_quality_core.mjs
           node tests/daily_frequency_trend_core.mjs
           node tests/analysis_worker_typed.mjs
+          node tests/post_merge_analysis_regressions.mjs
 
       - name: Start local HTTP server
         run: |

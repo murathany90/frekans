@@ -500,3 +500,7 @@ MIT lisansı yalnızca GridFreq uygulama kodunu kapsar; veri kaynaklarının kul
 Tarihsel veri tamamlama işlemleri günlük kaynak sağlığını korur. Pages yayını main dalıyla sınırlıdır. Kaynak uyarıları, güncel bir başarılı kontrolden sonra kapatılır.
 
 Silme için her iki kaynağın son 48 saat içinde başarılı kontrol edilmiş olması da gerekir. Tarihsel sorgular ve yalnızca yerel önbellek kontrolleri güncel kaynak sağlığını doğrulamaz. Plan ilk engellenen kaynak/tarihi ve sağlık engellerini bildirir; eksik blok atlanmaz.
+
+### Birleştirme sonrası analiz bakımı (geliştirme dalı)
+
+Kaynak-gün önbelleği 64 kayıt ve 32 MiB çözümlenmiş seri bütçesiyle sınırlandırılır; günlük veri istekleri manifest sürümüyle ayrılır. Trend tarih biçimlendiricisi tekrar kullanılır, diferansiyel mod ham farkın yarısıdır. Spektral kapsama ve işaretli RoCoF uç değerleri ayrı raporlanır. Üretim Worker dağıtımı yalnız main dalından yapılır; eksik dağıtım kimlik bilgileri hata olarak bildirilir. Yayından önce CI ve tarayıcı kabulü gereklidir.

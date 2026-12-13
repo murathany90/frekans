@@ -773,8 +773,8 @@ export function computeRocof(values, options = {}) {
   for (const value of rocof) {
     if (!Number.isFinite(value)) continue;
     calculatedCount += 1;
-    if (value > maxPositive) maxPositive = value;
-    if (value < maxNegative) maxNegative = value;
+    if (value >= 0 && value > maxPositive) maxPositive = value;
+    if (value <= 0 && value < maxNegative) maxNegative = value;
     sumAbs += Math.abs(value);
     sumSquares += value * value;
   }
@@ -797,8 +797,8 @@ export function computeRocof(values, options = {}) {
     effectivePreFilterSamples: params.effectivePreFilterSamples,
     effectivePreFilterSeconds: params.effectivePreFilterSeconds,
     parameters: { ...params },
-    maxPositive: calculatedCount ? maxPositive : NaN,
-    maxNegative: calculatedCount ? maxNegative : NaN,
+    maxPositive: Number.isFinite(maxPositive) ? maxPositive : NaN,
+    maxNegative: Number.isFinite(maxNegative) ? maxNegative : NaN,
     meanAbsolute: calculatedCount ? sumAbs / calculatedCount : NaN,
     rms: calculatedCount ? Math.sqrt(sumSquares / calculatedCount) : NaN,
     originalValidCount,
@@ -1068,7 +1068,9 @@ export function computeCrossCorrelation(a, b, options = {}) {
     bestAbsoluteLagSeconds: absolute?.lagSeconds ?? NaN,
     bestCorrelation: absolute?.correlation ?? NaN,
     bestLagSeconds: absolute?.lagSeconds ?? NaN,
-    classification: !absolute || magnitude < 0.3 ? "uncertain-event" : magnitude > 0.8 ? "common-mode-indicator" : "local-behavior-indicator"
+    classification: !absolute || magnitude < 0.3 ? "uncertain-event"
+      : absolute.correlation > 0.8 ? "common-mode-indicator"
+      : absolute.correlation < -0.8 ? "anti-correlated-indicator" : "moderate-correlation"
   };
 }
 
@@ -1081,7 +1083,10 @@ function coherenceAt(spectra, i) {
 }
 
 export function computeMagnitudeSquaredCoherence(a, b, options = {}) {
-  const spectra = computeWelchCrossSpectra(a, b, options);
+  return coherenceFromSpectra(computeWelchCrossSpectra(a, b, options));
+}
+
+function coherenceFromSpectra(spectra) {
   const points = [];
   let maxCoherence = -Infinity;
   let maxCoherenceFrequencyHz = NaN;
@@ -1144,8 +1149,16 @@ export function estimateCoherence(a, b, { targetHz = 0.12, ...options } = {}) {
 }
 
 export function computeCrossPowerSpectralDensity(a, b, options = {}) {
-  const targetHz = options.targetHz ?? ((options.minHz ?? 0.01) + (options.maxHz ?? 0.5)) / 2;
+  return crossPsdFromSpectra(computeWelchCrossSpectra(a, b, options), options);
+}
+
+export function computeCoherenceAndCrossPsd(a, b, options = {}) {
   const spectra = computeWelchCrossSpectra(a, b, options);
+  return { coherence: coherenceFromSpectra(spectra), crossPsd: crossPsdFromSpectra(spectra, options) };
+}
+
+function crossPsdFromSpectra(spectra, options = {}) {
+  const targetHz = options.targetHz ?? ((options.minHz ?? 0.01) + (options.maxHz ?? 0.5)) / 2;
   const magnitudes = [];
   const phases = [];
   const coherenceValues = [];
@@ -3256,17 +3269,17 @@ function normalizeDailyTrendTimestamps(timestamps, length, options = {}) {
   return Array.from({ length }, (_, index) => startEpochMs + index * stepMs);
 }
 
-function dailyTrendDateKey(epochMs, timeZone = "UTC") {
+function dailyTrendDateKey(epochMs, timeZone = "UTC", formatter = null) {
   const date = new Date(epochMs);
   if (!Number.isFinite(date.getTime())) return "invalid-date";
   if (!timeZone || timeZone === "UTC") return date.toISOString().slice(0, 10);
   try {
-    const parts = new Intl.DateTimeFormat("en-US", {
+    const parts = (formatter || new Intl.DateTimeFormat("en-US", {
       timeZone,
       year: "numeric",
       month: "2-digit",
       day: "2-digit"
-    }).formatToParts(date);
+    })).formatToParts(date);
     const part = type => parts.find(item => item.type === type)?.value || "";
     const year = part("year");
     const month = part("month");
@@ -3278,10 +3291,18 @@ function dailyTrendDateKey(epochMs, timeZone = "UTC") {
 
 function groupDailyTrendSamples(values, timestamps, params) {
   const groupsByDate = new Map();
+  let formatter = null;
+  if (params.timeZone && params.timeZone !== "UTC") {
+    try {
+      formatter = new Intl.DateTimeFormat("en-US", {
+        timeZone: params.timeZone, year: "numeric", month: "2-digit", day: "2-digit"
+      });
+    } catch { /* retain UTC fallback for invalid time zones */ }
+  }
   for (let index = 0; index < values.length; index += 1) {
     const timestampMs = Number(timestamps[index]);
     if (!Number.isFinite(timestampMs)) continue;
-    const date = dailyTrendDateKey(timestampMs, params.timeZone);
+    const date = dailyTrendDateKey(timestampMs, formatter ? params.timeZone : "UTC", formatter);
     if (!groupsByDate.has(date)) {
       groupsByDate.set(date, {
         date,

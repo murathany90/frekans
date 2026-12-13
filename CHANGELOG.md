@@ -40,3 +40,12 @@ Existing capabilities documented at this baseline: browser-based daily frequency
 - Preserve daily source failure status during historical maintenance, require fresh recovery evidence before closing alerts, and restrict Pages publication to main.
 
 - Require fresh (48-hour) source health before retention, preserve live health during explicit historical ranges and cache-only checks, and report blocked retirement dates.
+
+## Unreleased — targeted post-merge analysis fixes
+
+- Increased the bounded decoded source-day LRU budget; versioned daily binary/meta HTTP requests and parallelized independent day fetches.
+- Reused the trend date formatter and used measured rather than display-interpolated trend input.
+- Corrected differential-mode scaling, signed RoCoF extrema and negative correlation classification; reused cross spectra for coherence and cross PSD.
+- Selected spectrogram region KPIs numerically, counted significant window centers per hour, and separated raw coverage, accepted-window ratio and accepted-window validity.
+- Used current date and actual successful source-check timestamps for source health; restricted production Worker deployment to main and fail explicitly when credentials are missing.
+- Added targeted regression checks. Full browser/performance acceptance and independent dual-series rendering remain pending.

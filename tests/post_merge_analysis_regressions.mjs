@@ -1,0 +1,36 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { computeRocof, computeCrossCorrelation, computeWelchPsd, computeDailyFrequencyTrend, computeCoherenceAndCrossPsd, computeMagnitudeSquaredCoherence, computeCrossPowerSpectralDensity } from "../assets/analysis-core.mjs";
+const html = readFileSync(new URL("../frekans_rapor_v1.html", import.meta.url), "utf8");
+function fn(name) {
+  const start = html.indexOf("    function " + name + "(");
+  assert.ok(start >= 0, name);
+  const end = html.indexOf("\n    }", start);
+  assert.ok(end > start, name);
+  return html.slice(start, end + 6);
+}
+const helpers = new Function("state", "isValidFrequency", "sourceSeries", fn("measuredAnalysisSeries") + "\n" + fn("combineSeries") + "\nreturn { measuredAnalysisSeries, combineSeries };")({settings:{nominalFrequency:50}}, Number.isFinite, () => null);
+const tr = Float64Array.from({length: 1024}, (_, i) => 50 + 0.04*Math.sin(2*Math.PI*0.125*i));
+const de = Float64Array.from({length: 1024}, (_, i) => 50 - 0.02*Math.sin(2*Math.PI*0.125*i));
+const diff = helpers.measuredAnalysisSeries("diff", {rawSeries:{tr,de}});
+const half = helpers.measuredAnalysisSeries("differential", {rawSeries:{tr,de}});
+assert.ok(Math.abs((half[2]-50)/(diff[2]-50)-0.5)<1e-4);
+assert.ok(Math.abs(helpers.combineSeries(tr,de,"differential")[2]-half[2])<1e-5);
+const opt={segmentLength:256,minHz:0.05,maxHz:0.25};
+const p1=computeWelchPsd(diff,opt).peaks[0].psd, p2=computeWelchPsd(half,opt).peaks[0].psd;
+assert.ok(Math.abs(p2/p1-0.25)<1e-4);
+assert.ok(Number.isNaN(computeRocof([50,49.99,49.98,49.97]).maxPositive));
+assert.ok(Number.isNaN(computeRocof([50,50.01,50.02,50.03]).maxNegative));
+assert.equal(computeCrossCorrelation([1,2,3,4,5],[5,4,3,2,1],{maxLagSeconds:0,minimumPairCount:3}).classification,"anti-correlated-indicator");
+const shared=computeCoherenceAndCrossPsd(tr,de,opt);
+assert.deepEqual(shared.coherence,computeMagnitudeSquaredCoherence(tr,de,opt));
+assert.deepEqual(shared.crossPsd,computeCrossPowerSpectralDensity(tr,de,opt));
+const selectKpis=new Function("mergeSpectrogramRegions",fn("spectrogramSummaryKpis")+"\nreturn spectrogramSummaryKpis;")(x=>x);
+const kpi=selectKpis({timeFrequencyRegions:[{peakPsd:-30,medianFrequencyHz:.12},{peakPsd:-20,medianFrequencyHz:.2}],peaksByTime:[{significant:true,timeSeconds:100},{significant:true,timeSeconds:3700},{significant:true,timeSeconds:3800}]});
+assert.equal(kpi.strongest.medianFrequencyHz,.2);assert.equal(kpi.densest.start,3600);
+const health=new Function("t",fn("sourceHealthState")+"\nreturn sourceHealthState;")(x=>x);
+assert.equal(health({latestDate:"2026-12-01",delayDays:0,lastCheck:new Date(Date.now()-49*3600e3).toISOString()}).text,"healthCheckStale");
+assert.equal(health({latestDate:"2026-12-01",delayDays:NaN,lastCheck:new Date().toISOString()}).className,"muted");
+const v=new Float64Array(4).fill(50), times=Float64Array.from({length:4},(_,i)=>Date.parse("2026-12-01T20:59:58Z")+i*1000);
+assert.deepEqual(computeDailyFrequencyTrend(v,times,{timeZone:"Europe/Istanbul"}).dailyStats.map(x=>x.date),["2026-12-01","2026-12-02"]);
+console.log("post-merge analysis regressions ok");

@@ -1,8 +1,8 @@
 import {
   computeCrossCorrelation,
+  computeCoherenceAndCrossPsd,
   computeCrossPowerSpectralDensity,
   computeDailyFrequencyTrend,
-  computeMagnitudeSquaredCoherence,
   computeOscillationCandidates,
   computeRocof,
   computeStftSpectrogram,
@@ -48,10 +48,7 @@ function runAnalysis(type, payload, parameters) {
   if (type === "welchPsd" || type === "psd") return computeWelchPsd(series, parameters);
   if (type === "spectrogram") return computeStftSpectrogram(series, parameters);
   if (type === "coherence") {
-    return {
-      coherence: computeMagnitudeSquaredCoherence(a, b, parameters),
-      crossPsd: computeCrossPowerSpectralDensity(a, b, parameters)
-    };
+    return computeCoherenceAndCrossPsd(a, b, parameters);
   }
   if (type === "crossPsd") return computeCrossPowerSpectralDensity(a, b, parameters);
   if (type === "crossCorrelation") return computeCrossCorrelation(a, b, parameters);
