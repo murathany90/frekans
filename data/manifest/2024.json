@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAtUtc": "2026-12-13T16:35:12Z",
+  "updatedAtUtc": "2026-12-13T22:51:49Z",
   "storage": {
     "type": "github-pages",
     "baseUrl": "./data"
@@ -397,7 +397,8 @@
             "hourly": "netztransparenz/2024/01/20240101.hourly.json",
             "meta": "netztransparenz/2024/01/20240101.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-01-02": {
           "date": "2024-01-02",
@@ -414,7 +415,8 @@
             "hourly": "netztransparenz/2024/01/20240102.hourly.json",
             "meta": "netztransparenz/2024/01/20240102.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-01-03": {
           "date": "2024-01-03",
@@ -431,7 +433,8 @@
             "hourly": "netztransparenz/2024/01/20240103.hourly.json",
             "meta": "netztransparenz/2024/01/20240103.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-01-04": {
           "date": "2024-01-04",
@@ -448,7 +451,8 @@
             "hourly": "netztransparenz/2024/01/20240104.hourly.json",
             "meta": "netztransparenz/2024/01/20240104.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-01-05": {
           "date": "2024-01-05",
@@ -465,7 +469,8 @@
             "hourly": "netztransparenz/2024/01/20240105.hourly.json",
             "meta": "netztransparenz/2024/01/20240105.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-01-06": {
           "date": "2024-01-06",
@@ -482,7 +487,8 @@
             "hourly": "netztransparenz/2024/01/20240106.hourly.json",
             "meta": "netztransparenz/2024/01/20240106.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-01-07": {
           "date": "2024-01-07",
@@ -499,7 +505,8 @@
             "hourly": "netztransparenz/2024/01/20240107.hourly.json",
             "meta": "netztransparenz/2024/01/20240107.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-01-08": {
           "date": "2024-01-08",
@@ -516,7 +523,8 @@
             "hourly": "netztransparenz/2024/01/20240108.hourly.json",
             "meta": "netztransparenz/2024/01/20240108.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-01-09": {
           "date": "2024-01-09",
@@ -533,7 +541,8 @@
             "hourly": "netztransparenz/2024/01/20240109.hourly.json",
             "meta": "netztransparenz/2024/01/20240109.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-01-10": {
           "date": "2024-01-10",
@@ -550,7 +559,8 @@
             "hourly": "netztransparenz/2024/01/20240110.hourly.json",
             "meta": "netztransparenz/2024/01/20240110.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-01-11": {
           "date": "2024-01-11",
@@ -567,7 +577,8 @@
             "hourly": "netztransparenz/2024/01/20240111.hourly.json",
             "meta": "netztransparenz/2024/01/20240111.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-01-12": {
           "date": "2024-01-12",
@@ -584,7 +595,8 @@
             "hourly": "netztransparenz/2024/01/20240112.hourly.json",
             "meta": "netztransparenz/2024/01/20240112.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-01-13": {
           "date": "2024-01-13",
@@ -601,7 +613,8 @@
             "hourly": "netztransparenz/2024/01/20240113.hourly.json",
             "meta": "netztransparenz/2024/01/20240113.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-01-14": {
           "date": "2024-01-14",
@@ -618,7 +631,8 @@
             "hourly": "netztransparenz/2024/01/20240114.hourly.json",
             "meta": "netztransparenz/2024/01/20240114.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-01-15": {
           "date": "2024-01-15",
@@ -635,7 +649,8 @@
             "hourly": "netztransparenz/2024/01/20240115.hourly.json",
             "meta": "netztransparenz/2024/01/20240115.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-01-16": {
           "date": "2024-01-16",
@@ -652,7 +667,8 @@
             "hourly": "netztransparenz/2024/01/20240116.hourly.json",
             "meta": "netztransparenz/2024/01/20240116.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-01-17": {
           "date": "2024-01-17",
@@ -669,7 +685,8 @@
             "hourly": "netztransparenz/2024/01/20240117.hourly.json",
             "meta": "netztransparenz/2024/01/20240117.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-01-18": {
           "date": "2024-01-18",
@@ -686,7 +703,8 @@
             "hourly": "netztransparenz/2024/01/20240118.hourly.json",
             "meta": "netztransparenz/2024/01/20240118.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-01-19": {
           "date": "2024-01-19",
@@ -703,7 +721,8 @@
             "hourly": "netztransparenz/2024/01/20240119.hourly.json",
             "meta": "netztransparenz/2024/01/20240119.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-01-20": {
           "date": "2024-01-20",
@@ -720,7 +739,8 @@
             "hourly": "netztransparenz/2024/01/20240120.hourly.json",
             "meta": "netztransparenz/2024/01/20240120.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-01-21": {
           "date": "2024-01-21",
@@ -737,7 +757,8 @@
             "hourly": "netztransparenz/2024/01/20240121.hourly.json",
             "meta": "netztransparenz/2024/01/20240121.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-01-22": {
           "date": "2024-01-22",
@@ -754,7 +775,8 @@
             "hourly": "netztransparenz/2024/01/20240122.hourly.json",
             "meta": "netztransparenz/2024/01/20240122.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-01-23": {
           "date": "2024-01-23",
@@ -771,7 +793,8 @@
             "hourly": "netztransparenz/2024/01/20240123.hourly.json",
             "meta": "netztransparenz/2024/01/20240123.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-01-24": {
           "date": "2024-01-24",
@@ -788,7 +811,8 @@
             "hourly": "netztransparenz/2024/01/20240124.hourly.json",
             "meta": "netztransparenz/2024/01/20240124.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-01-25": {
           "date": "2024-01-25",
@@ -805,7 +829,8 @@
             "hourly": "netztransparenz/2024/01/20240125.hourly.json",
             "meta": "netztransparenz/2024/01/20240125.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-01-26": {
           "date": "2024-01-26",
@@ -822,7 +847,8 @@
             "hourly": "netztransparenz/2024/01/20240126.hourly.json",
             "meta": "netztransparenz/2024/01/20240126.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-01-27": {
           "date": "2024-01-27",
@@ -839,7 +865,8 @@
             "hourly": "netztransparenz/2024/01/20240127.hourly.json",
             "meta": "netztransparenz/2024/01/20240127.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-01-28": {
           "date": "2024-01-28",
@@ -856,7 +883,8 @@
             "hourly": "netztransparenz/2024/01/20240128.hourly.json",
             "meta": "netztransparenz/2024/01/20240128.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-01-29": {
           "date": "2024-01-29",
@@ -873,7 +901,8 @@
             "hourly": "netztransparenz/2024/01/20240129.hourly.json",
             "meta": "netztransparenz/2024/01/20240129.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-01-30": {
           "date": "2024-01-30",
@@ -890,7 +919,8 @@
             "hourly": "netztransparenz/2024/01/20240130.hourly.json",
             "meta": "netztransparenz/2024/01/20240130.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-01-31": {
           "date": "2024-01-31",
@@ -907,7 +937,8 @@
             "hourly": "netztransparenz/2024/01/20240131.hourly.json",
             "meta": "netztransparenz/2024/01/20240131.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-02-01": {
           "date": "2024-02-01",
@@ -924,7 +955,8 @@
             "hourly": "netztransparenz/2024/02/20240201.hourly.json",
             "meta": "netztransparenz/2024/02/20240201.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-02-02": {
           "date": "2024-02-02",
@@ -941,7 +973,8 @@
             "hourly": "netztransparenz/2024/02/20240202.hourly.json",
             "meta": "netztransparenz/2024/02/20240202.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-02-03": {
           "date": "2024-02-03",
@@ -958,7 +991,8 @@
             "hourly": "netztransparenz/2024/02/20240203.hourly.json",
             "meta": "netztransparenz/2024/02/20240203.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-02-04": {
           "date": "2024-02-04",
@@ -975,7 +1009,8 @@
             "hourly": "netztransparenz/2024/02/20240204.hourly.json",
             "meta": "netztransparenz/2024/02/20240204.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-02-05": {
           "date": "2024-02-05",
@@ -992,7 +1027,8 @@
             "hourly": "netztransparenz/2024/02/20240205.hourly.json",
             "meta": "netztransparenz/2024/02/20240205.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-02-06": {
           "date": "2024-02-06",
@@ -1009,7 +1045,8 @@
             "hourly": "netztransparenz/2024/02/20240206.hourly.json",
             "meta": "netztransparenz/2024/02/20240206.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-02-07": {
           "date": "2024-02-07",
@@ -1026,7 +1063,8 @@
             "hourly": "netztransparenz/2024/02/20240207.hourly.json",
             "meta": "netztransparenz/2024/02/20240207.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-02-08": {
           "date": "2024-02-08",
@@ -1043,7 +1081,8 @@
             "hourly": "netztransparenz/2024/02/20240208.hourly.json",
             "meta": "netztransparenz/2024/02/20240208.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-02-09": {
           "date": "2024-02-09",
@@ -1060,7 +1099,8 @@
             "hourly": "netztransparenz/2024/02/20240209.hourly.json",
             "meta": "netztransparenz/2024/02/20240209.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-02-10": {
           "date": "2024-02-10",
@@ -1077,7 +1117,8 @@
             "hourly": "netztransparenz/2024/02/20240210.hourly.json",
             "meta": "netztransparenz/2024/02/20240210.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-02-11": {
           "date": "2024-02-11",
@@ -1094,7 +1135,8 @@
             "hourly": "netztransparenz/2024/02/20240211.hourly.json",
             "meta": "netztransparenz/2024/02/20240211.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-02-12": {
           "date": "2024-02-12",
@@ -1111,7 +1153,8 @@
             "hourly": "netztransparenz/2024/02/20240212.hourly.json",
             "meta": "netztransparenz/2024/02/20240212.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-02-13": {
           "date": "2024-02-13",
@@ -1128,7 +1171,8 @@
             "hourly": "netztransparenz/2024/02/20240213.hourly.json",
             "meta": "netztransparenz/2024/02/20240213.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-02-14": {
           "date": "2024-02-14",
@@ -1145,7 +1189,8 @@
             "hourly": "netztransparenz/2024/02/20240214.hourly.json",
             "meta": "netztransparenz/2024/02/20240214.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-02-15": {
           "date": "2024-02-15",
@@ -1162,7 +1207,8 @@
             "hourly": "netztransparenz/2024/02/20240215.hourly.json",
             "meta": "netztransparenz/2024/02/20240215.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-02-16": {
           "date": "2024-02-16",
@@ -1179,7 +1225,8 @@
             "hourly": "netztransparenz/2024/02/20240216.hourly.json",
             "meta": "netztransparenz/2024/02/20240216.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-02-17": {
           "date": "2024-02-17",
@@ -1196,7 +1243,8 @@
             "hourly": "netztransparenz/2024/02/20240217.hourly.json",
             "meta": "netztransparenz/2024/02/20240217.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-02-18": {
           "date": "2024-02-18",
@@ -1213,7 +1261,8 @@
             "hourly": "netztransparenz/2024/02/20240218.hourly.json",
             "meta": "netztransparenz/2024/02/20240218.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-02-19": {
           "date": "2024-02-19",
@@ -1230,7 +1279,8 @@
             "hourly": "netztransparenz/2024/02/20240219.hourly.json",
             "meta": "netztransparenz/2024/02/20240219.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-02-20": {
           "date": "2024-02-20",
@@ -1247,7 +1297,8 @@
             "hourly": "netztransparenz/2024/02/20240220.hourly.json",
             "meta": "netztransparenz/2024/02/20240220.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-02-21": {
           "date": "2024-02-21",
@@ -1264,7 +1315,8 @@
             "hourly": "netztransparenz/2024/02/20240221.hourly.json",
             "meta": "netztransparenz/2024/02/20240221.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-02-22": {
           "date": "2024-02-22",
@@ -1281,7 +1333,8 @@
             "hourly": "netztransparenz/2024/02/20240222.hourly.json",
             "meta": "netztransparenz/2024/02/20240222.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-02-23": {
           "date": "2024-02-23",
@@ -1298,7 +1351,8 @@
             "hourly": "netztransparenz/2024/02/20240223.hourly.json",
             "meta": "netztransparenz/2024/02/20240223.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-02-24": {
           "date": "2024-02-24",
@@ -1315,7 +1369,8 @@
             "hourly": "netztransparenz/2024/02/20240224.hourly.json",
             "meta": "netztransparenz/2024/02/20240224.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-02-25": {
           "date": "2024-02-25",
@@ -1332,7 +1387,8 @@
             "hourly": "netztransparenz/2024/02/20240225.hourly.json",
             "meta": "netztransparenz/2024/02/20240225.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-02-26": {
           "date": "2024-02-26",
@@ -1349,7 +1405,8 @@
             "hourly": "netztransparenz/2024/02/20240226.hourly.json",
             "meta": "netztransparenz/2024/02/20240226.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-02-27": {
           "date": "2024-02-27",
@@ -1366,7 +1423,8 @@
             "hourly": "netztransparenz/2024/02/20240227.hourly.json",
             "meta": "netztransparenz/2024/02/20240227.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-02-28": {
           "date": "2024-02-28",
@@ -1383,7 +1441,8 @@
             "hourly": "netztransparenz/2024/02/20240228.hourly.json",
             "meta": "netztransparenz/2024/02/20240228.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-02-29": {
           "date": "2024-02-29",
@@ -1400,7 +1459,8 @@
             "hourly": "netztransparenz/2024/02/20240229.hourly.json",
             "meta": "netztransparenz/2024/02/20240229.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-03-01": {
           "date": "2024-03-01",
@@ -1417,7 +1477,8 @@
             "hourly": "netztransparenz/2024/03/20240301.hourly.json",
             "meta": "netztransparenz/2024/03/20240301.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-03-02": {
           "date": "2024-03-02",
@@ -1434,7 +1495,8 @@
             "hourly": "netztransparenz/2024/03/20240302.hourly.json",
             "meta": "netztransparenz/2024/03/20240302.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-03-03": {
           "date": "2024-03-03",
@@ -1451,7 +1513,8 @@
             "hourly": "netztransparenz/2024/03/20240303.hourly.json",
             "meta": "netztransparenz/2024/03/20240303.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-03-04": {
           "date": "2024-03-04",
@@ -1468,7 +1531,8 @@
             "hourly": "netztransparenz/2024/03/20240304.hourly.json",
             "meta": "netztransparenz/2024/03/20240304.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-03-05": {
           "date": "2024-03-05",
@@ -1485,7 +1549,8 @@
             "hourly": "netztransparenz/2024/03/20240305.hourly.json",
             "meta": "netztransparenz/2024/03/20240305.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-03-06": {
           "date": "2024-03-06",
@@ -1502,7 +1567,8 @@
             "hourly": "netztransparenz/2024/03/20240306.hourly.json",
             "meta": "netztransparenz/2024/03/20240306.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-03-07": {
           "date": "2024-03-07",
@@ -1519,7 +1585,8 @@
             "hourly": "netztransparenz/2024/03/20240307.hourly.json",
             "meta": "netztransparenz/2024/03/20240307.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-03-08": {
           "date": "2024-03-08",
@@ -1536,7 +1603,8 @@
             "hourly": "netztransparenz/2024/03/20240308.hourly.json",
             "meta": "netztransparenz/2024/03/20240308.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-03-09": {
           "date": "2024-03-09",
@@ -1553,7 +1621,8 @@
             "hourly": "netztransparenz/2024/03/20240309.hourly.json",
             "meta": "netztransparenz/2024/03/20240309.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-03-10": {
           "date": "2024-03-10",
@@ -1570,7 +1639,8 @@
             "hourly": "netztransparenz/2024/03/20240310.hourly.json",
             "meta": "netztransparenz/2024/03/20240310.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-03-11": {
           "date": "2024-03-11",
@@ -1587,7 +1657,8 @@
             "hourly": "netztransparenz/2024/03/20240311.hourly.json",
             "meta": "netztransparenz/2024/03/20240311.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-03-12": {
           "date": "2024-03-12",
@@ -1604,7 +1675,8 @@
             "hourly": "netztransparenz/2024/03/20240312.hourly.json",
             "meta": "netztransparenz/2024/03/20240312.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-03-13": {
           "date": "2024-03-13",
@@ -1621,7 +1693,8 @@
             "hourly": "netztransparenz/2024/03/20240313.hourly.json",
             "meta": "netztransparenz/2024/03/20240313.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-03-14": {
           "date": "2024-03-14",
@@ -1638,7 +1711,8 @@
             "hourly": "netztransparenz/2024/03/20240314.hourly.json",
             "meta": "netztransparenz/2024/03/20240314.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-03-15": {
           "date": "2024-03-15",
@@ -1655,7 +1729,8 @@
             "hourly": "netztransparenz/2024/03/20240315.hourly.json",
             "meta": "netztransparenz/2024/03/20240315.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-03-16": {
           "date": "2024-03-16",
@@ -1672,7 +1747,8 @@
             "hourly": "netztransparenz/2024/03/20240316.hourly.json",
             "meta": "netztransparenz/2024/03/20240316.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-03-17": {
           "date": "2024-03-17",
@@ -1689,7 +1765,8 @@
             "hourly": "netztransparenz/2024/03/20240317.hourly.json",
             "meta": "netztransparenz/2024/03/20240317.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-03-18": {
           "date": "2024-03-18",
@@ -1706,7 +1783,8 @@
             "hourly": "netztransparenz/2024/03/20240318.hourly.json",
             "meta": "netztransparenz/2024/03/20240318.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-03-19": {
           "date": "2024-03-19",
@@ -1723,7 +1801,8 @@
             "hourly": "netztransparenz/2024/03/20240319.hourly.json",
             "meta": "netztransparenz/2024/03/20240319.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-03-20": {
           "date": "2024-03-20",
@@ -1740,7 +1819,8 @@
             "hourly": "netztransparenz/2024/03/20240320.hourly.json",
             "meta": "netztransparenz/2024/03/20240320.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-03-21": {
           "date": "2024-03-21",
@@ -1757,7 +1837,8 @@
             "hourly": "netztransparenz/2024/03/20240321.hourly.json",
             "meta": "netztransparenz/2024/03/20240321.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-03-22": {
           "date": "2024-03-22",
@@ -1774,7 +1855,8 @@
             "hourly": "netztransparenz/2024/03/20240322.hourly.json",
             "meta": "netztransparenz/2024/03/20240322.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-03-23": {
           "date": "2024-03-23",
@@ -1791,7 +1873,8 @@
             "hourly": "netztransparenz/2024/03/20240323.hourly.json",
             "meta": "netztransparenz/2024/03/20240323.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-03-24": {
           "date": "2024-03-24",
@@ -1808,7 +1891,8 @@
             "hourly": "netztransparenz/2024/03/20240324.hourly.json",
             "meta": "netztransparenz/2024/03/20240324.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-03-25": {
           "date": "2024-03-25",
@@ -1825,7 +1909,8 @@
             "hourly": "netztransparenz/2024/03/20240325.hourly.json",
             "meta": "netztransparenz/2024/03/20240325.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-03-26": {
           "date": "2024-03-26",
@@ -1842,7 +1927,8 @@
             "hourly": "netztransparenz/2024/03/20240326.hourly.json",
             "meta": "netztransparenz/2024/03/20240326.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-03-27": {
           "date": "2024-03-27",
@@ -1859,7 +1945,8 @@
             "hourly": "netztransparenz/2024/03/20240327.hourly.json",
             "meta": "netztransparenz/2024/03/20240327.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-03-28": {
           "date": "2024-03-28",
@@ -1876,7 +1963,8 @@
             "hourly": "netztransparenz/2024/03/20240328.hourly.json",
             "meta": "netztransparenz/2024/03/20240328.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-03-29": {
           "date": "2024-03-29",
@@ -1893,7 +1981,8 @@
             "hourly": "netztransparenz/2024/03/20240329.hourly.json",
             "meta": "netztransparenz/2024/03/20240329.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-03-30": {
           "date": "2024-03-30",
@@ -1910,7 +1999,8 @@
             "hourly": "netztransparenz/2024/03/20240330.hourly.json",
             "meta": "netztransparenz/2024/03/20240330.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-03-31": {
           "date": "2024-03-31",
@@ -1927,7 +2017,8 @@
             "hourly": "netztransparenz/2024/03/20240331.hourly.json",
             "meta": "netztransparenz/2024/03/20240331.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-04-01": {
           "date": "2024-04-01",
@@ -1944,7 +2035,8 @@
             "hourly": "netztransparenz/2024/04/20240401.hourly.json",
             "meta": "netztransparenz/2024/04/20240401.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-04-02": {
           "date": "2024-04-02",
@@ -1961,7 +2053,8 @@
             "hourly": "netztransparenz/2024/04/20240402.hourly.json",
             "meta": "netztransparenz/2024/04/20240402.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-04-03": {
           "date": "2024-04-03",
@@ -1978,7 +2071,8 @@
             "hourly": "netztransparenz/2024/04/20240403.hourly.json",
             "meta": "netztransparenz/2024/04/20240403.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-04-04": {
           "date": "2024-04-04",
@@ -1995,7 +2089,8 @@
             "hourly": "netztransparenz/2024/04/20240404.hourly.json",
             "meta": "netztransparenz/2024/04/20240404.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-04-05": {
           "date": "2024-04-05",
@@ -2012,7 +2107,8 @@
             "hourly": "netztransparenz/2024/04/20240405.hourly.json",
             "meta": "netztransparenz/2024/04/20240405.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-04-06": {
           "date": "2024-04-06",
@@ -2029,7 +2125,8 @@
             "hourly": "netztransparenz/2024/04/20240406.hourly.json",
             "meta": "netztransparenz/2024/04/20240406.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-04-07": {
           "date": "2024-04-07",
@@ -2046,7 +2143,8 @@
             "hourly": "netztransparenz/2024/04/20240407.hourly.json",
             "meta": "netztransparenz/2024/04/20240407.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-04-08": {
           "date": "2024-04-08",
@@ -2063,7 +2161,8 @@
             "hourly": "netztransparenz/2024/04/20240408.hourly.json",
             "meta": "netztransparenz/2024/04/20240408.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-04-09": {
           "date": "2024-04-09",
@@ -2080,7 +2179,8 @@
             "hourly": "netztransparenz/2024/04/20240409.hourly.json",
             "meta": "netztransparenz/2024/04/20240409.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-04-10": {
           "date": "2024-04-10",
@@ -2097,7 +2197,8 @@
             "hourly": "netztransparenz/2024/04/20240410.hourly.json",
             "meta": "netztransparenz/2024/04/20240410.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-04-11": {
           "date": "2024-04-11",
@@ -2114,7 +2215,8 @@
             "hourly": "netztransparenz/2024/04/20240411.hourly.json",
             "meta": "netztransparenz/2024/04/20240411.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-04-12": {
           "date": "2024-04-12",
@@ -2131,7 +2233,8 @@
             "hourly": "netztransparenz/2024/04/20240412.hourly.json",
             "meta": "netztransparenz/2024/04/20240412.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-04-13": {
           "date": "2024-04-13",
@@ -2148,7 +2251,8 @@
             "hourly": "netztransparenz/2024/04/20240413.hourly.json",
             "meta": "netztransparenz/2024/04/20240413.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-04-14": {
           "date": "2024-04-14",
@@ -2165,7 +2269,8 @@
             "hourly": "netztransparenz/2024/04/20240414.hourly.json",
             "meta": "netztransparenz/2024/04/20240414.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-04-15": {
           "date": "2024-04-15",
@@ -2182,7 +2287,8 @@
             "hourly": "netztransparenz/2024/04/20240415.hourly.json",
             "meta": "netztransparenz/2024/04/20240415.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-04-16": {
           "date": "2024-04-16",
@@ -2199,7 +2305,8 @@
             "hourly": "netztransparenz/2024/04/20240416.hourly.json",
             "meta": "netztransparenz/2024/04/20240416.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-04-17": {
           "date": "2024-04-17",
@@ -2216,7 +2323,8 @@
             "hourly": "netztransparenz/2024/04/20240417.hourly.json",
             "meta": "netztransparenz/2024/04/20240417.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-04-18": {
           "date": "2024-04-18",
@@ -2233,7 +2341,8 @@
             "hourly": "netztransparenz/2024/04/20240418.hourly.json",
             "meta": "netztransparenz/2024/04/20240418.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-04-19": {
           "date": "2024-04-19",
@@ -2250,7 +2359,8 @@
             "hourly": "netztransparenz/2024/04/20240419.hourly.json",
             "meta": "netztransparenz/2024/04/20240419.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-04-20": {
           "date": "2024-04-20",
@@ -2267,7 +2377,8 @@
             "hourly": "netztransparenz/2024/04/20240420.hourly.json",
             "meta": "netztransparenz/2024/04/20240420.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-04-21": {
           "date": "2024-04-21",
@@ -2284,7 +2395,8 @@
             "hourly": "netztransparenz/2024/04/20240421.hourly.json",
             "meta": "netztransparenz/2024/04/20240421.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-04-22": {
           "date": "2024-04-22",
@@ -2301,7 +2413,8 @@
             "hourly": "netztransparenz/2024/04/20240422.hourly.json",
             "meta": "netztransparenz/2024/04/20240422.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-04-23": {
           "date": "2024-04-23",
@@ -2318,7 +2431,8 @@
             "hourly": "netztransparenz/2024/04/20240423.hourly.json",
             "meta": "netztransparenz/2024/04/20240423.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-04-24": {
           "date": "2024-04-24",
@@ -2335,7 +2449,8 @@
             "hourly": "netztransparenz/2024/04/20240424.hourly.json",
             "meta": "netztransparenz/2024/04/20240424.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-04-25": {
           "date": "2024-04-25",
@@ -2352,7 +2467,8 @@
             "hourly": "netztransparenz/2024/04/20240425.hourly.json",
             "meta": "netztransparenz/2024/04/20240425.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-04-26": {
           "date": "2024-04-26",
@@ -2369,7 +2485,8 @@
             "hourly": "netztransparenz/2024/04/20240426.hourly.json",
             "meta": "netztransparenz/2024/04/20240426.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-04-27": {
           "date": "2024-04-27",
@@ -2386,7 +2503,8 @@
             "hourly": "netztransparenz/2024/04/20240427.hourly.json",
             "meta": "netztransparenz/2024/04/20240427.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-04-28": {
           "date": "2024-04-28",
@@ -2403,7 +2521,8 @@
             "hourly": "netztransparenz/2024/04/20240428.hourly.json",
             "meta": "netztransparenz/2024/04/20240428.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-04-29": {
           "date": "2024-04-29",
@@ -2420,7 +2539,8 @@
             "hourly": "netztransparenz/2024/04/20240429.hourly.json",
             "meta": "netztransparenz/2024/04/20240429.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-04-30": {
           "date": "2024-04-30",
@@ -2437,7 +2557,8 @@
             "hourly": "netztransparenz/2024/04/20240430.hourly.json",
             "meta": "netztransparenz/2024/04/20240430.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-05-01": {
           "date": "2024-05-01",
@@ -2454,7 +2575,8 @@
             "hourly": "netztransparenz/2024/05/20240501.hourly.json",
             "meta": "netztransparenz/2024/05/20240501.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-05-02": {
           "date": "2024-05-02",
@@ -2471,7 +2593,8 @@
             "hourly": "netztransparenz/2024/05/20240502.hourly.json",
             "meta": "netztransparenz/2024/05/20240502.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-05-03": {
           "date": "2024-05-03",
@@ -2488,7 +2611,8 @@
             "hourly": "netztransparenz/2024/05/20240503.hourly.json",
             "meta": "netztransparenz/2024/05/20240503.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-05-04": {
           "date": "2024-05-04",
@@ -2505,7 +2629,8 @@
             "hourly": "netztransparenz/2024/05/20240504.hourly.json",
             "meta": "netztransparenz/2024/05/20240504.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-05-05": {
           "date": "2024-05-05",
@@ -2522,7 +2647,8 @@
             "hourly": "netztransparenz/2024/05/20240505.hourly.json",
             "meta": "netztransparenz/2024/05/20240505.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-05-06": {
           "date": "2024-05-06",
@@ -2539,7 +2665,8 @@
             "hourly": "netztransparenz/2024/05/20240506.hourly.json",
             "meta": "netztransparenz/2024/05/20240506.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-05-07": {
           "date": "2024-05-07",
@@ -2556,7 +2683,8 @@
             "hourly": "netztransparenz/2024/05/20240507.hourly.json",
             "meta": "netztransparenz/2024/05/20240507.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-05-08": {
           "date": "2024-05-08",
@@ -2573,7 +2701,8 @@
             "hourly": "netztransparenz/2024/05/20240508.hourly.json",
             "meta": "netztransparenz/2024/05/20240508.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-05-09": {
           "date": "2024-05-09",
@@ -2590,7 +2719,8 @@
             "hourly": "netztransparenz/2024/05/20240509.hourly.json",
             "meta": "netztransparenz/2024/05/20240509.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-05-10": {
           "date": "2024-05-10",
@@ -2607,7 +2737,8 @@
             "hourly": "netztransparenz/2024/05/20240510.hourly.json",
             "meta": "netztransparenz/2024/05/20240510.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-05-11": {
           "date": "2024-05-11",
@@ -2624,7 +2755,8 @@
             "hourly": "netztransparenz/2024/05/20240511.hourly.json",
             "meta": "netztransparenz/2024/05/20240511.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-05-12": {
           "date": "2024-05-12",
@@ -2641,7 +2773,8 @@
             "hourly": "netztransparenz/2024/05/20240512.hourly.json",
             "meta": "netztransparenz/2024/05/20240512.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-05-13": {
           "date": "2024-05-13",
@@ -2658,7 +2791,8 @@
             "hourly": "netztransparenz/2024/05/20240513.hourly.json",
             "meta": "netztransparenz/2024/05/20240513.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-05-14": {
           "date": "2024-05-14",
@@ -2675,7 +2809,8 @@
             "hourly": "netztransparenz/2024/05/20240514.hourly.json",
             "meta": "netztransparenz/2024/05/20240514.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-05-15": {
           "date": "2024-05-15",
@@ -2692,7 +2827,8 @@
             "hourly": "netztransparenz/2024/05/20240515.hourly.json",
             "meta": "netztransparenz/2024/05/20240515.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-05-16": {
           "date": "2024-05-16",
@@ -2709,7 +2845,8 @@
             "hourly": "netztransparenz/2024/05/20240516.hourly.json",
             "meta": "netztransparenz/2024/05/20240516.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-05-17": {
           "date": "2024-05-17",
@@ -2726,7 +2863,8 @@
             "hourly": "netztransparenz/2024/05/20240517.hourly.json",
             "meta": "netztransparenz/2024/05/20240517.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-05-18": {
           "date": "2024-05-18",
@@ -2743,7 +2881,8 @@
             "hourly": "netztransparenz/2024/05/20240518.hourly.json",
             "meta": "netztransparenz/2024/05/20240518.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-05-19": {
           "date": "2024-05-19",
@@ -2760,7 +2899,8 @@
             "hourly": "netztransparenz/2024/05/20240519.hourly.json",
             "meta": "netztransparenz/2024/05/20240519.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-05-20": {
           "date": "2024-05-20",
@@ -2777,7 +2917,8 @@
             "hourly": "netztransparenz/2024/05/20240520.hourly.json",
             "meta": "netztransparenz/2024/05/20240520.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-05-21": {
           "date": "2024-05-21",
@@ -2794,7 +2935,8 @@
             "hourly": "netztransparenz/2024/05/20240521.hourly.json",
             "meta": "netztransparenz/2024/05/20240521.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-05-22": {
           "date": "2024-05-22",
@@ -2811,7 +2953,8 @@
             "hourly": "netztransparenz/2024/05/20240522.hourly.json",
             "meta": "netztransparenz/2024/05/20240522.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-05-23": {
           "date": "2024-05-23",
@@ -2828,7 +2971,8 @@
             "hourly": "netztransparenz/2024/05/20240523.hourly.json",
             "meta": "netztransparenz/2024/05/20240523.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-05-24": {
           "date": "2024-05-24",
@@ -2845,7 +2989,8 @@
             "hourly": "netztransparenz/2024/05/20240524.hourly.json",
             "meta": "netztransparenz/2024/05/20240524.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-05-25": {
           "date": "2024-05-25",
@@ -2862,7 +3007,8 @@
             "hourly": "netztransparenz/2024/05/20240525.hourly.json",
             "meta": "netztransparenz/2024/05/20240525.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-05-26": {
           "date": "2024-05-26",
@@ -2879,7 +3025,8 @@
             "hourly": "netztransparenz/2024/05/20240526.hourly.json",
             "meta": "netztransparenz/2024/05/20240526.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-05-27": {
           "date": "2024-05-27",
@@ -2896,7 +3043,8 @@
             "hourly": "netztransparenz/2024/05/20240527.hourly.json",
             "meta": "netztransparenz/2024/05/20240527.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-05-28": {
           "date": "2024-05-28",
@@ -2913,7 +3061,8 @@
             "hourly": "netztransparenz/2024/05/20240528.hourly.json",
             "meta": "netztransparenz/2024/05/20240528.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-05-29": {
           "date": "2024-05-29",
@@ -2930,7 +3079,8 @@
             "hourly": "netztransparenz/2024/05/20240529.hourly.json",
             "meta": "netztransparenz/2024/05/20240529.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-05-30": {
           "date": "2024-05-30",
@@ -2947,7 +3097,8 @@
             "hourly": "netztransparenz/2024/05/20240530.hourly.json",
             "meta": "netztransparenz/2024/05/20240530.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-05-31": {
           "date": "2024-05-31",
@@ -2964,7 +3115,8 @@
             "hourly": "netztransparenz/2024/05/20240531.hourly.json",
             "meta": "netztransparenz/2024/05/20240531.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-06-01": {
           "date": "2024-06-01",
@@ -2981,7 +3133,8 @@
             "hourly": "netztransparenz/2024/06/20240601.hourly.json",
             "meta": "netztransparenz/2024/06/20240601.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-06-02": {
           "date": "2024-06-02",
@@ -2998,7 +3151,8 @@
             "hourly": "netztransparenz/2024/06/20240602.hourly.json",
             "meta": "netztransparenz/2024/06/20240602.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-06-03": {
           "date": "2024-06-03",
@@ -3015,7 +3169,8 @@
             "hourly": "netztransparenz/2024/06/20240603.hourly.json",
             "meta": "netztransparenz/2024/06/20240603.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-06-04": {
           "date": "2024-06-04",
@@ -3032,7 +3187,8 @@
             "hourly": "netztransparenz/2024/06/20240604.hourly.json",
             "meta": "netztransparenz/2024/06/20240604.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-06-05": {
           "date": "2024-06-05",
@@ -3049,7 +3205,8 @@
             "hourly": "netztransparenz/2024/06/20240605.hourly.json",
             "meta": "netztransparenz/2024/06/20240605.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-06-06": {
           "date": "2024-06-06",
@@ -3066,7 +3223,8 @@
             "hourly": "netztransparenz/2024/06/20240606.hourly.json",
             "meta": "netztransparenz/2024/06/20240606.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-06-07": {
           "date": "2024-06-07",
@@ -3083,7 +3241,8 @@
             "hourly": "netztransparenz/2024/06/20240607.hourly.json",
             "meta": "netztransparenz/2024/06/20240607.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-06-08": {
           "date": "2024-06-08",
@@ -3100,7 +3259,8 @@
             "hourly": "netztransparenz/2024/06/20240608.hourly.json",
             "meta": "netztransparenz/2024/06/20240608.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-06-09": {
           "date": "2024-06-09",
@@ -3117,7 +3277,8 @@
             "hourly": "netztransparenz/2024/06/20240609.hourly.json",
             "meta": "netztransparenz/2024/06/20240609.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-06-10": {
           "date": "2024-06-10",
@@ -3134,7 +3295,8 @@
             "hourly": "netztransparenz/2024/06/20240610.hourly.json",
             "meta": "netztransparenz/2024/06/20240610.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-06-11": {
           "date": "2024-06-11",
@@ -3151,7 +3313,8 @@
             "hourly": "netztransparenz/2024/06/20240611.hourly.json",
             "meta": "netztransparenz/2024/06/20240611.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-06-12": {
           "date": "2024-06-12",
@@ -3168,7 +3331,8 @@
             "hourly": "netztransparenz/2024/06/20240612.hourly.json",
             "meta": "netztransparenz/2024/06/20240612.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-06-13": {
           "date": "2024-06-13",
@@ -3185,7 +3349,8 @@
             "hourly": "netztransparenz/2024/06/20240613.hourly.json",
             "meta": "netztransparenz/2024/06/20240613.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-06-14": {
           "date": "2024-06-14",
@@ -3202,7 +3367,8 @@
             "hourly": "netztransparenz/2024/06/20240614.hourly.json",
             "meta": "netztransparenz/2024/06/20240614.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-06-15": {
           "date": "2024-06-15",
@@ -3219,7 +3385,8 @@
             "hourly": "netztransparenz/2024/06/20240615.hourly.json",
             "meta": "netztransparenz/2024/06/20240615.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-06-16": {
           "date": "2024-06-16",
@@ -3236,7 +3403,8 @@
             "hourly": "netztransparenz/2024/06/20240616.hourly.json",
             "meta": "netztransparenz/2024/06/20240616.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-06-17": {
           "date": "2024-06-17",
@@ -3253,7 +3421,8 @@
             "hourly": "netztransparenz/2024/06/20240617.hourly.json",
             "meta": "netztransparenz/2024/06/20240617.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-06-18": {
           "date": "2024-06-18",
@@ -3270,7 +3439,8 @@
             "hourly": "netztransparenz/2024/06/20240618.hourly.json",
             "meta": "netztransparenz/2024/06/20240618.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-06-19": {
           "date": "2024-06-19",
@@ -3287,7 +3457,8 @@
             "hourly": "netztransparenz/2024/06/20240619.hourly.json",
             "meta": "netztransparenz/2024/06/20240619.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-06-20": {
           "date": "2024-06-20",
@@ -3304,7 +3475,8 @@
             "hourly": "netztransparenz/2024/06/20240620.hourly.json",
             "meta": "netztransparenz/2024/06/20240620.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-06-21": {
           "date": "2024-06-21",
@@ -3321,7 +3493,8 @@
             "hourly": "netztransparenz/2024/06/20240621.hourly.json",
             "meta": "netztransparenz/2024/06/20240621.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-06-22": {
           "date": "2024-06-22",
@@ -3338,7 +3511,8 @@
             "hourly": "netztransparenz/2024/06/20240622.hourly.json",
             "meta": "netztransparenz/2024/06/20240622.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-06-23": {
           "date": "2024-06-23",
@@ -3355,7 +3529,8 @@
             "hourly": "netztransparenz/2024/06/20240623.hourly.json",
             "meta": "netztransparenz/2024/06/20240623.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-06-24": {
           "date": "2024-06-24",
@@ -3372,7 +3547,8 @@
             "hourly": "netztransparenz/2024/06/20240624.hourly.json",
             "meta": "netztransparenz/2024/06/20240624.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-06-25": {
           "date": "2024-06-25",
@@ -3389,7 +3565,8 @@
             "hourly": "netztransparenz/2024/06/20240625.hourly.json",
             "meta": "netztransparenz/2024/06/20240625.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-06-26": {
           "date": "2024-06-26",
@@ -3406,7 +3583,8 @@
             "hourly": "netztransparenz/2024/06/20240626.hourly.json",
             "meta": "netztransparenz/2024/06/20240626.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-06-27": {
           "date": "2024-06-27",
@@ -3423,7 +3601,8 @@
             "hourly": "netztransparenz/2024/06/20240627.hourly.json",
             "meta": "netztransparenz/2024/06/20240627.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-06-28": {
           "date": "2024-06-28",
@@ -3440,7 +3619,8 @@
             "hourly": "netztransparenz/2024/06/20240628.hourly.json",
             "meta": "netztransparenz/2024/06/20240628.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-06-29": {
           "date": "2024-06-29",
@@ -3457,7 +3637,8 @@
             "hourly": "netztransparenz/2024/06/20240629.hourly.json",
             "meta": "netztransparenz/2024/06/20240629.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-06-30": {
           "date": "2024-06-30",
@@ -3474,7 +3655,8 @@
             "hourly": "netztransparenz/2024/06/20240630.hourly.json",
             "meta": "netztransparenz/2024/06/20240630.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-07-01": {
           "date": "2024-07-01",
@@ -3491,7 +3673,8 @@
             "hourly": "netztransparenz/2024/07/20240701.hourly.json",
             "meta": "netztransparenz/2024/07/20240701.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-07-02": {
           "date": "2024-07-02",
@@ -3508,7 +3691,8 @@
             "hourly": "netztransparenz/2024/07/20240702.hourly.json",
             "meta": "netztransparenz/2024/07/20240702.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-07-03": {
           "date": "2024-07-03",
@@ -3525,7 +3709,8 @@
             "hourly": "netztransparenz/2024/07/20240703.hourly.json",
             "meta": "netztransparenz/2024/07/20240703.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-07-04": {
           "date": "2024-07-04",
@@ -3542,7 +3727,8 @@
             "hourly": "netztransparenz/2024/07/20240704.hourly.json",
             "meta": "netztransparenz/2024/07/20240704.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-07-05": {
           "date": "2024-07-05",
@@ -3559,7 +3745,8 @@
             "hourly": "netztransparenz/2024/07/20240705.hourly.json",
             "meta": "netztransparenz/2024/07/20240705.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-07-06": {
           "date": "2024-07-06",
@@ -3576,7 +3763,8 @@
             "hourly": "netztransparenz/2024/07/20240706.hourly.json",
             "meta": "netztransparenz/2024/07/20240706.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-07-07": {
           "date": "2024-07-07",
@@ -3593,7 +3781,8 @@
             "hourly": "netztransparenz/2024/07/20240707.hourly.json",
             "meta": "netztransparenz/2024/07/20240707.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-07-08": {
           "date": "2024-07-08",
@@ -3610,7 +3799,8 @@
             "hourly": "netztransparenz/2024/07/20240708.hourly.json",
             "meta": "netztransparenz/2024/07/20240708.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-07-09": {
           "date": "2024-07-09",
@@ -3627,7 +3817,8 @@
             "hourly": "netztransparenz/2024/07/20240709.hourly.json",
             "meta": "netztransparenz/2024/07/20240709.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-07-10": {
           "date": "2024-07-10",
@@ -3644,7 +3835,8 @@
             "hourly": "netztransparenz/2024/07/20240710.hourly.json",
             "meta": "netztransparenz/2024/07/20240710.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-07-11": {
           "date": "2024-07-11",
@@ -3661,7 +3853,8 @@
             "hourly": "netztransparenz/2024/07/20240711.hourly.json",
             "meta": "netztransparenz/2024/07/20240711.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-07-12": {
           "date": "2024-07-12",
@@ -3678,7 +3871,8 @@
             "hourly": "netztransparenz/2024/07/20240712.hourly.json",
             "meta": "netztransparenz/2024/07/20240712.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-07-13": {
           "date": "2024-07-13",
@@ -3695,7 +3889,8 @@
             "hourly": "netztransparenz/2024/07/20240713.hourly.json",
             "meta": "netztransparenz/2024/07/20240713.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-07-14": {
           "date": "2024-07-14",
@@ -3712,7 +3907,8 @@
             "hourly": "netztransparenz/2024/07/20240714.hourly.json",
             "meta": "netztransparenz/2024/07/20240714.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-07-15": {
           "date": "2024-07-15",
@@ -3729,7 +3925,8 @@
             "hourly": "netztransparenz/2024/07/20240715.hourly.json",
             "meta": "netztransparenz/2024/07/20240715.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-07-16": {
           "date": "2024-07-16",
@@ -3746,7 +3943,8 @@
             "hourly": "netztransparenz/2024/07/20240716.hourly.json",
             "meta": "netztransparenz/2024/07/20240716.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-07-17": {
           "date": "2024-07-17",
@@ -3763,7 +3961,8 @@
             "hourly": "netztransparenz/2024/07/20240717.hourly.json",
             "meta": "netztransparenz/2024/07/20240717.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-07-18": {
           "date": "2024-07-18",
@@ -3780,7 +3979,8 @@
             "hourly": "netztransparenz/2024/07/20240718.hourly.json",
             "meta": "netztransparenz/2024/07/20240718.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-07-19": {
           "date": "2024-07-19",
@@ -3797,7 +3997,8 @@
             "hourly": "netztransparenz/2024/07/20240719.hourly.json",
             "meta": "netztransparenz/2024/07/20240719.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-07-20": {
           "date": "2024-07-20",
@@ -3814,7 +4015,8 @@
             "hourly": "netztransparenz/2024/07/20240720.hourly.json",
             "meta": "netztransparenz/2024/07/20240720.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-07-21": {
           "date": "2024-07-21",
@@ -3831,7 +4033,8 @@
             "hourly": "netztransparenz/2024/07/20240721.hourly.json",
             "meta": "netztransparenz/2024/07/20240721.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-07-22": {
           "date": "2024-07-22",
@@ -3848,7 +4051,8 @@
             "hourly": "netztransparenz/2024/07/20240722.hourly.json",
             "meta": "netztransparenz/2024/07/20240722.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-07-23": {
           "date": "2024-07-23",
@@ -3865,7 +4069,8 @@
             "hourly": "netztransparenz/2024/07/20240723.hourly.json",
             "meta": "netztransparenz/2024/07/20240723.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-07-24": {
           "date": "2024-07-24",
@@ -3882,7 +4087,8 @@
             "hourly": "netztransparenz/2024/07/20240724.hourly.json",
             "meta": "netztransparenz/2024/07/20240724.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-07-25": {
           "date": "2024-07-25",
@@ -3899,7 +4105,8 @@
             "hourly": "netztransparenz/2024/07/20240725.hourly.json",
             "meta": "netztransparenz/2024/07/20240725.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-07-26": {
           "date": "2024-07-26",
@@ -3916,7 +4123,8 @@
             "hourly": "netztransparenz/2024/07/20240726.hourly.json",
             "meta": "netztransparenz/2024/07/20240726.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-07-27": {
           "date": "2024-07-27",
@@ -3933,7 +4141,8 @@
             "hourly": "netztransparenz/2024/07/20240727.hourly.json",
             "meta": "netztransparenz/2024/07/20240727.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-07-28": {
           "date": "2024-07-28",
@@ -3950,7 +4159,8 @@
             "hourly": "netztransparenz/2024/07/20240728.hourly.json",
             "meta": "netztransparenz/2024/07/20240728.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-07-29": {
           "date": "2024-07-29",
@@ -3967,7 +4177,8 @@
             "hourly": "netztransparenz/2024/07/20240729.hourly.json",
             "meta": "netztransparenz/2024/07/20240729.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-07-30": {
           "date": "2024-07-30",
@@ -3984,7 +4195,8 @@
             "hourly": "netztransparenz/2024/07/20240730.hourly.json",
             "meta": "netztransparenz/2024/07/20240730.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-07-31": {
           "date": "2024-07-31",
@@ -4001,7 +4213,8 @@
             "hourly": "netztransparenz/2024/07/20240731.hourly.json",
             "meta": "netztransparenz/2024/07/20240731.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-08-01": {
           "date": "2024-08-01",
@@ -4018,7 +4231,8 @@
             "hourly": "netztransparenz/2024/08/20240801.hourly.json",
             "meta": "netztransparenz/2024/08/20240801.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-08-02": {
           "date": "2024-08-02",
@@ -4035,7 +4249,8 @@
             "hourly": "netztransparenz/2024/08/20240802.hourly.json",
             "meta": "netztransparenz/2024/08/20240802.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-08-03": {
           "date": "2024-08-03",
@@ -4052,7 +4267,8 @@
             "hourly": "netztransparenz/2024/08/20240803.hourly.json",
             "meta": "netztransparenz/2024/08/20240803.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-08-04": {
           "date": "2024-08-04",
@@ -4069,7 +4285,8 @@
             "hourly": "netztransparenz/2024/08/20240804.hourly.json",
             "meta": "netztransparenz/2024/08/20240804.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-08-05": {
           "date": "2024-08-05",
@@ -4086,7 +4303,8 @@
             "hourly": "netztransparenz/2024/08/20240805.hourly.json",
             "meta": "netztransparenz/2024/08/20240805.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-08-06": {
           "date": "2024-08-06",
@@ -4103,7 +4321,8 @@
             "hourly": "netztransparenz/2024/08/20240806.hourly.json",
             "meta": "netztransparenz/2024/08/20240806.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-08-07": {
           "date": "2024-08-07",
@@ -4120,7 +4339,8 @@
             "hourly": "netztransparenz/2024/08/20240807.hourly.json",
             "meta": "netztransparenz/2024/08/20240807.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-08-08": {
           "date": "2024-08-08",
@@ -4137,7 +4357,8 @@
             "hourly": "netztransparenz/2024/08/20240808.hourly.json",
             "meta": "netztransparenz/2024/08/20240808.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-08-09": {
           "date": "2024-08-09",
@@ -4154,7 +4375,8 @@
             "hourly": "netztransparenz/2024/08/20240809.hourly.json",
             "meta": "netztransparenz/2024/08/20240809.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-08-10": {
           "date": "2024-08-10",
@@ -4171,7 +4393,8 @@
             "hourly": "netztransparenz/2024/08/20240810.hourly.json",
             "meta": "netztransparenz/2024/08/20240810.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-08-11": {
           "date": "2024-08-11",
@@ -4188,7 +4411,8 @@
             "hourly": "netztransparenz/2024/08/20240811.hourly.json",
             "meta": "netztransparenz/2024/08/20240811.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-08-12": {
           "date": "2024-08-12",
@@ -4205,7 +4429,8 @@
             "hourly": "netztransparenz/2024/08/20240812.hourly.json",
             "meta": "netztransparenz/2024/08/20240812.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-08-13": {
           "date": "2024-08-13",
@@ -4222,7 +4447,8 @@
             "hourly": "netztransparenz/2024/08/20240813.hourly.json",
             "meta": "netztransparenz/2024/08/20240813.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-08-14": {
           "date": "2024-08-14",
@@ -4239,7 +4465,8 @@
             "hourly": "netztransparenz/2024/08/20240814.hourly.json",
             "meta": "netztransparenz/2024/08/20240814.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-08-15": {
           "date": "2024-08-15",
@@ -4256,7 +4483,8 @@
             "hourly": "netztransparenz/2024/08/20240815.hourly.json",
             "meta": "netztransparenz/2024/08/20240815.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-08-16": {
           "date": "2024-08-16",
@@ -4273,7 +4501,8 @@
             "hourly": "netztransparenz/2024/08/20240816.hourly.json",
             "meta": "netztransparenz/2024/08/20240816.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-08-17": {
           "date": "2024-08-17",
@@ -4290,7 +4519,8 @@
             "hourly": "netztransparenz/2024/08/20240817.hourly.json",
             "meta": "netztransparenz/2024/08/20240817.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-08-18": {
           "date": "2024-08-18",
@@ -4307,7 +4537,8 @@
             "hourly": "netztransparenz/2024/08/20240818.hourly.json",
             "meta": "netztransparenz/2024/08/20240818.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-08-19": {
           "date": "2024-08-19",
@@ -4324,7 +4555,8 @@
             "hourly": "netztransparenz/2024/08/20240819.hourly.json",
             "meta": "netztransparenz/2024/08/20240819.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-08-20": {
           "date": "2024-08-20",
@@ -4341,7 +4573,8 @@
             "hourly": "netztransparenz/2024/08/20240820.hourly.json",
             "meta": "netztransparenz/2024/08/20240820.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-08-21": {
           "date": "2024-08-21",
@@ -4358,7 +4591,8 @@
             "hourly": "netztransparenz/2024/08/20240821.hourly.json",
             "meta": "netztransparenz/2024/08/20240821.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-08-22": {
           "date": "2024-08-22",
@@ -4375,7 +4609,8 @@
             "hourly": "netztransparenz/2024/08/20240822.hourly.json",
             "meta": "netztransparenz/2024/08/20240822.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-08-23": {
           "date": "2024-08-23",
@@ -4392,7 +4627,8 @@
             "hourly": "netztransparenz/2024/08/20240823.hourly.json",
             "meta": "netztransparenz/2024/08/20240823.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-08-24": {
           "date": "2024-08-24",
@@ -4409,7 +4645,8 @@
             "hourly": "netztransparenz/2024/08/20240824.hourly.json",
             "meta": "netztransparenz/2024/08/20240824.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-08-25": {
           "date": "2024-08-25",
@@ -4426,7 +4663,8 @@
             "hourly": "netztransparenz/2024/08/20240825.hourly.json",
             "meta": "netztransparenz/2024/08/20240825.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-08-26": {
           "date": "2024-08-26",
@@ -4443,7 +4681,8 @@
             "hourly": "netztransparenz/2024/08/20240826.hourly.json",
             "meta": "netztransparenz/2024/08/20240826.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-08-27": {
           "date": "2024-08-27",
@@ -4460,7 +4699,8 @@
             "hourly": "netztransparenz/2024/08/20240827.hourly.json",
             "meta": "netztransparenz/2024/08/20240827.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-08-28": {
           "date": "2024-08-28",
@@ -4477,7 +4717,8 @@
             "hourly": "netztransparenz/2024/08/20240828.hourly.json",
             "meta": "netztransparenz/2024/08/20240828.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-08-29": {
           "date": "2024-08-29",
@@ -4494,7 +4735,8 @@
             "hourly": "netztransparenz/2024/08/20240829.hourly.json",
             "meta": "netztransparenz/2024/08/20240829.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-08-30": {
           "date": "2024-08-30",
@@ -4511,7 +4753,8 @@
             "hourly": "netztransparenz/2024/08/20240830.hourly.json",
             "meta": "netztransparenz/2024/08/20240830.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-08-31": {
           "date": "2024-08-31",
@@ -4528,7 +4771,8 @@
             "hourly": "netztransparenz/2024/08/20240831.hourly.json",
             "meta": "netztransparenz/2024/08/20240831.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-09-01": {
           "date": "2024-09-01",
@@ -4545,7 +4789,8 @@
             "hourly": "netztransparenz/2024/09/20240901.hourly.json",
             "meta": "netztransparenz/2024/09/20240901.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-09-02": {
           "date": "2024-09-02",
@@ -4562,7 +4807,8 @@
             "hourly": "netztransparenz/2024/09/20240902.hourly.json",
             "meta": "netztransparenz/2024/09/20240902.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-09-03": {
           "date": "2024-09-03",
@@ -4579,7 +4825,8 @@
             "hourly": "netztransparenz/2024/09/20240903.hourly.json",
             "meta": "netztransparenz/2024/09/20240903.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-09-04": {
           "date": "2024-09-04",
@@ -4596,7 +4843,8 @@
             "hourly": "netztransparenz/2024/09/20240904.hourly.json",
             "meta": "netztransparenz/2024/09/20240904.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-09-05": {
           "date": "2024-09-05",
@@ -4613,7 +4861,8 @@
             "hourly": "netztransparenz/2024/09/20240905.hourly.json",
             "meta": "netztransparenz/2024/09/20240905.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-09-06": {
           "date": "2024-09-06",
@@ -4630,7 +4879,8 @@
             "hourly": "netztransparenz/2024/09/20240906.hourly.json",
             "meta": "netztransparenz/2024/09/20240906.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-09-07": {
           "date": "2024-09-07",
@@ -4647,7 +4897,8 @@
             "hourly": "netztransparenz/2024/09/20240907.hourly.json",
             "meta": "netztransparenz/2024/09/20240907.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-09-08": {
           "date": "2024-09-08",
@@ -4664,7 +4915,8 @@
             "hourly": "netztransparenz/2024/09/20240908.hourly.json",
             "meta": "netztransparenz/2024/09/20240908.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-09-09": {
           "date": "2024-09-09",
@@ -4681,7 +4933,8 @@
             "hourly": "netztransparenz/2024/09/20240909.hourly.json",
             "meta": "netztransparenz/2024/09/20240909.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-09-10": {
           "date": "2024-09-10",
@@ -4698,7 +4951,8 @@
             "hourly": "netztransparenz/2024/09/20240910.hourly.json",
             "meta": "netztransparenz/2024/09/20240910.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-09-11": {
           "date": "2024-09-11",
@@ -4715,7 +4969,8 @@
             "hourly": "netztransparenz/2024/09/20240911.hourly.json",
             "meta": "netztransparenz/2024/09/20240911.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-09-12": {
           "date": "2024-09-12",
@@ -4732,7 +4987,8 @@
             "hourly": "netztransparenz/2024/09/20240912.hourly.json",
             "meta": "netztransparenz/2024/09/20240912.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-09-13": {
           "date": "2024-09-13",
@@ -4749,7 +5005,8 @@
             "hourly": "netztransparenz/2024/09/20240913.hourly.json",
             "meta": "netztransparenz/2024/09/20240913.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-09-14": {
           "date": "2024-09-14",
@@ -4766,7 +5023,8 @@
             "hourly": "netztransparenz/2024/09/20240914.hourly.json",
             "meta": "netztransparenz/2024/09/20240914.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-09-15": {
           "date": "2024-09-15",
@@ -4783,7 +5041,8 @@
             "hourly": "netztransparenz/2024/09/20240915.hourly.json",
             "meta": "netztransparenz/2024/09/20240915.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-09-16": {
           "date": "2024-09-16",
@@ -4800,7 +5059,8 @@
             "hourly": "netztransparenz/2024/09/20240916.hourly.json",
             "meta": "netztransparenz/2024/09/20240916.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-09-17": {
           "date": "2024-09-17",
@@ -4817,7 +5077,8 @@
             "hourly": "netztransparenz/2024/09/20240917.hourly.json",
             "meta": "netztransparenz/2024/09/20240917.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-09-18": {
           "date": "2024-09-18",
@@ -4834,7 +5095,8 @@
             "hourly": "netztransparenz/2024/09/20240918.hourly.json",
             "meta": "netztransparenz/2024/09/20240918.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-09-19": {
           "date": "2024-09-19",
@@ -4851,7 +5113,8 @@
             "hourly": "netztransparenz/2024/09/20240919.hourly.json",
             "meta": "netztransparenz/2024/09/20240919.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-09-20": {
           "date": "2024-09-20",
@@ -4868,7 +5131,8 @@
             "hourly": "netztransparenz/2024/09/20240920.hourly.json",
             "meta": "netztransparenz/2024/09/20240920.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-09-21": {
           "date": "2024-09-21",
@@ -4885,7 +5149,8 @@
             "hourly": "netztransparenz/2024/09/20240921.hourly.json",
             "meta": "netztransparenz/2024/09/20240921.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-09-22": {
           "date": "2024-09-22",
@@ -4902,7 +5167,8 @@
             "hourly": "netztransparenz/2024/09/20240922.hourly.json",
             "meta": "netztransparenz/2024/09/20240922.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-09-23": {
           "date": "2024-09-23",
@@ -4919,7 +5185,8 @@
             "hourly": "netztransparenz/2024/09/20240923.hourly.json",
             "meta": "netztransparenz/2024/09/20240923.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-09-24": {
           "date": "2024-09-24",
@@ -4936,7 +5203,8 @@
             "hourly": "netztransparenz/2024/09/20240924.hourly.json",
             "meta": "netztransparenz/2024/09/20240924.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-09-25": {
           "date": "2024-09-25",
@@ -4953,7 +5221,8 @@
             "hourly": "netztransparenz/2024/09/20240925.hourly.json",
             "meta": "netztransparenz/2024/09/20240925.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-09-26": {
           "date": "2024-09-26",
@@ -4970,7 +5239,8 @@
             "hourly": "netztransparenz/2024/09/20240926.hourly.json",
             "meta": "netztransparenz/2024/09/20240926.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-09-27": {
           "date": "2024-09-27",
@@ -4987,7 +5257,8 @@
             "hourly": "netztransparenz/2024/09/20240927.hourly.json",
             "meta": "netztransparenz/2024/09/20240927.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-09-28": {
           "date": "2024-09-28",
@@ -5004,7 +5275,8 @@
             "hourly": "netztransparenz/2024/09/20240928.hourly.json",
             "meta": "netztransparenz/2024/09/20240928.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-09-29": {
           "date": "2024-09-29",
@@ -5021,7 +5293,8 @@
             "hourly": "netztransparenz/2024/09/20240929.hourly.json",
             "meta": "netztransparenz/2024/09/20240929.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-09-30": {
           "date": "2024-09-30",
@@ -5038,7 +5311,8 @@
             "hourly": "netztransparenz/2024/09/20240930.hourly.json",
             "meta": "netztransparenz/2024/09/20240930.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-10-01": {
           "date": "2024-10-01",
@@ -5055,7 +5329,8 @@
             "hourly": "netztransparenz/2024/10/20241001.hourly.json",
             "meta": "netztransparenz/2024/10/20241001.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-10-02": {
           "date": "2024-10-02",
@@ -5072,7 +5347,8 @@
             "hourly": "netztransparenz/2024/10/20241002.hourly.json",
             "meta": "netztransparenz/2024/10/20241002.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-10-03": {
           "date": "2024-10-03",
@@ -5089,7 +5365,8 @@
             "hourly": "netztransparenz/2024/10/20241003.hourly.json",
             "meta": "netztransparenz/2024/10/20241003.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-10-04": {
           "date": "2024-10-04",
@@ -5106,7 +5383,8 @@
             "hourly": "netztransparenz/2024/10/20241004.hourly.json",
             "meta": "netztransparenz/2024/10/20241004.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-10-05": {
           "date": "2024-10-05",
@@ -5123,7 +5401,8 @@
             "hourly": "netztransparenz/2024/10/20241005.hourly.json",
             "meta": "netztransparenz/2024/10/20241005.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-10-06": {
           "date": "2024-10-06",
@@ -5140,7 +5419,8 @@
             "hourly": "netztransparenz/2024/10/20241006.hourly.json",
             "meta": "netztransparenz/2024/10/20241006.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-10-07": {
           "date": "2024-10-07",
@@ -5157,7 +5437,8 @@
             "hourly": "netztransparenz/2024/10/20241007.hourly.json",
             "meta": "netztransparenz/2024/10/20241007.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-10-08": {
           "date": "2024-10-08",
@@ -5174,7 +5455,8 @@
             "hourly": "netztransparenz/2024/10/20241008.hourly.json",
             "meta": "netztransparenz/2024/10/20241008.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-10-09": {
           "date": "2024-10-09",
@@ -5191,7 +5473,8 @@
             "hourly": "netztransparenz/2024/10/20241009.hourly.json",
             "meta": "netztransparenz/2024/10/20241009.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-10-10": {
           "date": "2024-10-10",
@@ -5208,7 +5491,8 @@
             "hourly": "netztransparenz/2024/10/20241010.hourly.json",
             "meta": "netztransparenz/2024/10/20241010.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-10-11": {
           "date": "2024-10-11",
@@ -5225,7 +5509,8 @@
             "hourly": "netztransparenz/2024/10/20241011.hourly.json",
             "meta": "netztransparenz/2024/10/20241011.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-10-12": {
           "date": "2024-10-12",
@@ -5242,7 +5527,8 @@
             "hourly": "netztransparenz/2024/10/20241012.hourly.json",
             "meta": "netztransparenz/2024/10/20241012.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-10-13": {
           "date": "2024-10-13",
@@ -5259,7 +5545,8 @@
             "hourly": "netztransparenz/2024/10/20241013.hourly.json",
             "meta": "netztransparenz/2024/10/20241013.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-10-14": {
           "date": "2024-10-14",
@@ -5276,7 +5563,8 @@
             "hourly": "netztransparenz/2024/10/20241014.hourly.json",
             "meta": "netztransparenz/2024/10/20241014.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-10-15": {
           "date": "2024-10-15",
@@ -5293,7 +5581,8 @@
             "hourly": "netztransparenz/2024/10/20241015.hourly.json",
             "meta": "netztransparenz/2024/10/20241015.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-10-16": {
           "date": "2024-10-16",
@@ -5310,7 +5599,8 @@
             "hourly": "netztransparenz/2024/10/20241016.hourly.json",
             "meta": "netztransparenz/2024/10/20241016.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-10-17": {
           "date": "2024-10-17",
@@ -5327,7 +5617,8 @@
             "hourly": "netztransparenz/2024/10/20241017.hourly.json",
             "meta": "netztransparenz/2024/10/20241017.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-10-18": {
           "date": "2024-10-18",
@@ -5344,7 +5635,8 @@
             "hourly": "netztransparenz/2024/10/20241018.hourly.json",
             "meta": "netztransparenz/2024/10/20241018.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-10-19": {
           "date": "2024-10-19",
@@ -5361,7 +5653,8 @@
             "hourly": "netztransparenz/2024/10/20241019.hourly.json",
             "meta": "netztransparenz/2024/10/20241019.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-10-20": {
           "date": "2024-10-20",
@@ -5378,7 +5671,8 @@
             "hourly": "netztransparenz/2024/10/20241020.hourly.json",
             "meta": "netztransparenz/2024/10/20241020.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-10-21": {
           "date": "2024-10-21",
@@ -5395,7 +5689,8 @@
             "hourly": "netztransparenz/2024/10/20241021.hourly.json",
             "meta": "netztransparenz/2024/10/20241021.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-10-22": {
           "date": "2024-10-22",
@@ -5412,7 +5707,8 @@
             "hourly": "netztransparenz/2024/10/20241022.hourly.json",
             "meta": "netztransparenz/2024/10/20241022.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-10-23": {
           "date": "2024-10-23",
@@ -5429,7 +5725,8 @@
             "hourly": "netztransparenz/2024/10/20241023.hourly.json",
             "meta": "netztransparenz/2024/10/20241023.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-10-24": {
           "date": "2024-10-24",
@@ -5446,7 +5743,8 @@
             "hourly": "netztransparenz/2024/10/20241024.hourly.json",
             "meta": "netztransparenz/2024/10/20241024.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-10-25": {
           "date": "2024-10-25",
@@ -5463,7 +5761,8 @@
             "hourly": "netztransparenz/2024/10/20241025.hourly.json",
             "meta": "netztransparenz/2024/10/20241025.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-10-26": {
           "date": "2024-10-26",
@@ -5480,7 +5779,8 @@
             "hourly": "netztransparenz/2024/10/20241026.hourly.json",
             "meta": "netztransparenz/2024/10/20241026.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-10-27": {
           "date": "2024-10-27",
@@ -5497,7 +5797,8 @@
             "hourly": "netztransparenz/2024/10/20241027.hourly.json",
             "meta": "netztransparenz/2024/10/20241027.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-10-28": {
           "date": "2024-10-28",
@@ -5514,7 +5815,8 @@
             "hourly": "netztransparenz/2024/10/20241028.hourly.json",
             "meta": "netztransparenz/2024/10/20241028.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-10-29": {
           "date": "2024-10-29",
@@ -5531,7 +5833,8 @@
             "hourly": "netztransparenz/2024/10/20241029.hourly.json",
             "meta": "netztransparenz/2024/10/20241029.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-10-30": {
           "date": "2024-10-30",
@@ -5548,7 +5851,8 @@
             "hourly": "netztransparenz/2024/10/20241030.hourly.json",
             "meta": "netztransparenz/2024/10/20241030.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-10-31": {
           "date": "2024-10-31",
@@ -5565,7 +5869,8 @@
             "hourly": "netztransparenz/2024/10/20241031.hourly.json",
             "meta": "netztransparenz/2024/10/20241031.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-11-01": {
           "date": "2024-11-01",
@@ -5582,7 +5887,8 @@
             "hourly": "netztransparenz/2024/11/20241101.hourly.json",
             "meta": "netztransparenz/2024/11/20241101.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-11-02": {
           "date": "2024-11-02",
@@ -5599,7 +5905,8 @@
             "hourly": "netztransparenz/2024/11/20241102.hourly.json",
             "meta": "netztransparenz/2024/11/20241102.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-11-03": {
           "date": "2024-11-03",
@@ -5616,7 +5923,8 @@
             "hourly": "netztransparenz/2024/11/20241103.hourly.json",
             "meta": "netztransparenz/2024/11/20241103.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-11-04": {
           "date": "2024-11-04",
@@ -5633,7 +5941,8 @@
             "hourly": "netztransparenz/2024/11/20241104.hourly.json",
             "meta": "netztransparenz/2024/11/20241104.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-11-05": {
           "date": "2024-11-05",
@@ -5650,7 +5959,8 @@
             "hourly": "netztransparenz/2024/11/20241105.hourly.json",
             "meta": "netztransparenz/2024/11/20241105.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-11-06": {
           "date": "2024-11-06",
@@ -5667,7 +5977,8 @@
             "hourly": "netztransparenz/2024/11/20241106.hourly.json",
             "meta": "netztransparenz/2024/11/20241106.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-11-07": {
           "date": "2024-11-07",
@@ -5684,7 +5995,8 @@
             "hourly": "netztransparenz/2024/11/20241107.hourly.json",
             "meta": "netztransparenz/2024/11/20241107.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-11-08": {
           "date": "2024-11-08",
@@ -5701,7 +6013,8 @@
             "hourly": "netztransparenz/2024/11/20241108.hourly.json",
             "meta": "netztransparenz/2024/11/20241108.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-11-09": {
           "date": "2024-11-09",
@@ -5718,7 +6031,8 @@
             "hourly": "netztransparenz/2024/11/20241109.hourly.json",
             "meta": "netztransparenz/2024/11/20241109.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-11-10": {
           "date": "2024-11-10",
@@ -5735,7 +6049,8 @@
             "hourly": "netztransparenz/2024/11/20241110.hourly.json",
             "meta": "netztransparenz/2024/11/20241110.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-11-11": {
           "date": "2024-11-11",
@@ -5752,7 +6067,8 @@
             "hourly": "netztransparenz/2024/11/20241111.hourly.json",
             "meta": "netztransparenz/2024/11/20241111.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-11-12": {
           "date": "2024-11-12",
@@ -5769,7 +6085,8 @@
             "hourly": "netztransparenz/2024/11/20241112.hourly.json",
             "meta": "netztransparenz/2024/11/20241112.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-11-13": {
           "date": "2024-11-13",
@@ -5786,7 +6103,8 @@
             "hourly": "netztransparenz/2024/11/20241113.hourly.json",
             "meta": "netztransparenz/2024/11/20241113.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-11-14": {
           "date": "2024-11-14",
@@ -5803,7 +6121,8 @@
             "hourly": "netztransparenz/2024/11/20241114.hourly.json",
             "meta": "netztransparenz/2024/11/20241114.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-11-15": {
           "date": "2024-11-15",
@@ -5820,7 +6139,8 @@
             "hourly": "netztransparenz/2024/11/20241115.hourly.json",
             "meta": "netztransparenz/2024/11/20241115.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-11-16": {
           "date": "2024-11-16",
@@ -5837,7 +6157,8 @@
             "hourly": "netztransparenz/2024/11/20241116.hourly.json",
             "meta": "netztransparenz/2024/11/20241116.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-11-17": {
           "date": "2024-11-17",
@@ -5854,7 +6175,8 @@
             "hourly": "netztransparenz/2024/11/20241117.hourly.json",
             "meta": "netztransparenz/2024/11/20241117.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-11-18": {
           "date": "2024-11-18",
@@ -5871,7 +6193,8 @@
             "hourly": "netztransparenz/2024/11/20241118.hourly.json",
             "meta": "netztransparenz/2024/11/20241118.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-11-19": {
           "date": "2024-11-19",
@@ -5888,7 +6211,8 @@
             "hourly": "netztransparenz/2024/11/20241119.hourly.json",
             "meta": "netztransparenz/2024/11/20241119.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-11-20": {
           "date": "2024-11-20",
@@ -5905,7 +6229,8 @@
             "hourly": "netztransparenz/2024/11/20241120.hourly.json",
             "meta": "netztransparenz/2024/11/20241120.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-11-21": {
           "date": "2024-11-21",
@@ -5922,7 +6247,8 @@
             "hourly": "netztransparenz/2024/11/20241121.hourly.json",
             "meta": "netztransparenz/2024/11/20241121.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-11-22": {
           "date": "2024-11-22",
@@ -5939,7 +6265,8 @@
             "hourly": "netztransparenz/2024/11/20241122.hourly.json",
             "meta": "netztransparenz/2024/11/20241122.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-11-23": {
           "date": "2024-11-23",
@@ -5956,7 +6283,8 @@
             "hourly": "netztransparenz/2024/11/20241123.hourly.json",
             "meta": "netztransparenz/2024/11/20241123.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-11-24": {
           "date": "2024-11-24",
@@ -5973,7 +6301,8 @@
             "hourly": "netztransparenz/2024/11/20241124.hourly.json",
             "meta": "netztransparenz/2024/11/20241124.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-11-25": {
           "date": "2024-11-25",
@@ -5990,7 +6319,8 @@
             "hourly": "netztransparenz/2024/11/20241125.hourly.json",
             "meta": "netztransparenz/2024/11/20241125.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-11-26": {
           "date": "2024-11-26",
@@ -6007,7 +6337,8 @@
             "hourly": "netztransparenz/2024/11/20241126.hourly.json",
             "meta": "netztransparenz/2024/11/20241126.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-11-27": {
           "date": "2024-11-27",
@@ -6024,7 +6355,8 @@
             "hourly": "netztransparenz/2024/11/20241127.hourly.json",
             "meta": "netztransparenz/2024/11/20241127.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-11-28": {
           "date": "2024-11-28",
@@ -6041,7 +6373,8 @@
             "hourly": "netztransparenz/2024/11/20241128.hourly.json",
             "meta": "netztransparenz/2024/11/20241128.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-11-29": {
           "date": "2024-11-29",
@@ -6058,7 +6391,8 @@
             "hourly": "netztransparenz/2024/11/20241129.hourly.json",
             "meta": "netztransparenz/2024/11/20241129.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-11-30": {
           "date": "2024-11-30",
@@ -6075,7 +6409,8 @@
             "hourly": "netztransparenz/2024/11/20241130.hourly.json",
             "meta": "netztransparenz/2024/11/20241130.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-12-01": {
           "date": "2024-12-01",
@@ -6092,7 +6427,8 @@
             "hourly": "netztransparenz/2024/12/20241201.hourly.json",
             "meta": "netztransparenz/2024/12/20241201.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-12-02": {
           "date": "2024-12-02",
@@ -6109,7 +6445,8 @@
             "hourly": "netztransparenz/2024/12/20241202.hourly.json",
             "meta": "netztransparenz/2024/12/20241202.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-12-03": {
           "date": "2024-12-03",
@@ -6126,7 +6463,8 @@
             "hourly": "netztransparenz/2024/12/20241203.hourly.json",
             "meta": "netztransparenz/2024/12/20241203.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-12-04": {
           "date": "2024-12-04",
@@ -6143,7 +6481,8 @@
             "hourly": "netztransparenz/2024/12/20241204.hourly.json",
             "meta": "netztransparenz/2024/12/20241204.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-12-05": {
           "date": "2024-12-05",
@@ -6160,7 +6499,8 @@
             "hourly": "netztransparenz/2024/12/20241205.hourly.json",
             "meta": "netztransparenz/2024/12/20241205.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-12-06": {
           "date": "2024-12-06",
@@ -6177,7 +6517,8 @@
             "hourly": "netztransparenz/2024/12/20241206.hourly.json",
             "meta": "netztransparenz/2024/12/20241206.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-12-07": {
           "date": "2024-12-07",
@@ -6194,7 +6535,8 @@
             "hourly": "netztransparenz/2024/12/20241207.hourly.json",
             "meta": "netztransparenz/2024/12/20241207.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-12-08": {
           "date": "2024-12-08",
@@ -6211,7 +6553,8 @@
             "hourly": "netztransparenz/2024/12/20241208.hourly.json",
             "meta": "netztransparenz/2024/12/20241208.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-12-09": {
           "date": "2024-12-09",
@@ -6228,7 +6571,8 @@
             "hourly": "netztransparenz/2024/12/20241209.hourly.json",
             "meta": "netztransparenz/2024/12/20241209.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-12-10": {
           "date": "2024-12-10",
@@ -6245,7 +6589,8 @@
             "hourly": "netztransparenz/2024/12/20241210.hourly.json",
             "meta": "netztransparenz/2024/12/20241210.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-12-11": {
           "date": "2024-12-11",
@@ -6262,7 +6607,8 @@
             "hourly": "netztransparenz/2024/12/20241211.hourly.json",
             "meta": "netztransparenz/2024/12/20241211.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-12-12": {
           "date": "2024-12-12",
@@ -6279,7 +6625,8 @@
             "hourly": "netztransparenz/2024/12/20241212.hourly.json",
             "meta": "netztransparenz/2024/12/20241212.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-12-13": {
           "date": "2024-12-13",
@@ -6296,7 +6643,8 @@
             "hourly": "netztransparenz/2024/12/20241213.hourly.json",
             "meta": "netztransparenz/2024/12/20241213.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-12-14": {
           "date": "2024-12-14",
@@ -6313,7 +6661,8 @@
             "hourly": "netztransparenz/2024/12/20241214.hourly.json",
             "meta": "netztransparenz/2024/12/20241214.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-12-15": {
           "date": "2024-12-15",
@@ -6330,7 +6679,8 @@
             "hourly": "netztransparenz/2024/12/20241215.hourly.json",
             "meta": "netztransparenz/2024/12/20241215.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-12-16": {
           "date": "2024-12-16",
@@ -6347,7 +6697,8 @@
             "hourly": "netztransparenz/2024/12/20241216.hourly.json",
             "meta": "netztransparenz/2024/12/20241216.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-12-17": {
           "date": "2024-12-17",
@@ -6364,7 +6715,8 @@
             "hourly": "netztransparenz/2024/12/20241217.hourly.json",
             "meta": "netztransparenz/2024/12/20241217.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-12-18": {
           "date": "2024-12-18",
@@ -6381,7 +6733,8 @@
             "hourly": "netztransparenz/2024/12/20241218.hourly.json",
             "meta": "netztransparenz/2024/12/20241218.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-12-19": {
           "date": "2024-12-19",
@@ -6398,7 +6751,8 @@
             "hourly": "netztransparenz/2024/12/20241219.hourly.json",
             "meta": "netztransparenz/2024/12/20241219.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-12-20": {
           "date": "2024-12-20",
@@ -6415,7 +6769,8 @@
             "hourly": "netztransparenz/2024/12/20241220.hourly.json",
             "meta": "netztransparenz/2024/12/20241220.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-12-21": {
           "date": "2024-12-21",
@@ -6432,7 +6787,8 @@
             "hourly": "netztransparenz/2024/12/20241221.hourly.json",
             "meta": "netztransparenz/2024/12/20241221.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-12-22": {
           "date": "2024-12-22",
@@ -6449,7 +6805,8 @@
             "hourly": "netztransparenz/2024/12/20241222.hourly.json",
             "meta": "netztransparenz/2024/12/20241222.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-12-23": {
           "date": "2024-12-23",
@@ -6466,7 +6823,8 @@
             "hourly": "netztransparenz/2024/12/20241223.hourly.json",
             "meta": "netztransparenz/2024/12/20241223.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-12-24": {
           "date": "2024-12-24",
@@ -6483,7 +6841,8 @@
             "hourly": "netztransparenz/2024/12/20241224.hourly.json",
             "meta": "netztransparenz/2024/12/20241224.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-12-25": {
           "date": "2024-12-25",
@@ -6500,7 +6859,8 @@
             "hourly": "netztransparenz/2024/12/20241225.hourly.json",
             "meta": "netztransparenz/2024/12/20241225.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-12-26": {
           "date": "2024-12-26",
@@ -6517,7 +6877,8 @@
             "hourly": "netztransparenz/2024/12/20241226.hourly.json",
             "meta": "netztransparenz/2024/12/20241226.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-12-27": {
           "date": "2024-12-27",
@@ -6534,7 +6895,8 @@
             "hourly": "netztransparenz/2024/12/20241227.hourly.json",
             "meta": "netztransparenz/2024/12/20241227.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-12-28": {
           "date": "2024-12-28",
@@ -6551,7 +6913,8 @@
             "hourly": "netztransparenz/2024/12/20241228.hourly.json",
             "meta": "netztransparenz/2024/12/20241228.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-12-29": {
           "date": "2024-12-29",
@@ -6568,7 +6931,8 @@
             "hourly": "netztransparenz/2024/12/20241229.hourly.json",
             "meta": "netztransparenz/2024/12/20241229.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-12-30": {
           "date": "2024-12-30",
@@ -6585,7 +6949,8 @@
             "hourly": "netztransparenz/2024/12/20241230.hourly.json",
             "meta": "netztransparenz/2024/12/20241230.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         },
         "2024-12-31": {
           "date": "2024-12-31",
@@ -6602,7 +6967,8 @@
             "hourly": "netztransparenz/2024/12/20241231.hourly.json",
             "meta": "netztransparenz/2024/12/20241231.meta.json"
           },
-          "sourceMethod": "official_zip"
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         }
       },
       "status": "automatic_update",
