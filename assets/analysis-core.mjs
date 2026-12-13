@@ -132,10 +132,19 @@ function effectiveOddWindowSamples(requestedSeconds, sampleIntervalSeconds, mini
   return samples;
 }
 
+function samplingInterval(options, fallback = 1) {
+  const rate = options.sampleRateHz == null ? null : Number(options.sampleRateHz);
+  const dt = Number(options.sampleIntervalSeconds ?? (rate === null ? fallback : 1 / rate));
+  if (!Number.isFinite(dt) || dt <= 0 || (rate !== null && (!Number.isFinite(rate) || Math.abs(rate * dt - 1) > 1e-9))) {
+    throw new Error("Invalid or inconsistent sampleIntervalSeconds / sampleRateHz.");
+  }
+  return dt;
+}
+
 export function normalizeRocofParameters(options = {}) {
   const defaults = DEFAULT_ROCOF_PARAMETERS;
   const method = normalizeRocofMethod(options.method ?? defaults.method);
-  const sampleIntervalSeconds = finitePositive(options.sampleIntervalSeconds, defaults.sampleIntervalSeconds);
+  const sampleIntervalSeconds = samplingInterval(options, defaults.sampleIntervalSeconds);
   const thresholdHzPerSecond = Math.abs(finitePositive(options.thresholdHzPerSecond, defaults.thresholdHzPerSecond, 0));
   const minEventSeconds = finitePositive(options.minEventSeconds, defaults.minEventSeconds, sampleIntervalSeconds);
   const preFilterSeconds = finitePositive(options.preFilterSeconds, defaults.preFilterSeconds, sampleIntervalSeconds);
@@ -209,13 +218,20 @@ export function createSyntheticSignal({
   return { timestamps, values };
 }
 
+// JSON gaps and empty cells must survive conversion to numeric arrays.
+export function numericSample(value) {
+  if (typeof value === "number") return value;
+  return typeof value === "string" && value.trim() ? Number(value) : NaN;
+}
+
 export function analyzeDataQuality(timestamps, values, {
   expectedIntervalSeconds = 1,
   startSecond = null,
   endSecond = null,
-  validMinHz = 49,
-  validMaxHz = 51,
-  repeatedValueThresholdSeconds = 15,
+  // Preserve the archive signed i16 mHz range, including Float32 rounding.
+  validMinHz = 46.723,
+  validMaxHz = 53.277,
+  repeatedValueThresholdSeconds = null,
   stuckThresholdSeconds = null,
   nonFiniteAsMissing = false
 } = {}) {
@@ -224,11 +240,11 @@ export function analyzeDataQuality(timestamps, values, {
   const hasTimestamps = timestamps && timestamps.length;
   const finiteTimestamps = [];
   for (let i = 0; i < n; i += 1) {
-    const ts = Number(hasTimestamps ? timestamps[i] : i * intervalSeconds);
+    const ts = hasTimestamps ? numericSample(timestamps[i]) : Number(startSecond ?? 0) + i * intervalSeconds;
     if (Number.isFinite(ts)) finiteTimestamps.push(ts);
   }
-  const firstTimestamp = finiteTimestamps.length ? Math.min(...finiteTimestamps) : null;
-  const lastTimestamp = finiteTimestamps.length ? Math.max(...finiteTimestamps) : null;
+  const firstTimestamp = finiteTimestamps.length ? minArrayFinite(finiteTimestamps) : null;
+  const lastTimestamp = finiteTimestamps.length ? maxArrayFinite(finiteTimestamps) : null;
   const hasExplicitStart = startSecond !== null && startSecond !== undefined && Number.isFinite(Number(startSecond));
   const hasExplicitEnd = endSecond !== null && endSecond !== undefined && Number.isFinite(Number(endSecond));
   const windowStart = hasExplicitStart ? Number(startSecond) : (firstTimestamp ?? 0);
@@ -252,7 +268,7 @@ export function analyzeDataQuality(timestamps, values, {
   let previousInputValue = null;
 
   for (let i = 0; i < n; i += 1) {
-    const ts = Number(hasTimestamps ? timestamps[i] : windowStart + i * intervalSeconds);
+    const ts = hasTimestamps ? numericSample(timestamps[i]) : windowStart + i * intervalSeconds;
     if (!Number.isFinite(ts)) continue;
     if (previousInputTimestamp !== null) intervals.push(ts - previousInputTimestamp);
     previousInputTimestamp = ts;
@@ -260,9 +276,8 @@ export function analyzeDataQuality(timestamps, values, {
     const canonicalSecond = windowStart + index * intervalSeconds;
     if (index < 0 || index >= expectedCount || Math.abs(ts - canonicalSecond) > intervalSeconds / 2) continue;
 
-    const rawValue = values[i];
-    const value = Number(rawValue);
-    const finiteValue = Number.isFinite(value) && !(typeof rawValue === "string" && rawValue.trim() === "");
+    const value = numericSample(values[i]);
+    const finiteValue = Number.isFinite(value);
     const presentSample = finiteValue || (hasTimestamps && !nonFiniteAsMissing);
     const validValue = finiteValue && value >= validMinHz && value <= validMaxHz;
     const duplicate = observedMask[index];
@@ -426,8 +441,11 @@ function collectMaskEvents(mask, startSecond, intervalSeconds, type, classificat
 export function computeBasicStats(values, {
   nominalHz = DEFAULT_NOMINAL_HZ,
   bandMinHz = 49.90,
-  bandMaxHz = 50.10
+  bandMaxHz = 50.10,
+  sampleIntervalSeconds = 1,
+  startSecond = 0
 } = {}) {
+  const dt = samplingInterval({ sampleIntervalSeconds });
   const clean = finiteValues(values).sort((a, b) => a - b);
   const n = clean.length;
   if (!n) return emptyStats();
@@ -442,6 +460,17 @@ export function computeBasicStats(values, {
   const kurtosis = stdDev > 0 ? deviations.reduce((sum, v) => sum + (v / stdDev) ** 4, 0) / n - 3 : 0;
   const inBand = clean.filter(v => v >= bandMinHz && v <= bandMaxHz).length;
   const bandEvents = countBandViolationEvents(values, bandMinHz, bandMaxHz);
+  const nadir = values.indexOf(clean[0]);
+  const zenith = values.indexOf(clean[n - 1]);
+  // First observed return to the closed band after an excursion. Missing
+  // samples censor the observation, so recovery across a gap is unknown.
+  const recovery = index => {
+    for (let i = index + 1; i < values.length; i += 1) {
+      if (!Number.isFinite(values[i])) return NaN;
+      if (values[i] >= bandMinHz && values[i] <= bandMaxHz) return (i - index) * dt;
+    }
+    return NaN;
+  };
   const p01 = percentile(clean, 0.01);
   const p05 = percentile(clean, 0.05);
   const p25 = percentile(clean, 0.25);
@@ -473,8 +502,16 @@ export function computeBasicStats(values, {
     skewness,
     kurtosis,
     inBandRatio: inBand / n,
-    outOfBandSeconds: n - inBand,
-    longestBandViolationSeconds: bandEvents.longestSeconds,
+    nadirHz: clean[0],
+    nadirSecond: Number(startSecond) + nadir * dt,
+    zenithHz: clean[n - 1],
+    zenithSecond: Number(startSecond) + zenith * dt,
+    nadirRecoverySeconds: clean[0] < bandMinHz ? recovery(nadir) : NaN,
+    zenithRecoverySeconds: clean[n - 1] > bandMaxHz ? recovery(zenith) : NaN,
+    observedSeconds: n * dt,
+    electricalTimeDeviationSeconds: nominalHz > 0 ? nominalDeviations.reduce((sum, d) => sum + d, 0) * dt / nominalHz : NaN,
+    outOfBandSeconds: (n - inBand) * dt,
+    longestBandViolationSeconds: bandEvents.longestSamples * dt,
     bandViolationEventCount: bandEvents.count
   };
 }
@@ -542,7 +579,7 @@ export function normalizeDailyTrendParameters(options = {}, sampleCount = 0) {
 }
 
 export function computeDailyFrequencyTrend(series, timestamps = null, options = {}) {
-  const values = Array.from(series || [], value => Number(value));
+  const values = Array.from(series || [], numericSample);
   const timestampValues = normalizeDailyTrendTimestamps(timestamps, values.length, options);
   const params = normalizeDailyTrendParameters(options, values.length);
   if (!values.length) throw new Error("Daily frequency trend requires at least one sample.");
@@ -706,7 +743,7 @@ export function computeRocof(values, options = {}) {
   } else {
     const source = normalizedMethod === "filteredDerivative" ? movingAverage(values, params.effectivePreFilterSamples) : values;
     for (let i = 0; i < n; i += 1) {
-      const prevIndex = normalizedMethod === "simple" ? i - 1 : i - 1;
+      const prevIndex = i - 1;
       const nextIndex = normalizedMethod === "simple" ? i : i + 1;
       if (prevIndex < 0 || nextIndex >= n) {
         markDiscard(i, "edge");
@@ -790,6 +827,8 @@ export function computeWelchPsd(values, options = {}) {
   const binCount = Math.floor(params.fftLengthSamples / 2) + 1;
   const accum = new Float64Array(binCount);
   const periodograms = [];
+  let windowedPowerSum = 0;
+  let periodogramPowerSum = 0;
   let segmentCount = 0;
   let imputedSegmentCount = 0;
   let totalImputedSampleCount = 0;
@@ -803,14 +842,22 @@ export function computeWelchPsd(values, options = {}) {
     const prepared = new Float64Array(params.fftLengthSamples);
     for (let i = 0; i < segment.values.length; i += 1) prepared[i] = segment.values[i] * window[i];
     const spectrum = fftReal(prepared);
+    // Parseval compares each actual FFT input with its one-sided spectrum.
+    // Filtering, detrending and median aggregation can all alter total power.
+    let timeEnergy = 0;
+    for (const value of prepared) timeEnergy += value * value;
+    windowedPowerSum += timeEnergy / windowEnergy;
+    let spectralDensitySum = 0;
     const periodogram = new Float64Array(binCount);
     for (let k = 0; k < binCount; k += 1) {
       let scale = 1 / (params.sampleRateHz * windowEnergy);
       if (k > 0 && k < params.fftLengthSamples / 2) scale *= 2;
       const power = (spectrum.re[k] * spectrum.re[k] + spectrum.im[k] * spectrum.im[k]) * scale;
+      spectralDensitySum += power;
       periodogram[k] = power;
       if (params.averaging === "mean") accum[k] += power;
     }
+    periodogramPowerSum += spectralDensitySum * params.fftBinSpacingHz;
     if (params.averaging === "median") periodograms.push(periodogram);
     if (segment.imputedCount > 0) imputedSegmentCount += 1;
     totalImputedSampleCount += segment.imputedCount;
@@ -832,10 +879,15 @@ export function computeWelchPsd(values, options = {}) {
 
   const allFrequencies = new Float64Array(binCount);
   const allPsd = new Float64Array(binCount);
+  // Bias of the sample median relative to the mean of exponential powers.
+  let medianBias = 1;
+  if (params.averaging === "median") {
+    for (let i = 2; i < segmentCount; i += 2) medianBias += 1 / (i + 1) - 1 / i;
+  }
   for (let k = 0; k < binCount; k += 1) {
     allFrequencies[k] = k * params.sampleRateHz / params.fftLengthSamples;
     allPsd[k] = params.averaging === "median"
-      ? medianColumn(periodograms, k)
+      ? medianColumn(periodograms, k) / medianBias
       : accum[k] / segmentCount;
   }
   const filtered = filterFrequencyRange(allFrequencies, allPsd, params.minHz, params.maxHz);
@@ -852,7 +904,10 @@ export function computeWelchPsd(values, options = {}) {
   const totalBandPower = integratePower(allFrequencies, allPsd, params.minHz, params.maxHz);
   const variance = finiteVariance(values);
   const totalPower = integratePower(allFrequencies, allPsd, 0, params.nyquistHz);
-  const parsevalErrorRatio = Number.isFinite(variance) && variance > EPSILON
+  const parsevalErrorRatio = windowedPowerSum > 0
+    ? (periodogramPowerSum - windowedPowerSum) / windowedPowerSum
+    : NaN;
+  const varianceDifferenceRatio = Number.isFinite(variance) && variance > EPSILON
     ? (totalPower - variance) / variance
     : NaN;
   return {
@@ -906,6 +961,8 @@ export function computeWelchPsd(values, options = {}) {
     effectiveDegreesOfFreedom,
     confidenceInterval95: spectralConfidenceInterval95(effectiveDegreesOfFreedom, params.averaging),
     totalBandPower,
+    totalPower,
+    varianceDifferenceRatio,
     parsevalErrorRatio,
     averagingMethod: params.averaging,
     scale: params.scale,
@@ -962,57 +1019,65 @@ export function estimateDominantFrequency(values, options = {}) {
   };
 }
 
-export function computeCrossCorrelation(a, b, {
-  maxLagSeconds = 30,
-  sampleIntervalSeconds = 1
-} = {}) {
-  const dt = Math.max(EPSILON, Number(sampleIntervalSeconds) || 1);
-  const maxLagSamples = Math.max(0, Math.round(maxLagSeconds / dt));
-  const correlations = [];
-  let bestPositiveCorrelation = -Infinity;
-  let bestPositiveLagSamples = 0;
-  let bestNegativeCorrelation = Infinity;
-  let bestNegativeLagSamples = 0;
-  let bestAbsoluteCorrelation = 0;
-  let bestAbsoluteLagSamples = 0;
-
-  for (let lag = -maxLagSamples; lag <= maxLagSamples; lag += 1) {
-    const corr = correlationAtLag(a, b, lag);
-    if (!Number.isFinite(corr)) continue;
-    correlations.push({ lagSamples: lag, lagSeconds: lag * dt, correlation: corr });
-    if (corr > bestPositiveCorrelation) {
-      bestPositiveCorrelation = corr;
-      bestPositiveLagSamples = lag;
-    }
-    if (corr < bestNegativeCorrelation) {
-      bestNegativeCorrelation = corr;
-      bestNegativeLagSamples = lag;
-    }
-    if (Math.abs(corr) > Math.abs(bestAbsoluteCorrelation)) {
-      bestAbsoluteCorrelation = corr;
-      bestAbsoluteLagSamples = lag;
-    }
+export function computeCrossCorrelation(a, b, options = {}) {
+  const dt = samplingInterval(options);
+  const maxLag = Number(options.maxLagSeconds ?? 30);
+  const minPairs = Number(options.minimumPairCount ?? options.minPairCount ?? 10);
+  if (!Number.isFinite(maxLag) || maxLag < 0 || !Number.isInteger(minPairs) || minPairs < 3) {
+    throw new Error("Invalid maxLagSeconds or minimumPairCount.");
   }
-
-  const bestCorrelation = Math.abs(bestAbsoluteCorrelation) >= Math.abs(bestPositiveCorrelation)
-    ? bestAbsoluteCorrelation
-    : bestPositiveCorrelation;
+  const maxLagSamples = Math.min(Math.max(a?.length || 0, b?.length || 0), Math.floor(maxLag / dt + 1e-10));
+  const candidates = [];
+  let largestOverlap = 0;
+  for (let lag = -maxLagSamples; lag <= maxLagSamples; lag += 1) {
+    const point = correlationAtLag(a, b, lag);
+    largestOverlap = Math.max(largestOverlap, point.pairCount);
+    candidates.push({ lagSamples: lag, lagSeconds: lag * dt, ...point });
+  }
+  // Short overlaps at the ends of a search can otherwise win by chance.
+  // This is a support rule, not a significance test for dependent data.
+  const minimumPairCount = Math.max(minPairs, Math.ceil(largestOverlap / 2));
+  const correlations = candidates.filter(p => p.pairCount >= minimumPairCount && Number.isFinite(p.correlation));
+  const best = score => correlations.reduce((winner, p) => {
+    if (!winner) return p;
+    const delta = score(p.correlation) - score(winner.correlation);
+    if (Math.abs(delta) <= 1e-12) {
+      if (p.pairCount !== winner.pairCount) return p.pairCount > winner.pairCount ? p : winner;
+      return Math.abs(p.lagSamples) < Math.abs(winner.lagSamples) ? p : winner;
+    }
+    return delta > 0 ? p : winner;
+  }, null);
+  const positive = best(r => r), negative = best(r => -r), absolute = best(Math.abs);
+  const magnitude = Math.abs(absolute?.correlation);
   return {
     sampleIntervalSeconds: dt,
     correlations,
-    bestPositiveCorrelation,
-    bestPositiveLagSamples,
-    bestPositiveLagSeconds: bestPositiveLagSamples * dt,
-    bestNegativeCorrelation,
-    bestNegativeLagSamples,
-    bestNegativeLagSeconds: bestNegativeLagSamples * dt,
-    bestAbsoluteCorrelation,
-    bestAbsoluteLagSamples,
-    bestAbsoluteLagSeconds: bestAbsoluteLagSamples * dt,
-    bestCorrelation,
-    bestLagSeconds: bestAbsoluteLagSamples * dt,
-    classification: Math.abs(bestAbsoluteCorrelation) > 0.8 ? "common-mode-indicator" : Math.abs(bestAbsoluteCorrelation) < 0.3 ? "uncertain-event" : "local-behavior-indicator"
+    status: absolute ? "available" : "unavailable",
+    unavailableReason: absolute ? "" : largestOverlap < minimumPairCount ? "insufficient-pairs" : "zero-variance",
+    minimumPairCount,
+    largestOverlap,
+    bestPairCount: absolute?.pairCount ?? 0,
+    bestPositiveCorrelation: positive?.correlation ?? NaN,
+    bestPositiveLagSamples: positive?.lagSamples ?? NaN,
+    bestPositiveLagSeconds: positive?.lagSeconds ?? NaN,
+    bestNegativeCorrelation: negative?.correlation ?? NaN,
+    bestNegativeLagSamples: negative?.lagSamples ?? NaN,
+    bestNegativeLagSeconds: negative?.lagSeconds ?? NaN,
+    bestAbsoluteCorrelation: absolute?.correlation ?? NaN,
+    bestAbsoluteLagSamples: absolute?.lagSamples ?? NaN,
+    bestAbsoluteLagSeconds: absolute?.lagSeconds ?? NaN,
+    bestCorrelation: absolute?.correlation ?? NaN,
+    bestLagSeconds: absolute?.lagSeconds ?? NaN,
+    classification: !absolute || magnitude < 0.3 ? "uncertain-event" : magnitude > 0.8 ? "common-mode-indicator" : "local-behavior-indicator"
   };
+}
+
+function coherenceAt(spectra, i) {
+  const { pxx, pyy, pxyRe, pxyIm, segmentCount } = spectra;
+  // A single periodogram yields unity at every powered bin by construction.
+  if (segmentCount < 2 || !(pxx[i] > spectra.floorX && pyy[i] > spectra.floorY)) return NaN;
+  const ratio = Math.hypot(pxyRe[i], pxyIm[i]) / (Math.sqrt(pxx[i]) * Math.sqrt(pyy[i]));
+  return Number.isFinite(ratio) ? clamp01(ratio * ratio) : NaN;
 }
 
 export function computeMagnitudeSquaredCoherence(a, b, options = {}) {
@@ -1029,10 +1094,11 @@ export function computeMagnitudeSquaredCoherence(a, b, options = {}) {
     const pyy = spectra.pyy[i];
     const pxyRe = spectra.pxyRe[i];
     const pxyIm = spectra.pxyIm[i];
-    const coherence = clamp01((pxyRe * pxyRe + pxyIm * pxyIm) / Math.max(EPSILON, pxx * pyy));
-    const point = { frequencyHz: spectra.frequencies[i], coherence };
-    const weight = Math.sqrt(Math.max(0, pxx * pyy));
-    points.push(point);
+    const coherence = coherenceAt(spectra, i);
+    const phaseDegrees = coherence > 0 ? normalizeDegrees(Math.atan2(pxyIm, pxyRe) * 180 / Math.PI) : NaN;
+    points.push({ frequencyHz: spectra.frequencies[i], coherence, phaseDegrees });
+    if (!Number.isFinite(coherence)) continue;
+    const weight = Math.sqrt(pxx) * Math.sqrt(pyy);
     sum += coherence;
     count += 1;
     weightedSum += coherence * weight;
@@ -1050,7 +1116,9 @@ export function computeMagnitudeSquaredCoherence(a, b, options = {}) {
     points,
     maxCoherence: Number.isFinite(maxCoherence) ? maxCoherence : NaN,
     maxCoherenceFrequencyHz,
-    bandAverageCoherence: weightTotal > EPSILON ? weightedSum / weightTotal : count ? sum / count : NaN,
+    status: count ? "available" : "unavailable",
+    unavailableReason: count ? "" : spectra.segmentCount < 2 ? "insufficient-segments" : "insufficient-power",
+    bandAverageCoherence: weightTotal > 0 ? weightedSum / weightTotal : count ? sum / count : NaN,
     bandMaxCoherence: Number.isFinite(maxCoherence) ? maxCoherence : NaN,
     highCoherenceRegions,
     segmentCount: spectra.segmentCount,
@@ -1070,7 +1138,7 @@ export function estimateCoherence(a, b, { targetHz = 0.12, ...options } = {}) {
   return {
     method: "magnitude-squared-coherence",
     frequencyHz: nearest?.frequencyHz ?? targetHz,
-    coherence: nearest?.coherence ?? 0,
+    coherence: nearest?.coherence ?? NaN,
     segmentCount: result.segmentCount
   };
 }
@@ -1085,12 +1153,13 @@ export function computeCrossPowerSpectralDensity(a, b, options = {}) {
     const re = spectra.pxyRe[i];
     const im = spectra.pxyIm[i];
     magnitudes.push(Math.hypot(re, im));
-    phases.push(Math.atan2(im, re));
-    coherenceValues.push(clamp01((re * re + im * im) / Math.max(EPSILON, spectra.pxx[i] * spectra.pyy[i])));
+    const coherence = coherenceAt(spectra, i);
+    phases.push(coherence > 0 ? Math.atan2(im, re) : NaN);
+    coherenceValues.push(coherence);
   }
   const unwrapped = unwrapPhase(phases);
   const selectedIndex = nearestIndex(spectra.frequencies, targetHz);
-  const selectedCoherence = coherenceValues[selectedIndex] ?? 0;
+  const selectedCoherence = coherenceValues[selectedIndex] ?? NaN;
   const highMask = coherenceValues.map(value => value >= 0.45);
   const phaseStability = circularStability(phases.filter((_, index) => highMask[index]));
   return {
@@ -1108,7 +1177,8 @@ export function computeCrossPowerSpectralDensity(a, b, options = {}) {
     selectedCoherence,
     bandAveragePhaseRadians: circularMean(phases.filter((_, index) => highMask[index])),
     phaseStability,
-    phaseConfidence: selectedCoherence >= 0.7 ? "high" : selectedCoherence >= 0.4 ? "medium" : "low",
+    phaseConvention: "conj(A)*B",
+    phaseConfidence: spectra.segmentCount < 4 ? "low" : selectedCoherence >= 0.7 ? "high" : selectedCoherence >= 0.4 ? "medium" : "low",
     segmentCount: spectra.segmentCount,
     parameters: spectra.parameters
   };
@@ -1365,8 +1435,8 @@ export function computeOscillationConfidence({
 
 export function normalizeOscillationParameters(options = {}, length = 0) {
   const defaults = DEFAULT_OSCILLATION_PARAMETERS;
-  const sampleRateHz = finitePositive(options.sampleRateHz, DEFAULT_SAMPLE_RATE_HZ);
-  const sampleIntervalSeconds = finitePositive(options.sampleIntervalSeconds, 1 / sampleRateHz);
+  const sampleIntervalSeconds = samplingInterval(options);
+  const sampleRateHz = 1 / sampleIntervalSeconds;
   const nyquistHz = sampleRateHz / 2;
   const minFrequencyHz = Number(options.minFrequencyHz ?? options.bandMin ?? defaults.minFrequencyHz);
   const maxFrequencyHz = Number(options.maxFrequencyHz ?? options.bandMax ?? defaults.maxFrequencyHz);
@@ -1414,7 +1484,9 @@ export function normalizeOscillationParameters(options = {}, length = 0) {
   if (!Number.isFinite(minimumValidRatio) || minimumValidRatio < 0 || minimumValidRatio > 1) {
     throw new Error("Invalid oscillation minimumValidRatio: expected 0 <= minimumValidRatio <= 1.");
   }
-  const gapHandlingMethod = String(options.gapHandlingMethod ?? defaults.gapHandlingMethod).toLowerCase();
+  const requestedGapHandling = String(options.gapHandlingMethod ?? defaults.gapHandlingMethod).toLowerCase();
+  // A continuous FIR has no segment mean. Keep unbounded gaps masked.
+  const gapHandlingMethod = requestedGapHandling === "segment-mean" ? "reject" : requestedGapHandling;
   if (!ALLOWED_GAP_HANDLING.has(gapHandlingMethod)) {
     throw new Error("Invalid oscillation gapHandlingMethod: expected reject, segment-mean, or short-gap-linear.");
   }
@@ -1423,6 +1495,7 @@ export function normalizeOscillationParameters(options = {}, length = 0) {
     throw new Error("Invalid oscillation dampingMethod.");
   }
   const adjustmentReasons = [];
+  if (gapHandlingMethod !== requestedGapHandling) adjustmentReasons.push("fir-rejects-segment-mean");
   if (requestedFilterOrder !== effectiveFilterOrder) adjustmentReasons.push("filter-order-adjusted-to-even-safe-length");
   if (adjustedForLength) adjustmentReasons.push("filter-order-limited-by-data-length");
   if (effectiveSpectralStepSamples !== Math.round(spectralStepSeconds * sampleRateHz)) adjustmentReasons.push("spectral-step-limited-to-window");
@@ -1478,7 +1551,7 @@ export function normalizeOscillationParameters(options = {}, length = 0) {
 }
 
 export function computeOscillationCandidates(series, options = {}) {
-  const input = ArrayBuffer.isView(series) ? Float64Array.from(series) : Float64Array.from(series || []);
+  const input = Float64Array.from(series || [], numericSample);
   const params = normalizeOscillationParameters(options, input.length);
   if (input.length < Math.max(params.filterTapCount + 8, Math.round(params.minimumEventSeconds * params.sampleRateHz))) {
     throw new Error("Data too short for oscillation candidate detection.");
@@ -1492,6 +1565,11 @@ export function computeOscillationCandidates(series, options = {}) {
       originalValidCount += 1;
     }
   }
+  let imputedCount = 0;
+  if (params.gapHandlingMethod === "short-gap-linear") {
+    imputedCount = interpolateBoundedGaps(deviation, params.maxInterpolationGapSamples);
+  }
+  const analysisMask = imputedCount ? Uint8Array.from(deviation, Number.isFinite) : validMask;
   const coeffs = oscillationBandpassFir(params.minFrequencyHz, params.maxFrequencyHz, params.filterTapCount, params.sampleRateHz);
   const filtered = applyOscillationFir(deviation, coeffs, params);
   const envelopeMhz = oscillationEnvelope(filtered, params);
@@ -1502,12 +1580,12 @@ export function computeOscillationCandidates(series, options = {}) {
   const exitThresholdMilliHz = params.thresholdMode === "adaptive"
     ? Math.min(enterThresholdMilliHz, Math.max(params.exitThresholdMilliHz, adaptiveThreshold.exitThresholdMilliHz))
     : params.exitThresholdMilliHz;
-  const thresholded = detectOscillationRegions(envelopeMhz, validMask, {
+  const thresholded = detectOscillationRegions(envelopeMhz, analysisMask, {
     ...params,
     enterThresholdMilliHz,
     exitThresholdMilliHz
   });
-  const mergedRegions = mergeOscillationRegions(thresholded.regions, validMask, params);
+  const mergedRegions = mergeOscillationRegions(thresholded.regions, analysisMask, params);
   const candidates = [];
   const rejectedCandidates = [];
   for (const region of mergedRegions) {
@@ -1542,7 +1620,7 @@ export function computeOscillationCandidates(series, options = {}) {
   });
   const calculatedCount = countFinite(filtered);
   const edgeDiscardCount = Math.min(deviation.length, Math.round(params.edgeDiscardSeconds * params.sampleRateHz) * 2);
-  const qualityGapDiscardCount = Math.max(0, originalValidCount - calculatedCount - edgeDiscardCount);
+  const qualityGapDiscardCount = Math.max(0, originalValidCount + imputedCount - calculatedCount - edgeDiscardCount);
   return {
     method: "oscillation-candidates",
     sampleRateHz: params.sampleRateHz,
@@ -1570,11 +1648,13 @@ export function computeOscillationCandidates(series, options = {}) {
     regressionWindowDiscardCount: 0,
     methodDiscardCount: Math.max(0, input.length - calculatedCount),
     missingCount: input.length - originalValidCount,
+    imputedCount,
     dataQuality: {
       totalSamples: input.length,
       originalValidCount,
       calculatedCount,
       missingCount: input.length - originalValidCount,
+      imputedCount,
       edgeDiscardCount,
       qualityGapDiscardCount
     },
@@ -1669,22 +1749,22 @@ function oscillationEnvelope(filtered, params) {
   const n = filtered.length;
   const out = new Float64Array(n);
   out.fill(NaN);
-  const periodSamples = Math.max(3, Math.round(params.sampleRateHz / Math.max(params.minFrequencyHz, EPSILON)));
-  const windowSamples = Math.max(3, Math.min(Math.round(params.rmsWindowSamples || periodSamples), Math.round(periodSamples * 2)));
+  const windowSamples = params.rmsWindowSamples;
   const radius = Math.floor(windowSamples / 2);
   const prefixSum = new Float64Array(n + 1);
   const prefixCount = new Uint32Array(n + 1);
   for (let i = 0; i < n; i += 1) {
     const value = filtered[i];
-    prefixSum[i + 1] = prefixSum[i] + (Number.isFinite(value) ? Math.abs(value) * 1000 : 0);
+    prefixSum[i + 1] = prefixSum[i] + (Number.isFinite(value) ? value * value : 0);
     prefixCount[i + 1] = prefixCount[i] + (Number.isFinite(value) ? 1 : 0);
   }
   for (let i = 0; i < n; i += 1) {
     const left = Math.max(0, i - radius);
-    const right = Math.min(n, i + radius + 1);
+    const right = Math.min(n, i - radius + windowSamples);
     const count = prefixCount[right] - prefixCount[left];
-    if (count < Math.max(1, Math.ceil((right - left) * 0.7))) continue;
-    out[i] = (prefixSum[right] - prefixSum[left]) / count * Math.PI / 2;
+    if (!Number.isFinite(filtered[i]) || count < Math.ceil((right - left) * params.minimumValidRatio)) continue;
+    // Sine-equivalent peak amplitude in mHz from the requested moving RMS.
+    out[i] = 1000 * Math.sqrt(2 * (prefixSum[right] - prefixSum[left]) / count);
   }
   return out;
 }
@@ -1790,7 +1870,7 @@ function buildOscillationCandidate(region, deviation, filtered, envelopeMhz, val
   const cycleCount = Math.min(durationSeconds, supportDurationSeconds || durationSeconds) * dominant.frequencyHz;
   const ridge = oscillationRidge(filtered, start, end, params);
   const envelopeFit = fitLogEnvelope(envelopeMhz, start, end, params);
-  const dataQuality = oscillationCandidateQuality(validMask, start, end);
+  const dataQuality = oscillationCandidateQuality(validMask, start, end, params.gapHandlingMethod);
   const harmonics = oscillationHarmonics(filtered, start, end, dominant.frequencyHz, params);
   const candidateType = classifyOscillationCandidate({
     durationSeconds,
@@ -1818,10 +1898,10 @@ function buildOscillationCandidate(region, deviation, filtered, envelopeMhz, val
   const confidenceScore = Math.max(0, Math.min(100, Math.round(Object.values(confidenceComponents).reduce((sum, value) => sum + value, 0))));
   const damping = estimateOscillationDamping({
     candidateType,
-    envelopeFit,
+    segment,
+    envelopeSegment,
     ridge,
     dominantHz: dominant.frequencyHz,
-    durationSeconds,
     cycleCount,
     snrDb,
     dataQuality,
@@ -1887,7 +1967,7 @@ function oscillationRawSupportSeconds(deviation, start, end, exitThresholdMilliH
   return count * sampleIntervalSeconds;
 }
 
-function oscillationCandidateQuality(validMask, start, end) {
+function oscillationCandidateQuality(validMask, start, end, gapHandlingMethod) {
   let validCount = 0;
   let missingCount = 0;
   for (let i = start; i <= end; i += 1) {
@@ -1899,9 +1979,9 @@ function oscillationCandidateQuality(validMask, start, end) {
     totalSamples: total,
     validCount,
     missingCount,
-    imputedCount: 0,
+    imputedCount: missingCount,
     validRatio: total ? validCount / total : 0,
-    gapHandlingMethod: "reject"
+    gapHandlingMethod
   };
 }
 
@@ -2012,88 +2092,243 @@ function oscillationConfidenceComponents({
   };
 }
 
-function estimateOscillationDamping({ candidateType, envelopeFit, ridge, dominantHz, durationSeconds, cycleCount, snrDb, dataQuality, params }) {
+function estimateOscillationDamping({ candidateType, segment, envelopeSegment, ridge, dominantHz, cycleCount, snrDb, dataQuality, params }) {
   const base = {
-    dampedFrequencyHz: dominantHz,
+    dampedFrequencyHz: NaN,
     dampingConstantPerSecond: NaN,
     dampingRatio: NaN,
     dampingRatioPercent: NaN,
     timeConstantSeconds: NaN,
     halfLifeSeconds: NaN,
-    fitR2: envelopeFit.fitR2,
-    fitNrmse: envelopeFit.fitNrmse,
-    fittedCycleCount: cycleCount,
+    doublingTimeSeconds: NaN,
+    fitR2: NaN,
+    fitNrmse: NaN,
+    fittedCycleCount: 0,
     dampingMethod: params.dampingMethod,
     dampingStatus: "unavailable",
     dampingUnavailableReason: ""
   };
-  if (!params.dampingEnabled) return { ...base, dampingUnavailableReason: "damping-disabled" };
-  if (candidateType === "sustained_forced") return { ...base, dampingUnavailableReason: "continuous-forced-candidate" };
-  if (candidateType !== "ringdown" && candidateType !== "growing") return { ...base, dampingUnavailableReason: "candidate-type-not-modal" };
-  if (cycleCount < 3) return { ...base, dampingUnavailableReason: "minimum-three-cycles-not-met" };
-  if (snrDb < params.minimumSnrDb) return { ...base, dampingUnavailableReason: "insufficient-snr" };
-  if (dataQuality.validRatio < params.minimumValidRatio) return { ...base, dampingUnavailableReason: "high-missing-data" };
-  if (!ridge.stable) return { ...base, dampingUnavailableReason: "frequency-unstable" };
-  if (!Number.isFinite(envelopeFit.slopePerSecond) || envelopeFit.fitR2 < 0.2) {
-    return { ...base, dampingUnavailableReason: "insufficient-fit-quality" };
+  const unavailable = reason => ({ ...base, dampingUnavailableReason: reason });
+  if (!params.dampingEnabled) return unavailable("damping-disabled");
+  if (candidateType === "sustained_forced") return unavailable("continuous-forced-candidate");
+  if (candidateType !== "ringdown" && candidateType !== "growing") return unavailable("candidate-type-not-modal");
+  if (cycleCount < 3) return unavailable("minimum-three-cycles-not-met");
+  if (!(snrDb >= params.minimumSnrDb)) return unavailable("insufficient-snr");
+  if (dataQuality.validRatio < 1 || !segment.every(Number.isFinite)) return unavailable("missing-data");
+  if (!ridge.stable) return unavailable("frequency-unstable");
+
+  // Avoid onset/offset transients in the FIR and the moving envelope. All
+  // estimators use the same interior record, with at least three cycles.
+  const dt = params.sampleIntervalSeconds;
+  const guard = Math.min(Math.floor(segment.length / 5), Math.ceil(Math.max(params.effectiveFilterOrder, params.rmsWindowSamples) / 2));
+  const x = segment.subarray(guard, segment.length - guard);
+  const span = (x.length - 1) * dt;
+  if (span * dominantHz < 3) return unavailable("minimum-three-cycles-not-met");
+  const trend = fitLogEnvelope(envelopeSegment, guard, segment.length - guard - 1, params);
+  let fit;
+  switch (params.dampingMethod) {
+    case "envelope-regression":
+      fit = { ...trend, frequencyHz: dominantHz, fitDomain: "log-envelope" };
+      break;
+    case "log-decrement":
+      fit = fitLogDecrement(x, dt, dominantHz);
+      break;
+    case "damped-sinusoid-fit":
+      fit = fitDampedSinusoid(x, params, dominantHz, trend.slopePerSecond);
+      break;
+    case "matrix-pencil":
+      fit = fitMatrixPencil(x, dt, dominantHz);
+      break;
   }
-  const sigma = envelopeFit.slopePerSecond;
-  const omega = 2 * Math.PI * Math.max(EPSILON, dominantHz);
-  const dampingRatio = -sigma / Math.sqrt(omega * omega + sigma * sigma);
+  if (!fit || !Number.isFinite(fit.slopePerSecond) || !Number.isFinite(fit.frequencyHz)) return unavailable("fit-unresolved");
+  const { slopePerSecond: sigma, frequencyHz } = fit;
+  const fittedCycleCount = fit.cycles ?? span * frequencyHz;
+  Object.assign(base, {
+    fitR2: fit.fitR2, fitNrmse: fit.fitNrmse, fitDomain: fit.fitDomain,
+    fitPointCount: fit.pointCount, fittedCycleCount, guardSamples: guard
+  });
+  if (fittedCycleCount < 3) return unavailable("minimum-three-cycles-not-met");
+  if (frequencyHz < params.minFrequencyHz || frequencyHz > params.maxFrequencyHz) return unavailable("out-of-band-fit");
+  if (!(fit.fitR2 >= 0.65) || !Number.isFinite(fit.fitNrmse)) return unavailable("insufficient-fit-quality");
+  if ((candidateType === "ringdown" ? -sigma : sigma) <= EPSILON) return unavailable("inconsistent-fit-direction");
+  const dampingRatio = -sigma / Math.hypot(2 * Math.PI * frequencyHz, sigma);
   return {
     ...base,
+    dampedFrequencyHz: frequencyHz,
     dampingConstantPerSecond: sigma,
     dampingRatio,
     dampingRatioPercent: dampingRatio * 100,
-    timeConstantSeconds: Math.abs(sigma) > EPSILON ? 1 / Math.abs(sigma) : Infinity,
-    halfLifeSeconds: Math.abs(sigma) > EPSILON ? Math.log(2) / Math.abs(sigma) : Infinity,
-    fitR2: envelopeFit.fitR2,
-    fitNrmse: envelopeFit.fitNrmse,
-    fittedCycleCount: cycleCount,
-    dampingStatus: "available",
-    dampingUnavailableReason: ""
+    timeConstantSeconds: 1 / Math.abs(sigma),
+    halfLifeSeconds: sigma < 0 ? -Math.log(2) / sigma : NaN,
+    doublingTimeSeconds: sigma > 0 ? Math.log(2) / sigma : NaN,
+    dampingStatus: "available"
   };
 }
 
+// Interpolate same-sign maxima on the sampling grid. Only consecutive
+// one-period pairs contribute to the mean log decrement and measured period.
+function fitLogDecrement(x, dt, dominantHz) {
+  const peaks = [];
+  for (let i = 1; i < x.length - 1; i += 1) {
+    const a = x[i - 1], b = x[i], c = x[i + 1];
+    if (!(b > 0 && b > a && b >= c)) continue;
+    const offset = 0.5 * (a - c) / (a - 2 * b + c);
+    const amplitude = b - (a - c) * offset / 4;
+    peaks.push({ x: (i + offset) * dt, y: Math.log(amplitude) });
+  }
+  if (peaks.length < 4) return null;
+  let decrement = 0, elapsed = 0;
+  for (let i = 1; i < peaks.length; i += 1) {
+    const period = peaks[i].x - peaks[i - 1].x;
+    if (Math.abs(period * dominantHz - 1) > 0.3) return null;
+    decrement += peaks[i - 1].y - peaks[i].y;
+    elapsed += period;
+  }
+  const cycles = peaks.length - 1;
+  return {
+    ...logFitQuality(peaks, -decrement / elapsed),
+    frequencyHz: cycles / elapsed,
+    cycles,
+    fitDomain: "log-positive-peaks"
+  };
+}
+
+// Variable projection for c + exp(sigma*t) * (a*cos(w*t) + b*sin(w*t)).
+// Center both columns to solve the offset analytically. Refer the exponential
+// to the high-amplitude end to avoid overflow on growing records.
+function sinusoidAt(x, dt, frequencyHz, sigma) {
+  if (!Number.isFinite(sigma)) return null;
+  let sx = 0, sc = 0, ss = 0, xx = 0, cc = 0, cs = 0, ss2 = 0, xc = 0, xs = 0;
+  const n = x.length;
+  const omega = 2 * Math.PI * frequencyHz * dt;
+  const origin = sigma > 0 ? n - 1 : 0;
+  for (let i = 0; i < n; i += 1) {
+    const weight = Math.exp(sigma * (i - origin) * dt);
+    const c = weight * Math.cos(omega * i);
+    const s = weight * Math.sin(omega * i);
+    const y = x[i];
+    sx += y; sc += c; ss += s;
+    xx += y * y; cc += c * c; cs += c * s; ss2 += s * s;
+    xc += y * c; xs += y * s;
+  }
+  xx -= sx * sx / n;
+  cc -= sc * sc / n;
+  cs -= sc * ss / n;
+  ss2 -= ss * ss / n;
+  xc -= sx * sc / n;
+  xs -= sx * ss / n;
+  const det = cc * ss2 - cs * cs;
+  if (!(xx > 0 && det > 1e-12 * cc * ss2)) return null;
+  const a = (ss2 * xc - cs * xs) / det;
+  const b = (cc * xs - cs * xc) / det;
+  const fitR2 = clamp01((a * xc + b * xs) / xx);
+  return {
+    frequencyHz, slopePerSecond: sigma, fitR2, fitNrmse: Math.sqrt(1 - fitR2),
+    pointCount: n, fitDomain: "filtered-waveform"
+  };
+}
+
+function fitDampedSinusoid(x, params, frequencyHz, sigma) {
+  const dt = params.sampleIntervalSeconds;
+  const span = (x.length - 1) * dt;
+  let best = sinusoidAt(x, dt, frequencyHz, sigma);
+  if (!best) return null;
+  // Coordinate search in cycles per record and e-folds per record.
+  for (let step = 0.25, iteration = 0; step > 1e-6 && iteration < 64; iteration += 1) {
+    const previous = best;
+    for (const sign of [-1, 1]) {
+      const f = previous.frequencyHz + sign * step / span;
+      if (f < params.minFrequencyHz || f > params.maxFrequencyHz) continue;
+      const trial = sinusoidAt(x, dt, f, previous.slopePerSecond);
+      if (trial && trial.fitR2 > best.fitR2) best = trial;
+    }
+    for (const sign of [-1, 1]) {
+      const trial = sinusoidAt(x, dt, best.frequencyHz, previous.slopePerSecond + sign * 4 * step / span);
+      if (trial && trial.fitR2 > best.fitR2) best = trial;
+    }
+    if (best === previous) step /= 2;
+  }
+  return best;
+}
+
+// Rank-two matrix pencil for one complex conjugate pair. Form the small
+// Hankel covariance, never an N x N matrix. H0 and H1 are adjacent row
+// blocks. Orthogonal iteration extracts the two leading left singular
+// vectors of H0, then a 2 x 2 generalized eigenproblem gives the poles.
+function fitMatrixPencil(x, dt, dominantHz) {
+  const rows = Math.min(32, Math.floor(x.length / 3));
+  if (rows < 3) return null;
+  const cols = x.length - rows;
+  const cov = Array.from({ length: rows + 1 }, () => new Float64Array(rows + 1));
+  for (let lag = 0; lag <= rows; lag += 1) {
+    let dot = 0;
+    for (let k = 0; k < cols; k += 1) dot += x[k] * x[k + lag];
+    for (let i = 0; i + lag <= rows; i += 1) {
+      cov[i][i + lag] = cov[i + lag][i] = dot;
+      if (i + lag < rows) dot += x[i + cols] * x[i + cols + lag] - x[i] * x[i + lag];
+    }
+  }
+  const dot = (a, b) => a.reduce((sum, v, i) => sum + v * b[i], 0);
+  const multiply = (v, offset) => v.map((_, i) => dot(v, cov[i + offset]));
+  const w = 2 * Math.PI * dominantHz * dt;
+  let u = Float64Array.from({ length: rows }, (_, i) => Math.cos(w * i));
+  let v = Float64Array.from({ length: rows }, (_, i) => Math.sin(w * i));
+  for (let iteration = 0; iteration < 16; iteration += 1) {
+    u = multiply(u, 0);
+    v = multiply(v, 0);
+    const normU = Math.sqrt(dot(u, u));
+    if (!(normU > 0)) return null;
+    u = u.map(value => value / normU);
+    const projection = dot(v, u);
+    v = v.map((value, i) => value - projection * u[i]);
+    const normV = Math.sqrt(dot(v, v));
+    if (!(normV > normU * 1e-10)) return null;
+    v = v.map(value => value / normV);
+  }
+  const project = offset => {
+    const cu = multiply(u, offset), cv = multiply(v, offset);
+    return [dot(u, cu), dot(u, cv), dot(v, cu), dot(v, cv)];
+  };
+  const [a, b, c, d] = project(0);
+  const [e, f, g, h] = project(1);
+  const det = a * d - b * c;
+  if (!(det > 1e-10 * a * d)) return null;
+  const radius = Math.sqrt((e * h - f * g) / det);
+  const cosine = (d * e + a * h - b * g - c * f) / (2 * radius * det);
+  if (!(radius > 0 && Math.abs(cosine) < 1)) return null;
+  return sinusoidAt(x, dt, Math.acos(cosine) / (2 * Math.PI * dt), Math.log(radius) / dt);
+}
+
 function fitLogEnvelope(envelopeMhz, start, end, params) {
-  let n = 0;
-  let sumX = 0;
-  let sumY = 0;
-  let sumXX = 0;
-  let sumXY = 0;
   const points = [];
   for (let i = start; i <= end; i += 1) {
     const value = envelopeMhz[i];
-    if (!Number.isFinite(value) || value <= EPSILON) continue;
-    const x = (i - start) * params.sampleIntervalSeconds;
-    const y = Math.log(value);
-    points.push({ x, y });
-    n += 1;
-    sumX += x;
-    sumY += y;
-    sumXX += x * x;
-    sumXY += x * y;
+    if (Number.isFinite(value) && value > EPSILON) {
+      points.push({ x: (i - start) * params.sampleIntervalSeconds, y: Math.log(value) });
+    }
   }
-  const denom = n * sumXX - sumX * sumX;
-  if (n < 3 || Math.abs(denom) < EPSILON) {
-    return { slopePerSecond: NaN, intercept: NaN, fitR2: 0, fitNrmse: NaN, pointCount: n };
+  return logFitQuality(points);
+}
+
+function logFitQuality(points, fixedSlope) {
+  const n = points.length;
+  if (n < 3) return { slopePerSecond: NaN, fitR2: 0, fitNrmse: NaN, pointCount: n };
+  const mx = points.reduce((sum, p) => sum + p.x, 0) / n;
+  const my = points.reduce((sum, p) => sum + p.y, 0) / n;
+  let xx = 0, xy = 0, yy = 0;
+  for (const { x, y } of points) {
+    xx += (x - mx) ** 2;
+    xy += (x - mx) * (y - my);
+    yy += (y - my) ** 2;
   }
-  const slope = (n * sumXY - sumX * sumY) / denom;
-  const intercept = (sumY - slope * sumX) / n;
-  const meanY = sumY / n;
-  let ssTot = 0;
-  let ssRes = 0;
-  let rmse = 0;
-  for (const point of points) {
-    const predicted = intercept + slope * point.x;
-    const residual = point.y - predicted;
-    ssRes += residual * residual;
-    ssTot += (point.y - meanY) * (point.y - meanY);
-    rmse += residual * residual;
-  }
-  const fitR2 = ssTot > EPSILON ? Math.max(0, 1 - ssRes / ssTot) : 0;
-  const fitNrmse = Math.sqrt(rmse / n) / Math.max(EPSILON, Math.abs(meanY));
-  return { slopePerSecond: slope, intercept, fitR2, fitNrmse, pointCount: n };
+  const slope = fixedSlope ?? xy / xx;
+  const residual = points.reduce((sum, p) => sum + (p.y - my - slope * (p.x - mx)) ** 2, 0);
+  return {
+    slopePerSecond: slope,
+    fitR2: yy > EPSILON ? Math.max(0, 1 - residual / yy) : 0,
+    fitNrmse: yy > EPSILON ? Math.sqrt(residual / yy) : NaN,
+    pointCount: n
+  };
 }
 
 function finiteArray(values) {
@@ -2126,6 +2361,20 @@ function rmsFinite(values) {
 function computeWelchCrossSpectra(a, b, options = {}) {
   const n = Math.min(a?.length || 0, b?.length || 0);
   const params = normalizeSpectralOptions({ length: n }, options, DEFAULT_WELCH_PARAMETERS, "welch");
+  // Coherence requires a positive semidefinite spectral matrix. Elementwise
+  // medians need not preserve that property.
+  if (params.averaging !== "mean") {
+    params.averaging = "mean";
+    params.adjustmentApplied = true;
+    params.adjustmentReasonCodes.push("cross-spectra-use-mean");
+    params.adjustmentReason = params.adjustmentReasonCodes.join("; ");
+  }
+  const pairedA = new Float64Array(n), pairedB = new Float64Array(n);
+  for (let i = 0; i < n; i += 1) {
+    const paired = Number.isFinite(a[i]) && Number.isFinite(b[i]);
+    pairedA[i] = paired ? a[i] : NaN;
+    pairedB[i] = paired ? b[i] : NaN;
+  }
   const window = makeWindow(params.windowType, params.effectiveSegmentSamples);
   const windowEnergy = window.reduce((sum, value) => sum + value * value, 0);
   const binCount = Math.floor(params.fftLengthSamples / 2) + 1;
@@ -2136,8 +2385,8 @@ function computeWelchCrossSpectra(a, b, options = {}) {
   let segmentCount = 0;
 
   for (const start of segmentStarts(n, params.effectiveSegmentSamples, params.effectiveStepSamples)) {
-    const xSegment = prepareSegment(a, start, params.effectiveSegmentSamples, params);
-    const ySegment = prepareSegment(b, start, params.effectiveSegmentSamples, params);
+    const xSegment = prepareSegment(pairedA, start, params.effectiveSegmentSamples, params);
+    const ySegment = prepareSegment(pairedB, start, params.effectiveSegmentSamples, params);
     if (!xSegment.accepted || !ySegment.accepted) continue;
     const x = new Float64Array(params.fftLengthSamples);
     const y = new Float64Array(params.fftLengthSamples);
@@ -2157,7 +2406,7 @@ function computeWelchCrossSpectra(a, b, options = {}) {
       pxxAll[k] += (xr * xr + xi * xi) * scale;
       pyyAll[k] += (yr * yr + yi * yi) * scale;
       pxyReAll[k] += (xr * yr + xi * yi) * scale;
-      pxyImAll[k] += (xi * yr - xr * yi) * scale;
+      pxyImAll[k] += (xr * yi - xi * yr) * scale; // conj(X) * Y, delayed Y has negative phase
     }
     segmentCount += 1;
   }
@@ -2197,6 +2446,8 @@ function computeWelchCrossSpectra(a, b, options = {}) {
     pyy,
     pxyRe,
     pxyIm,
+    floorX: maxArrayFinite(pxx) * 1e-12,
+    floorY: maxArrayFinite(pyy) * 1e-12,
     segmentCount,
     parameters: params
   };
@@ -2204,8 +2455,7 @@ function computeWelchCrossSpectra(a, b, options = {}) {
 
 export function normalizeSpectralOptions(values, options = {}, defaults = DEFAULT_WELCH_PARAMETERS, mode = "welch") {
   const n = values?.length || 0;
-  const sampleRateHz = Number(options.sampleRateHz ?? defaults.sampleRateHz ?? DEFAULT_SAMPLE_RATE_HZ);
-  if (!Number.isFinite(sampleRateHz) || sampleRateHz <= 0) throw new Error("Invalid spectral sampleRateHz: expected a finite value > 0.");
+  const sampleRateHz = 1 / samplingInterval(options, 1 / (defaults.sampleRateHz ?? DEFAULT_SAMPLE_RATE_HZ));
 
   const hasLegacySegmentLength = options.segmentLength !== undefined && options.segmentSeconds === undefined && options.segmentSamples === undefined;
   const requestedSegmentSamples = hasLegacySegmentLength
@@ -2391,6 +2641,26 @@ export function normalizeSpectralOptions(values, options = {}, defaults = DEFAUL
   };
 }
 
+function interpolateBoundedGaps(values, maxGap) {
+  let count = 0;
+  for (let i = 0; i < values.length;) {
+    if (Number.isFinite(values[i])) {
+      i += 1;
+      continue;
+    }
+    const first = i;
+    while (i < values.length && !Number.isFinite(values[i])) i += 1;
+    const length = i - first;
+    if (!first || i === values.length || !(length <= maxGap)) continue;
+    const left = values[first - 1], right = values[i];
+    for (let j = 0; j < length; j += 1) {
+      values[first + j] = left + (right - left) * (j + 1) / (length + 1);
+    }
+    count += length;
+  }
+  return count;
+}
+
 export function prepareSegment(values, start, length, params = {}) {
   const minValidRatio = Number(params.minValidRatio ?? 0.75);
   const gapHandlingMethod = String(params.gapHandlingMethod ?? "segment-mean").toLowerCase();
@@ -2400,7 +2670,7 @@ export function prepareSegment(values, start, length, params = {}) {
   let missingCount = 0;
   let sum = 0;
   for (let i = 0; i < length; i += 1) {
-    const value = Number(values?.[start + i]);
+    const value = numericSample(values?.[start + i]);
     raw[i] = Number.isFinite(value) ? value : NaN;
     if (Number.isFinite(value)) {
       validCount += 1;
@@ -2440,44 +2710,22 @@ export function prepareSegment(values, start, length, params = {}) {
     imputedCount = missingCount;
   } else if (gapHandlingMethod === "short-gap-linear") {
     for (let i = 0; i < length; i += 1) out[i] = raw[i];
-    for (let i = 0; i < length;) {
-      if (Number.isFinite(out[i])) {
-        i += 1;
-        continue;
-      }
-      const gapStart = i;
-      while (i < length && !Number.isFinite(out[i])) i += 1;
-      const gapEndExclusive = i;
-      const gapLength = gapEndExclusive - gapStart;
-      const left = gapStart - 1;
-      const right = gapEndExclusive;
-      if (
-        left < 0
-        || right >= length
-        || gapLength > maxInterpolationGapSamples
-        || !Number.isFinite(out[left])
-        || !Number.isFinite(out[right])
-      ) {
-        return { ...base, rejectedReason: "unfilled-gap", imputationMethod: "short-gap-linear" };
-      }
-      const leftValue = out[left];
-      const rightValue = out[right];
-      for (let j = 1; j <= gapLength; j += 1) {
-        out[left + j] = leftValue + (rightValue - leftValue) * (j / (gapLength + 1));
-      }
-      imputedCount += gapLength;
-    }
+    imputedCount = interpolateBoundedGaps(out, maxInterpolationGapSamples);
+    if (imputedCount !== missingCount) return { ...base, rejectedReason: "unfilled-gap" };
   } else {
     return { ...base, rejectedReason: "unsupported-gap-handling" };
   }
 
   const detrend = normalizeSpectralDetrend(params.detrend ?? "constant");
-  if (detrend === "linear") removeLinearTrend(out);
-  else if (detrend === "constant") {
+  if (detrend !== "none") {
+    // Subtract a local reference before summing. Otherwise floating point
+    // residue on a perfectly flat trace can produce artificial coherence.
+    const origin = out[0];
     let mean = 0;
-    for (let i = 0; i < out.length; i += 1) mean += out[i];
-    mean /= Math.max(1, out.length);
-    for (let i = 0; i < out.length; i += 1) out[i] -= mean;
+    for (let i = 0; i < out.length; i += 1) mean += out[i] - origin;
+    mean /= out.length;
+    for (let i = 0; i < out.length; i += 1) out[i] = (out[i] - origin) - mean;
+    if (detrend === "linear") removeLinearTrend(out);
   }
   return {
     values: out,
@@ -2724,51 +2972,43 @@ function spectralConfidenceInterval95(degreesOfFreedom, averagingMethod = "mean"
   };
 }
 
-function integratePower(frequencies, psd, minHz = 0, maxHz = Infinity) {
+function integratePower(frequencies, psd, minHz = 0, maxHz = Infinity, includeMax = true) {
   if (!frequencies?.length || !psd?.length) return NaN;
   const df = frequencies.length > 1 ? Math.abs(frequencies[1] - frequencies[0]) : 0;
   let total = 0;
   for (let index = 0; index < frequencies.length; index += 1) {
     const frequency = frequencies[index];
     const value = psd[index];
-    if (frequency >= minHz - 1e-12 && frequency <= maxHz + 1e-12 && Number.isFinite(value)) total += value * df;
+    const belowEnd = includeMax ? frequency <= maxHz + 1e-12 : frequency < maxHz - 1e-12;
+    if (frequency >= minHz - 1e-12 && belowEnd && Number.isFinite(value)) total += value * df;
   }
   return total;
 }
 
 function finiteVariance(values) {
-  let count = 0;
-  let sum = 0;
-  let sumSquares = 0;
+  let count = 0, mean = 0, sumSquares = 0;
   for (const raw of values || []) {
-    const value = Number(raw);
+    const value = numericSample(raw);
     if (!Number.isFinite(value)) continue;
+    const delta = value - mean;
     count += 1;
-    sum += value;
-    sumSquares += value * value;
+    mean += delta / count;
+    sumSquares += delta * (value - mean);
   }
-  if (!count) return NaN;
-  const mean = sum / count;
-  return Math.max(0, sumSquares / count - mean * mean);
+  return count ? sumSquares / count : NaN;
 }
 
+// Input is already centered. Regress against centered sample indices.
 function removeLinearTrend(values) {
-  const n = values.length;
-  let sumX = 0;
-  let sumY = 0;
-  let sumXX = 0;
-  let sumXY = 0;
-  for (let i = 0; i < n; i += 1) {
-    sumX += i;
-    sumY += values[i];
-    sumXX += i * i;
-    sumXY += i * values[i];
+  const center = (values.length - 1) / 2;
+  let xx = 0, xy = 0;
+  for (let i = 0; i < values.length; i += 1) {
+    xx += (i - center) ** 2;
+    xy += (i - center) * values[i];
   }
-  const denom = n * sumXX - sumX * sumX;
-  if (Math.abs(denom) < EPSILON) return;
-  const slope = (n * sumXY - sumX * sumY) / denom;
-  const intercept = (sumY - slope * sumX) / n;
-  for (let i = 0; i < n; i += 1) values[i] -= intercept + slope * i;
+  if (!xx) return;
+  const slope = xy / xx;
+  for (let i = 0; i < values.length; i += 1) values[i] -= slope * (i - center);
 }
 
 function segmentStarts(n, length, step) {
@@ -2892,13 +3132,13 @@ function medianWithoutPeakBins(values, peaks, frequencies) {
 }
 
 function computeBandEnergies(frequencies, psd, bands) {
-  const df = frequencies.length > 1 ? frequencies[1] - frequencies[0] : 0;
   return bands.map(band => {
-    let energy = 0;
-    for (let i = 0; i < frequencies.length; i += 1) {
-      if (frequencies[i] >= band.minHz && frequencies[i] <= band.maxHz) energy += psd[i] * df;
-    }
-    return { name: band.name || `${band.minHz}-${band.maxHz}`, minHz: band.minHz, maxHz: band.maxHz, energy };
+    const { minHz, maxHz } = band;
+    // Adjacent bands share a boundary frequency. Assign that bin to the
+    // upper band once. An isolated band includes both ends, including Nyquist.
+    const sharedEnd = bands.some(other => other !== band && Math.abs(other.minHz - maxHz) <= 1e-12);
+    const energy = integratePower(frequencies, psd, minHz, maxHz, !sharedEnd);
+    return { name: band.name || `${minHz}-${maxHz}`, minHz, maxHz, energy };
   });
 }
 
@@ -2962,6 +3202,8 @@ function emptyPsd(params, quality = spectralQualitySummary({
     effectiveDegreesOfFreedom: 0,
     confidenceInterval95: spectralConfidenceInterval95(1, params.averaging),
     totalBandPower: NaN,
+    totalPower: NaN,
+    varianceDifferenceRatio: NaN,
     parsevalErrorRatio: NaN,
     averagingMethod: params.averaging,
     scale: params.scale,
@@ -3408,26 +3650,15 @@ function standardDeviation(values) {
 }
 
 function countBandViolationEvents(values, minHz, maxHz) {
-  let count = 0;
-  let longestSeconds = 0;
-  let current = 0;
-  let active = false;
+  let count = 0, longestSamples = 0, current = 0, previousSide = 0;
   for (const value of values || []) {
-    const outside = Number.isFinite(value) && (value < minHz || value > maxHz);
-    if (outside) {
-      current += 1;
-      if (!active) {
-        active = true;
-        count += 1;
-      }
-    } else {
-      longestSeconds = Math.max(longestSeconds, current);
-      current = 0;
-      active = false;
-    }
+    const side = !Number.isFinite(value) ? 0 : value < minHz ? -1 : value > maxHz ? 1 : 0;
+    if (side && side !== previousSide) count += 1;
+    current = !side ? 0 : side !== previousSide ? 1 : current + 1;
+    longestSamples = Math.max(longestSamples, current);
+    previousSide = side;
   }
-  longestSeconds = Math.max(longestSeconds, current);
-  return { count, longestSeconds };
+  return { count, longestSamples };
 }
 
 function allFinite(values, start, end) {
@@ -3584,32 +3815,22 @@ function thresholdEvents(series, params, values = [], startSecond = 0) {
 }
 
 function correlationAtLag(a, b, lagSamples) {
-  const xs = [];
-  const ys = [];
-  const n = Math.min(a?.length || 0, b?.length || 0);
-  for (let i = 0; i < n; i += 1) {
-    const j = i + lagSamples;
-    if (j < 0 || j >= n) continue;
-    const x = a[i];
-    const y = b[j];
+  const start = Math.max(0, -lagSamples);
+  const end = Math.min(a?.length || 0, (b?.length || 0) - lagSamples);
+  let pairCount = 0, mx = 0, my = 0, sxx = 0, syy = 0, sxy = 0;
+  for (let i = start; i < end; i += 1) {
+    const x = a[i], y = b[i + lagSamples];
     if (!Number.isFinite(x) || !Number.isFinite(y)) continue;
-    xs.push(x);
-    ys.push(y);
+    const dx = x - mx, dy = y - my;
+    pairCount += 1;
+    mx += dx / pairCount;
+    my += dy / pairCount;
+    sxx += dx * (x - mx);
+    syy += dy * (y - my);
+    sxy += dx * (y - my);
   }
-  if (xs.length < 3) return NaN;
-  const mx = xs.reduce((s, v) => s + v, 0) / xs.length;
-  const my = ys.reduce((s, v) => s + v, 0) / ys.length;
-  let sxx = 0;
-  let syy = 0;
-  let sxy = 0;
-  for (let i = 0; i < xs.length; i += 1) {
-    const dx = xs[i] - mx;
-    const dy = ys[i] - my;
-    sxx += dx * dx;
-    syy += dy * dy;
-    sxy += dx * dy;
-  }
-  return sxx > 0 && syy > 0 ? sxy / Math.sqrt(sxx * syy) : NaN;
+  const correlation = sxx > 0 && syy > 0 ? clamp(sxy / Math.sqrt(sxx * syy), -1, 1) : NaN;
+  return { correlation, pairCount };
 }
 
 function complexAt(values, frequencyHz, sampleRateHz) {
@@ -3761,6 +3982,14 @@ function emptyStats() {
     skewness: NaN,
     kurtosis: NaN,
     inBandRatio: NaN,
+    nadirHz: NaN,
+    nadirSecond: NaN,
+    zenithHz: NaN,
+    zenithSecond: NaN,
+    nadirRecoverySeconds: NaN,
+    zenithRecoverySeconds: NaN,
+    observedSeconds: 0,
+    electricalTimeDeviationSeconds: NaN,
     outOfBandSeconds: 0,
     longestBandViolationSeconds: 0,
     bandViolationEventCount: 0

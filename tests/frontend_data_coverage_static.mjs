@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { analyzeDataQuality } from "../assets/analysis-core.mjs";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -24,7 +25,10 @@ assert.match(html, /qualityRepeatedThresholdLabel/, "repeated-value threshold is
 assert.match(html, /data-param-key=["']yd["']/, "Data Coverage advanced controls expose a YD/RV threshold field");
 assert.match(html, /id=["']repeatedValueSeconds["'][^>]+value=["']15["']/, "Data Coverage YD/RV threshold input defaults to 15 seconds");
 assert.match(html, /repeatedValueSeconds:\s*15/, "Data Coverage saved settings default YD/RV threshold to 15 seconds");
-assert.match(core, /repeatedValueThresholdSeconds\s*=\s*15/, "repeated-value threshold defaults to 15 seconds");
+for (const length of [14, 15]) {
+  const quality = analyzeDataQuality(null, Array(length).fill(50));
+  assert.equal(quality.repeatedValueEventCount, length === 15 ? 1 : 0, "default threshold is exactly 15 s");
+}
 assert.match(core, /uniqueValidCount/, "coverage is based on unique valid timestamps");
 assert.match(core, /repeatedValueEventCount/, "repeated-value event count is event-based");
 assert.match(html, /function updateQualityControlVisibility\(/, "Data Coverage has dedicated control visibility rules");

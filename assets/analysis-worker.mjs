@@ -6,7 +6,8 @@ import {
   computeOscillationCandidates,
   computeRocof,
   computeStftSpectrogram,
-  computeWelchPsd
+  computeWelchPsd,
+  numericSample
 } from "./analysis-core.mjs";
 
 const cancelled = new Set();
@@ -64,7 +65,7 @@ export function typed(value) {
   if (!value) return new Float64Array();
   if (ArrayBuffer.isView(value)) return Float64Array.from(value);
   if (value instanceof ArrayBuffer) return new Float64Array(value);
-  return Float64Array.from(value);
+  return Float64Array.from(value, numericSample);
 }
 
 export function spectrogramTransfers(result) {
