@@ -3,6 +3,7 @@ import {
   CHUNK_SECONDS,
   GRIDRADAR_METRIC,
   ENCODING_SCALE,
+  MAX_RAW_RANGE_SECONDS,
   NOMINAL_FREQUENCY_HZ,
   POLL_INTERVAL_SECONDS,
   RETENTION_SECONDS,
@@ -280,9 +281,9 @@ export class FrequencyStore implements FrequencyStoreApi {
   }
 
   async getDelta(afterMs: number): Promise<FrequencySample[]> {
-    const now = Date.now();
-    const safeAfter = Math.max(afterMs, now - RETENTION_SECONDS * 1000);
-    return this.getRawSeries(safeAfter + 1, now + 60_000);
+    const to = Date.now() + 60_000;
+    const after = Math.max(afterMs, to - MAX_RAW_RANGE_SECONDS * 1000);
+    return after < to ? this.getRawSeries(after + 1, to) : [];
   }
 
   async ensureAlarm(): Promise<void> {

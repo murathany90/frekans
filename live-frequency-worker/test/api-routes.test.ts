@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { handleApiRequest } from "../src/api-routes";
 import type { Env, FrequencyStoreApi } from "../src/types";
 
@@ -123,5 +123,53 @@ describe("public API routes", () => {
 
     expect(response.status).toBe(200);
     expect(response.headers.get("Cache-Control")).toBe("no-store");
+  });
+
+  it.each(["", "?after=", "?after=%20", "?after=-1", "?after=1e3", "?after=12.5",
+    "?after=9007199254740992", "?after=0&after=1"])(
+    "rejects invalid delta cursor %s before reading storage",
+    async query => {
+      const getDelta = vi.fn(store.getDelta);
+      const response = await handleApiRequest(
+        new Request(`https://worker.example/v1/live/delta${query}`), { ...store, getDelta }, env
+      );
+      expect(response.status).toBe(400);
+      expect(getDelta).not.toHaveBeenCalled();
+    }
+  );
+
+  it.each(["?range=365d", "?range=", "?resolution=5s", "?resolution=", "?resolution=60s&to=2026-07-18",
+    "?range=24h&range=6h", "?from=2026-02-30T00:00:00Z&to=2026-03-02T00:10:00Z&resolution=1s",
+    "?from=2026-07-18T00:00:00&to=2026-07-18T00:10:00&resolution=1s"])(
+    "rejects invalid series parameters %s before reading storage",
+    async query => {
+      const getMinuteSeries = vi.fn(store.getMinuteSeries);
+      const getRawSeries = vi.fn(store.getRawSeries);
+      const response = await handleApiRequest(
+        new Request(`https://worker.example/v1/live/series${query}`), { ...store, getMinuteSeries, getRawSeries }, env
+      );
+      expect(response.status).toBe(400);
+      expect(getMinuteSeries).not.toHaveBeenCalled();
+      expect(getRawSeries).not.toHaveBeenCalled();
+    }
+  );
+
+  it("accepts existing summary and raw frontend query formats", async () => {
+    const getMinuteSeries = vi.fn(store.getMinuteSeries);
+    const getRawSeries = vi.fn(store.getRawSeries);
+    const routes = { ...store, getMinuteSeries, getRawSeries };
+    const now = Date.now();
+    const minute = await handleApiRequest(new Request("https://worker.example/v1/live/series?range=24h&resolution=60s"), routes, env);
+    expect(minute.status).toBe(200);
+    expect(getMinuteSeries).toHaveBeenCalledTimes(1);
+    const to = new Date(now - 900_000).toISOString();
+    const from = new Date(now - 4_500_000).toISOString();
+    const raw = await handleApiRequest(new Request(`https://worker.example/v1/live/series?resolution=1s&from=${from}&to=${to}`), routes, env);
+    expect(raw.status).toBe(200);
+    expect(getRawSeries).toHaveBeenCalledWith(now - 4_500_000, now - 900_000);
+    const outside = await handleApiRequest(
+      new Request("https://worker.example/v1/live/series?resolution=1s&from=2000-01-01T00:00:00Z&to=2000-01-01T00:01:00Z"), routes, env);
+    expect(await outside.json()).toEqual([]);
+    expect(getRawSeries).toHaveBeenCalledTimes(1);
   });
 });

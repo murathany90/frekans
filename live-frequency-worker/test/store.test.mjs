@@ -72,3 +72,12 @@ it("reports upstream outages, expires old samples and re-arms even on fetch reje
   expect(alarms).toHaveLength(1);
   expect(db.prepare("SELECT count(*) AS n FROM frequency_chunks").get().n).toBe(0);
 });
+it("bounds explicit bootstrap and expired cursors to the same recent hour", async () => {
+  store.upsertSamples([
+    { timestampMs: now - 4 * 3600000, frequencyHz: 49.9 },
+    { timestampMs: now - 3000000, frequencyHz: 50.01 },
+    { timestampMs: now - 1000, frequencyHz: 50.02 }
+  ]);
+  expect((await store.getDelta(0)).map(sample => sample.frequencyHz)).toEqual([50.01, 50.02]);
+  expect((await store.getDelta(now - 2000)).map(sample => sample.frequencyHz)).toEqual([50.02]);
+});

@@ -78,6 +78,8 @@ Paste the token only into Wrangler's secret input. Do not send it in chat, write
 - `GET /v1/live/series?from=<UTC>&to=<UTC>&resolution=1s`
 - `GET /v1/live/delta?after=<timestamp_ms>`
 
+The summary endpoint accepts `15m`, `1h`, `6h` and `24h`. The raw endpoint requires RFC 3339 timestamps with an explicit offset and allows up to one hour per request. The delta cursor is a nonnegative integer in Unix milliseconds. Cursor `0` starts from a bounded recent window, and delta returns at most one hour of retained samples. Clients recovering a longer history can request bounded raw slices or the 24-hour summary.
+
 Only `GET` and `OPTIONS` are public. CORS allowlist is configured in `wrangler.jsonc` with `ALLOWED_ORIGINS`.
 
 ## Alarm and Cron

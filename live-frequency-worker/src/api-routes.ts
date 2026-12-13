@@ -44,16 +44,29 @@ function jsonResponse(body: unknown, init: ResponseInit & { origin?: string | nu
 }
 
 function parseDateMs(value: string | null): number | null {
-  if (!value) return null;
+  const match = value?.match(/^(\d{4}-\d{2}-\d{2})T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{1,3})?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/);
+  if (!match || !value) return null;
+  const midnight = Date.parse(match[1] + "T00:00:00Z");
+  if (!Number.isFinite(midnight) || new Date(midnight).toISOString().slice(0, 10) !== match[1]) return null;
   const parsed = Date.parse(value);
   return Number.isFinite(parsed) ? parsed : null;
 }
 
-function parseRangeSeconds(value: string | null): number {
+function parseRangeSeconds(value: string | null): number | null {
+  if (value === null || value === "24h") return RETENTION_SECONDS;
   if (value === "15m") return 15 * 60;
   if (value === "1h") return 3600;
   if (value === "6h") return 6 * 3600;
-  return RETENTION_SECONDS;
+  return null;
+}
+
+function hasUnexpectedParameters(params: URLSearchParams, allowed: string[]): boolean {
+  const seen = new Set<string>();
+  for (const key of params.keys()) {
+    if (seen.has(key) || !allowed.includes(key)) return true;
+    seen.add(key);
+  }
+  return false;
 }
 
 async function maybeCache(request: Request, responseFactory: () => Promise<Response>, ctx?: ExecutionContextLike): Promise<Response> {
@@ -101,28 +114,53 @@ export async function handleApiRequest(
     return maybeCache(request, async () => jsonResponse(await store.getStatus(), { origin, cacheControl: "public, max-age=15" }), ctx);
   }
   if (url.pathname === "/v1/live/series") {
-    const resolution = url.searchParams.get("resolution") || "60s";
+    const params = url.searchParams;
+    const resolution = params.get("resolution") ?? "60s";
+    if (resolution !== "1s" && resolution !== "60s") {
+      return jsonResponse({ error: "invalid-resolution" }, { status: 400, origin });
+    }
+    const now = Date.now();
     if (resolution === "1s") {
-      const fromMs = parseDateMs(url.searchParams.get("from"));
-      const toMs = parseDateMs(url.searchParams.get("to"));
+      const fromMs = parseDateMs(params.get("from"));
+      const toMs = parseDateMs(params.get("to"));
       if (fromMs === null || toMs === null || toMs <= fromMs) {
         return jsonResponse({ error: "invalid-from-to" }, { status: 400, origin });
+      }
+      if (hasUnexpectedParameters(params, ["resolution", "from", "to"])) {
+        return jsonResponse({ error: "invalid-parameters" }, { status: 400, origin });
       }
       if (toMs - fromMs > MAX_RAW_RANGE_SECONDS * 1000) {
         return jsonResponse({ error: "range-too-large" }, { status: 400, origin });
       }
-      return maybeCache(request, async () => jsonResponse(await store.getRawSeries(fromMs, toMs), { origin, cacheControl: "public, max-age=60" }), ctx);
+      const retainedFrom = Math.max(fromMs, now - RETENTION_SECONDS * 1000);
+      const retainedTo = Math.min(toMs, now + 60_000);
+      if (retainedFrom > retainedTo) return jsonResponse([], { origin });
+      params.set("from", new Date(fromMs).toISOString());
+      params.set("to", new Date(toMs).toISOString());
+      params.sort();
+      return maybeCache(new Request(url, request), async () => jsonResponse(await store.getRawSeries(retainedFrom, retainedTo), { origin, cacheControl: "public, max-age=60" }), ctx);
     }
-    const rangeSeconds = parseRangeSeconds(url.searchParams.get("range"));
-    const toMs = Date.now();
+    if (hasUnexpectedParameters(params, ["resolution", "range"])) {
+      return jsonResponse({ error: "invalid-parameters" }, { status: 400, origin });
+    }
+    const rangeSeconds = parseRangeSeconds(params.get("range"));
+    if (rangeSeconds === null) return jsonResponse({ error: "invalid-range" }, { status: 400, origin });
+    const toMs = now;
     const fromMs = toMs - rangeSeconds * 1000;
-    return maybeCache(request, async () => jsonResponse(await store.getMinuteSeries(fromMs, toMs), { origin, cacheControl: "public, max-age=30" }), ctx);
+    params.set("resolution", "60s");
+    if (!params.has("range")) params.set("range", "24h");
+    params.sort();
+    return maybeCache(new Request(url, request), async () => jsonResponse(await store.getMinuteSeries(fromMs, toMs), { origin, cacheControl: "public, max-age=30" }), ctx);
   }
   if (url.pathname === "/v1/live/delta") {
-    const after = Number(url.searchParams.get("after"));
-    if (!Number.isFinite(after) || after < 0) {
+    const cursor = url.searchParams.get("after");
+    const after = Number(cursor);
+    if (cursor === null || !/^\d{1,16}$/.test(cursor) || !Number.isSafeInteger(after) ||
+        hasUnexpectedParameters(url.searchParams, ["after"])) {
       return jsonResponse({ error: "invalid-after" }, { status: 400, origin });
     }
+    // Cursor zero is the documented bootstrap value. Limit catch-up to one hour.
+    if (after > Date.now() + 60_000) return jsonResponse([], { origin });
     return jsonResponse(await store.getDelta(after), { origin, cacheControl: "no-store" });
   }
   return jsonResponse({ error: "not-found" }, { status: 404, origin });
