@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { computeRocof, computeCrossCorrelation, computeWelchPsd, computeDailyFrequencyTrend, computeCoherenceAndCrossPsd, computeMagnitudeSquaredCoherence, computeCrossPowerSpectralDensity } from "../assets/analysis-core.mjs";
+import { FrequencyAnalysisCore, computeBasicStats, computeRocof, computeCrossCorrelation, computeWelchPsd, computeStftSpectrogram, computeDailyFrequencyTrend, computeCoherenceAndCrossPsd, computeMagnitudeSquaredCoherence, computeCrossPowerSpectralDensity } from "../assets/analysis-core.mjs";
 const html = readFileSync(new URL("../frekans_rapor_v1.html", import.meta.url), "utf8");
 function fn(name) {
   const start = html.indexOf("    function " + name + "(");
@@ -14,11 +14,15 @@ const tr = Float64Array.from({length: 1024}, (_, i) => 50 + 0.04*Math.sin(2*Math
 const de = Float64Array.from({length: 1024}, (_, i) => 50 - 0.02*Math.sin(2*Math.PI*0.125*i));
 const diff = helpers.measuredAnalysisSeries("diff", {rawSeries:{tr,de}});
 const half = helpers.measuredAnalysisSeries("differential", {rawSeries:{tr,de}});
-assert.ok(Math.abs((half[2]-50)/(diff[2]-50)-0.5)<1e-4);
-assert.ok(Math.abs(helpers.combineSeries(tr,de,"differential")[2]-half[2])<1e-5);
+assert.ok(Math.abs(diff[2] - (tr[2] - de[2])) < 1e-4, "diff must be 0-centered TR-CE");
+assert.ok(Math.abs(half[2] / diff[2] - 0.5) < 1e-4, "differential amplitude must be 0.5x diff");
+assert.ok(Math.abs(helpers.combineSeries(tr,de,"differential")[2] - half[2]) < 1e-5);
 const opt={segmentLength:256,minHz:0.05,maxHz:0.25};
-const p1=computeWelchPsd(diff,opt).peaks[0].psd, p2=computeWelchPsd(half,opt).peaks[0].psd;
-assert.ok(Math.abs(p2/p1-0.25)<1e-4);
+for (const detrend of ["constant", "none"]) {
+  const detrendOpt={...opt,detrend};
+  const p1=computeWelchPsd(diff,detrendOpt).peaks[0].psd, p2=computeWelchPsd(half,detrendOpt).peaks[0].psd;
+  assert.ok(Math.abs(p2/p1-0.25)<1e-4, `PSD ratio must be 0.25 (-6.0206 dB) with detrend=${detrend}`);
+}
 assert.ok(Number.isNaN(computeRocof([50,49.99,49.98,49.97]).maxPositive));
 assert.ok(Number.isNaN(computeRocof([50,50.01,50.02,50.03]).maxNegative));
 assert.equal(computeCrossCorrelation([1,2,3,4,5],[5,4,3,2,1],{maxLagSeconds:0,minimumPairCount:3}).classification,"anti-correlated-indicator");
@@ -46,3 +50,43 @@ assert.match(html,/needTr \? \[loadAutoDay\('teias'/);
 assert.match(html,/if \(!needDe\) deDates\.clear\(\)/);
 assert.match(html,/if \(analysisSource\) \{[\s\S]*?analysisOnly: true/);
 console.log("cache and calendar regressions ok");
+
+// Reproducing pre-fix engineering audit regressions:
+assert.equal(typeof FrequencyAnalysisCore.computeCoherenceAndCrossPsd, "function", "FrequencyAnalysisCore must export computeCoherenceAndCrossPsd");
+assert.match(html, /bandViolationMeta:\s*\{[\s\S]*?violationSeconds:\s*bandResult\.violationSeconds/, "bandViolationMeta must include violationSeconds");
+assert.match(html, /first\('maximumCoherenceFrequency'\)/, "visibleAnalysisCards must read maximumCoherenceFrequency for coherence");
+
+// Source health clock skew & severe delay precedence
+assert.equal(health({latestDate:"2026-12-01",delayDays:0,lastCheck:new Date(Date.now()+5000).toISOString()}).className,"good","small negative clock skew must stay good");
+assert.equal(health({latestDate:"2026-12-01",delayDays:0,lastCheck:new Date(Date.now()+2*3600e3).toISOString()}).className,"muted","large future timestamp must stay muted");
+assert.equal(health({latestDate:"2026-12-01",delayDays:10,lastCheck:new Date(Date.now()-10*86400e3).toISOString()}).className,"bad","stale check must not downgrade >7d outage to warn");
+assert.equal(health({latestDate:"2026-12-01",delayDays:5,lastCheck:new Date(Date.now()-5*86400e3).toISOString()}).className,"orange","stale check must not downgrade >3d outage to warn");
+
+// Cross-correlation lag-aware common-mode vs delayed strong positive correlation
+const corrSigA = Float64Array.from({length: 120}, (_, i) => 50 + 0.05 * Math.exp(-(((i - 60) / 6) ** 2)));
+const corrSigDelayed = Float64Array.from({length: 120}, (_, i) => 50 + 0.05 * Math.exp(-(((i - 65) / 6) ** 2)));
+const delayedCorr = computeCrossCorrelation(corrSigA, corrSigDelayed, { maxLagSeconds: 10, minimumPairCount: 60 });
+assert.equal(delayedCorr.classification, "strong-positive-correlation");
+
+// Trend partial/spillover day coverage must not report 100%
+const spilloverTrend = computeDailyFrequencyTrend(v, times, { timeZone: "Europe/Istanbul", fullCalendarDayCoverage: true });
+assert.ok(spilloverTrend.dailyStats[0].coverageRatio < 0.01, "partial day must not report 100% coverage");
+assert.equal(spilloverTrend.dailyStats[0].status, "low_coverage");
+assert.ok(Number.isNaN(spilloverTrend.dailyStats[0].stdDevHz) === false);
+
+// Trend missing-day stdDev must be NaN (not 0)
+const withMissingDay = computeDailyFrequencyTrend(
+  Float64Array.from({length: 10}, (_, i) => (i < 5 ? 50 : NaN)),
+  Float64Array.from({length: 10}, (_, i) => Date.parse(i < 5 ? "2026-12-01T12:00:00Z" : "2026-12-02T12:00:00Z") + i * 1000),
+  { timeZone: "UTC", fullCalendarDayCoverage: true }
+);
+assert.ok(Number.isNaN(withMissingDay.dailyStats[1].stdDevHz), "empty day stdDev must be NaN");
+
+// Resolve dates preserves calendar gaps in last7 and month modes
+valsById.analysisDateMode.value = "last7";
+assert.equal(datesFor("tr", "trend").length, 7, "last7 must preserve 7 calendar days");
+valsById.analysisDateMode.value = "month";
+valsById.analysisDateSelect.value = "2026-12-10";
+assert.equal(datesFor("tr", "trend").length, 31, "month mode must preserve calendar days of month");
+
+console.log("audit regression checks ok");

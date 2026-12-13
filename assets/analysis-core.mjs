@@ -446,43 +446,79 @@ export function computeBasicStats(values, {
   startSecond = 0
 } = {}) {
   const dt = samplingInterval({ sampleIntervalSeconds });
-  const clean = finiteValues(values).sort((a, b) => a - b);
-  const n = clean.length;
+  const rawLen = values?.length || 0;
+  let n = 0;
+  for (let i = 0; i < rawLen; i += 1) {
+    if (Number.isFinite(values[i])) n += 1;
+  }
   if (!n) return emptyStats();
-  const mean = clean.reduce((a, b) => a + b, 0) / n;
-  const deviations = clean.map(v => v - mean);
-  const variance = deviations.reduce((sum, v) => sum + v * v, 0) / n;
+  const sorted = new Float64Array(n);
+  let sum = 0;
+  let inBand = 0;
+  let nominalSum = 0;
+  let nominalSqSum = 0;
+  let nominalAbsSum = 0;
+  let idx = 0;
+  for (let i = 0; i < rawLen; i += 1) {
+    const v = values[i];
+    if (!Number.isFinite(v)) continue;
+    sorted[idx++] = v;
+    sum += v;
+    if (v >= bandMinHz && v <= bandMaxHz) inBand += 1;
+    const nd = v - nominalHz;
+    nominalSum += nd;
+    nominalSqSum += nd * nd;
+    nominalAbsSum += Math.abs(nd);
+  }
+  sorted.sort();
+  const mean = sum / n;
+  let sqSum = 0;
+  for (let i = 0; i < n; i += 1) {
+    const d = sorted[i] - mean;
+    sqSum += d * d;
+  }
+  const variance = sqSum / n;
   const stdDev = Math.sqrt(variance);
-  const nominalDeviations = clean.map(v => v - nominalHz);
-  const rmsDeviationMhz = Math.sqrt(nominalDeviations.reduce((sum, v) => sum + v * v, 0) / n) * 1000;
-  const meanAbsDeviationMhz = nominalDeviations.reduce((sum, v) => sum + Math.abs(v), 0) / n * 1000;
-  const skewness = stdDev > 0 ? deviations.reduce((sum, v) => sum + (v / stdDev) ** 3, 0) / n : 0;
-  const kurtosis = stdDev > 0 ? deviations.reduce((sum, v) => sum + (v / stdDev) ** 4, 0) / n - 3 : 0;
-  const inBand = clean.filter(v => v >= bandMinHz && v <= bandMaxHz).length;
+  let skewness = 0;
+  let kurtosis = 0;
+  if (stdDev > 0) {
+    let m3 = 0;
+    let m4 = 0;
+    for (let i = 0; i < n; i += 1) {
+      const z = (sorted[i] - mean) / stdDev;
+      const z2 = z * z;
+      m3 += z2 * z;
+      m4 += z2 * z2;
+    }
+    skewness = m3 / n;
+    kurtosis = m4 / n - 3;
+  }
+  const rmsDeviationMhz = Math.sqrt(nominalSqSum / n) * 1000;
+  const meanAbsDeviationMhz = (nominalAbsSum / n) * 1000;
   const bandEvents = countBandViolationEvents(values, bandMinHz, bandMaxHz);
-  const nadir = values.indexOf(clean[0]);
-  const zenith = values.indexOf(clean[n - 1]);
+  const nadir = values.indexOf(sorted[0]);
+  const zenith = values.indexOf(sorted[n - 1]);
   // First observed return to the closed band after an excursion. Missing
   // samples censor the observation, so recovery across a gap is unknown.
   const recovery = index => {
-    for (let i = index + 1; i < values.length; i += 1) {
+    for (let i = index + 1; i < rawLen; i += 1) {
       if (!Number.isFinite(values[i])) return NaN;
       if (values[i] >= bandMinHz && values[i] <= bandMaxHz) return (i - index) * dt;
     }
     return NaN;
   };
-  const p01 = percentile(clean, 0.01);
-  const p05 = percentile(clean, 0.05);
-  const p25 = percentile(clean, 0.25);
-  const p75 = percentile(clean, 0.75);
-  const p95 = percentile(clean, 0.95);
-  const p99 = percentile(clean, 0.99);
+  const p01 = percentileSorted(sorted, 0.01);
+  const p05 = percentileSorted(sorted, 0.05);
+  const p25 = percentileSorted(sorted, 0.25);
+  const p75 = percentileSorted(sorted, 0.75);
+  const p95 = percentileSorted(sorted, 0.95);
+  const p99 = percentileSorted(sorted, 0.99);
   return {
     count: n,
     mean,
-    median: percentile(clean, 0.5),
-    min: clean[0],
-    max: clean[n - 1],
+    median: percentileSorted(sorted, 0.5),
+    min: sorted[0],
+    max: sorted[n - 1],
     stdDev,
     variance,
     rmsDeviationMhz,
@@ -502,14 +538,14 @@ export function computeBasicStats(values, {
     skewness,
     kurtosis,
     inBandRatio: inBand / n,
-    nadirHz: clean[0],
+    nadirHz: sorted[0],
     nadirSecond: Number(startSecond) + nadir * dt,
-    zenithHz: clean[n - 1],
+    zenithHz: sorted[n - 1],
     zenithSecond: Number(startSecond) + zenith * dt,
-    nadirRecoverySeconds: clean[0] < bandMinHz ? recovery(nadir) : NaN,
-    zenithRecoverySeconds: clean[n - 1] > bandMaxHz ? recovery(zenith) : NaN,
+    nadirRecoverySeconds: sorted[0] < bandMinHz ? recovery(nadir) : NaN,
+    zenithRecoverySeconds: sorted[n - 1] > bandMaxHz ? recovery(zenith) : NaN,
     observedSeconds: n * dt,
-    electricalTimeDeviationSeconds: nominalHz > 0 ? nominalDeviations.reduce((sum, d) => sum + d, 0) * dt / nominalHz : NaN,
+    electricalTimeDeviationSeconds: nominalHz > 0 ? nominalSum * dt / nominalHz : NaN,
     outOfBandSeconds: (n - inBand) * dt,
     longestBandViolationSeconds: bandEvents.longestSamples * dt,
     bandViolationEventCount: bandEvents.count
@@ -523,7 +559,7 @@ export function normalizeDailyTrendParameters(options = {}, sampleCount = 0) {
     : defaults.requestedResolution;
   const maxChartPoints = Math.max(100, Math.round(finitePositive(options.maxChartPoints, defaults.maxChartPoints, 100)));
   const sampleIntervalSeconds = finitePositive(options.sampleIntervalSeconds, defaults.sampleIntervalSeconds);
-  const nominalHz = finitePositive(options.nominalHz, defaults.nominalHz);
+  const nominalHz = Number.isFinite(Number(options.nominalHz)) ? Math.max(0, Number(options.nominalHz)) : defaults.nominalHz;
   const bandMinHz = Number.isFinite(Number(options.bandMinHz)) ? Number(options.bandMinHz) : defaults.bandMinHz;
   const bandMaxHz = Number.isFinite(Number(options.bandMaxHz)) ? Number(options.bandMaxHz) : defaults.bandMaxHz;
   if (!(bandMaxHz > bandMinHz)) throw new Error("Invalid daily trend band: bandMaxHz must be greater than bandMinHz.");
@@ -571,6 +607,10 @@ export function normalizeDailyTrendParameters(options = {}, sampleCount = 0) {
     bandMaxHz,
     timeZone,
     displayTimeZone,
+    fullCalendarDayCoverage: Boolean(options.fullCalendarDayCoverage),
+    expectedDaySeconds: Number.isFinite(Number(options.expectedDaySeconds)) && Number(options.expectedDaySeconds) > 0
+      ? Number(options.expectedDaySeconds)
+      : null,
     automaticResolution,
     adjustmentApplied: requestedResolution !== effectiveResolution,
     adjustmentReason,
@@ -579,13 +619,23 @@ export function normalizeDailyTrendParameters(options = {}, sampleCount = 0) {
 }
 
 export function computeDailyFrequencyTrend(series, timestamps = null, options = {}) {
-  const values = Array.from(series || [], numericSample);
+  const rawSeries = series || [];
+  const rawLen = rawSeries.length || 0;
+  const values = rawSeries instanceof Float64Array
+    ? rawSeries
+    : ArrayBuffer.isView(rawSeries)
+      ? Float64Array.from(rawSeries)
+      : Float64Array.from(rawSeries, numericSample);
   const timestampValues = normalizeDailyTrendTimestamps(timestamps, values.length, options);
   const params = normalizeDailyTrendParameters(options, values.length);
-  if (!values.length) throw new Error("Daily frequency trend requires at least one sample.");
+  if (!rawLen) throw new Error("Daily frequency trend requires at least one sample.");
   const groups = groupDailyTrendSamples(values, timestampValues, params);
   if (!groups.length) throw new Error("Daily frequency trend found no timestamped samples.");
-  const dailyStats = groups.map((group, index) => dailyTrendStatsForGroup(group, index, params));
+  const hasFullDayGroup = groups.length > 1 && groups.some(g =>
+    g.timestamps.length && ((g.timestamps.at(-1) - g.timestamps[0]) / 1000 >= 43_200)
+  );
+  const useFullCalendarDay = Boolean(params.fullCalendarDayCoverage || params.expectedDaySeconds || hasFullDayGroup);
+  const dailyStats = groups.map((group, index) => dailyTrendStatsForGroup(group, index, params, useFullCalendarDay));
   addDailyTrendComparisons(dailyStats, params);
   const overallStats = dailyTrendOverallStats(values, timestampValues, params);
   const usableDailyStats = params.excludeLowCoverageDays
@@ -595,7 +645,7 @@ export function computeDailyFrequencyTrend(series, timestamps = null, options = 
   const histogramSource = params.histogramBasis === "displayed"
     ? chart.points.map(point => point.meanHz)
     : values;
-  const histogram = buildDailyTrendHistogram(histogramSource, params);
+  const histogram = buildDailyTrendHistogram(histogramSource, params, params.histogramBasis === "displayed" ? null : overallStats.sorted);
   const trendSlopesMhzPerDay = computeDailyTrendSlopes(usableDailyStats, params);
   return {
     method: "daily-frequency-trend",
@@ -636,16 +686,19 @@ export function computeDailyFrequencyTrend(series, timestamps = null, options = 
 }
 
 function dailyTrendOverallStats(values, timestamps, params) {
-  const clean = [];
+  let validCount = 0;
   let sum = 0;
   let min = Infinity;
   let max = -Infinity;
   let minTimestampMs = null;
   let maxTimestampMs = null;
+  let lowerBandSeconds = 0;
+  let upperBandSeconds = 0;
+  let nominalSqSum = 0;
   for (let index = 0; index < values.length; index += 1) {
     const value = Number(values[index]);
     if (!Number.isFinite(value)) continue;
-    clean.push(value);
+    validCount += 1;
     sum += value;
     if (value < min) {
       min = value;
@@ -655,19 +708,40 @@ function dailyTrendOverallStats(values, timestamps, params) {
       max = value;
       maxTimestampMs = timestamps[index] ?? null;
     }
+    if (value < params.bandMinHz) lowerBandSeconds += params.sampleIntervalSeconds;
+    if (value > params.bandMaxHz) upperBandSeconds += params.sampleIntervalSeconds;
+    const nd = value - params.nominalHz;
+    nominalSqSum += nd * nd;
   }
-  const mean = clean.length ? sum / clean.length : NaN;
-  const sorted = clean.slice().sort((a, b) => a - b);
-  const stdDev = standardDeviation(clean);
-  const lowerBandSeconds = clean.filter(value => value < params.bandMinHz).length * params.sampleIntervalSeconds;
-  const upperBandSeconds = clean.filter(value => value > params.bandMaxHz).length * params.sampleIntervalSeconds;
+  const sorted = new Float64Array(validCount);
+  let idx = 0;
+  for (let index = 0; index < values.length; index += 1) {
+    const value = Number(values[index]);
+    if (Number.isFinite(value)) sorted[idx++] = value;
+  }
+  sorted.sort();
+  const mean = validCount ? sum / validCount : NaN;
+  let stdDev = NaN;
+  if (validCount === 1) {
+    stdDev = 0;
+  } else if (validCount > 1) {
+    let sqSum = 0;
+    for (let i = 0; i < validCount; i += 1) {
+      const d = sorted[i] - mean;
+      sqSum += d * d;
+    }
+    stdDev = Math.sqrt(sqSum / validCount);
+  }
+  const q75 = percentileSorted(sorted, 0.75);
+  const q25 = percentileSorted(sorted, 0.25);
   return {
-    validSampleCount: clean.length,
+    sorted,
+    validSampleCount: validCount,
     totalSampleCount: values.length,
-    missingSampleCount: Math.max(0, values.length - clean.length),
-    coverageRatio: values.length ? clean.length / values.length : 0,
+    missingSampleCount: Math.max(0, values.length - validCount),
+    coverageRatio: values.length ? validCount / values.length : 0,
     meanFrequencyHz: mean,
-    medianFrequencyHz: percentile(sorted, 0.5),
+    medianFrequencyHz: percentileSorted(sorted, 0.5),
     maxFrequencyHz: max === -Infinity ? NaN : max,
     maxTimestampMs,
     minFrequencyHz: min === Infinity ? NaN : min,
@@ -676,14 +750,12 @@ function dailyTrendOverallStats(values, timestamps, params) {
     rangeMhz: max === -Infinity || min === Infinity ? NaN : (max - min) * 1000,
     stdDevHz: stdDev,
     stdDevMhz: stdDev * 1000,
-    rmsDeviationMhz: clean.length ? Math.sqrt(clean.reduce((acc, value) => acc + (value - params.nominalHz) ** 2, 0) / clean.length) * 1000 : NaN,
-    iqrHz: Number.isFinite(percentile(sorted, 0.75)) && Number.isFinite(percentile(sorted, 0.25))
-      ? percentile(sorted, 0.75) - percentile(sorted, 0.25)
-      : NaN,
-    p01: percentile(sorted, 0.01),
-    p05: percentile(sorted, 0.05),
-    p95: percentile(sorted, 0.95),
-    p99: percentile(sorted, 0.99),
+    rmsDeviationMhz: validCount ? Math.sqrt(nominalSqSum / validCount) * 1000 : NaN,
+    iqrHz: Number.isFinite(q75) && Number.isFinite(q25) ? q75 - q25 : NaN,
+    p01: percentileSorted(sorted, 0.01),
+    p05: percentileSorted(sorted, 0.05),
+    p95: percentileSorted(sorted, 0.95),
+    p99: percentileSorted(sorted, 0.99),
     lowerBandDurationSeconds: lowerBandSeconds,
     upperBandDurationSeconds: upperBandSeconds
   };
@@ -697,15 +769,21 @@ export function computeRocof(values, options = {}) {
   const startSecond = Number.isFinite(Number(options.startSecond)) ? Number(options.startSecond) : 0;
   const rocof = new Float64Array(n);
   rocof.fill(NaN);
-  const discardReasons = new Array(n).fill(null);
   let originalValidCount = 0;
   for (let i = 0; i < n; i += 1) {
     if (Number.isFinite(values[i])) originalValidCount += 1;
   }
 
+  let edgeDiscardCount = 0;
+  let qualityGapDiscardCount = 0;
+  let filterWindowDiscardCount = 0;
+  let regressionWindowDiscardCount = 0;
   const markDiscard = (index, reason) => {
     if (index < 0 || index >= n || !Number.isFinite(values[index]) || Number.isFinite(rocof[index])) return;
-    discardReasons[index] = reason;
+    if (reason === "edge") edgeDiscardCount += 1;
+    else if (reason === "qualityGap") qualityGapDiscardCount += 1;
+    else if (reason === "filterWindow") filterWindowDiscardCount += 1;
+    else if (reason === "regressionWindow") regressionWindowDiscardCount += 1;
   };
 
   if (normalizedMethod === "movingRegression") {
@@ -778,10 +856,6 @@ export function computeRocof(values, options = {}) {
     sumAbs += Math.abs(value);
     sumSquares += value * value;
   }
-  const edgeDiscardCount = discardReasons.filter(reason => reason === "edge").length;
-  const qualityGapDiscardCount = discardReasons.filter(reason => reason === "qualityGap").length;
-  const filterWindowDiscardCount = discardReasons.filter(reason => reason === "filterWindow").length;
-  const regressionWindowDiscardCount = discardReasons.filter(reason => reason === "regressionWindow").length;
   const methodDiscardCount = edgeDiscardCount + qualityGapDiscardCount + filterWindowDiscardCount + regressionWindowDiscardCount;
   const events = thresholdEvents(rocof, params, values, startSecond);
   return {
@@ -1069,7 +1143,8 @@ export function computeCrossCorrelation(a, b, options = {}) {
     bestCorrelation: absolute?.correlation ?? NaN,
     bestLagSeconds: absolute?.lagSeconds ?? NaN,
     classification: !absolute || magnitude < 0.3 ? "uncertain-event"
-      : absolute.correlation > 0.8 ? "common-mode-indicator"
+      : absolute.correlation > 0.8 && Math.abs(absolute.lagSeconds) <= 2 ? "common-mode-indicator"
+      : absolute.correlation > 0.8 ? "strong-positive-correlation"
       : absolute.correlation < -0.8 ? "anti-correlated-indicator" : "moderate-correlation"
   };
 }
@@ -1247,9 +1322,9 @@ export function computeStftSpectrogram(values, options = {}) {
   powerValues.fill(NaN);
   const validityByTime = new Float32Array(rowCount);
   const imputedSamplesByTime = new Uint32Array(rowCount);
-  const powerMatrix = [];
   const peaksByTime = [];
   const ridgePoints = [];
+  const prepared = new Float64Array(params.fftLengthSamples);
   let acceptedSegmentCount = 0;
   let imputedSegmentCount = 0;
   let totalImputedSampleCount = 0;
@@ -1263,7 +1338,6 @@ export function computeStftSpectrogram(values, options = {}) {
     validityByTime[rowIndex] = segment.validRatio;
     imputedSamplesByTime[rowIndex] = segment.imputedCount;
     if (!segment.accepted) {
-      powerMatrix.push(Array.from({ length: columnCount }, () => NaN));
       const rejectedPeak = {
         timeSeconds: time,
         frequencyHz: NaN,
@@ -1283,11 +1357,10 @@ export function computeStftSpectrogram(values, options = {}) {
       ridgePoints.push(rejectedPeak);
       continue;
     }
-    const prepared = new Float64Array(params.fftLengthSamples);
+    prepared.fill(0);
     for (let i = 0; i < segment.values.length; i += 1) prepared[i] = segment.values[i] * window[i];
     const spectrum = fftReal(prepared);
-    const row = [];
-    const linearPowers = [];
+    const linearPowers = new Float64Array(frequencyIndices.length);
     let best = { frequencyHz: NaN, power: -Infinity, powerLinear: -Infinity, columnIndex: -1 };
     for (let columnIndex = 0; columnIndex < frequencyIndices.length; columnIndex += 1) {
       const k = frequencyIndices[columnIndex];
@@ -1295,12 +1368,12 @@ export function computeStftSpectrogram(values, options = {}) {
       if (k > 0 && k < params.fftLengthSamples / 2) scale *= 2;
       const linearPower = (spectrum.re[k] * spectrum.re[k] + spectrum.im[k] * spectrum.im[k]) * scale;
       const power = params.scale === "log" ? 10 * Math.log10(Math.max(linearPower, EPSILON)) : linearPower;
-      linearPowers.push(linearPower);
+      linearPowers[columnIndex] = linearPower;
       powerValues[rowIndex * columnCount + columnIndex] = power;
-      row.push(power);
       if (linearPower > best.powerLinear) best = { frequencyHz: allFrequencies[k], power, powerLinear: linearPower, columnIndex };
     }
-    const rowNoiseFloor = percentile(linearPowers, 0.5) || EPSILON;
+    linearPowers.sort();
+    const rowNoiseFloor = percentileSorted(linearPowers, 0.5) || EPSILON;
     const rowSnrLinear = best.powerLinear / Math.max(rowNoiseFloor, EPSILON);
     const rowSnrDb = ratioToDb(rowSnrLinear);
     const rowPeakProminence = best.powerLinear - rowNoiseFloor;
@@ -1320,7 +1393,6 @@ export function computeStftSpectrogram(values, options = {}) {
       significant,
       columnIndex: best.columnIndex
     };
-    powerMatrix.push(row);
     peaksByTime.push(enrichedPeak);
     ridgePoints.push(enrichedPeak);
     acceptedSegmentCount += 1;
@@ -1360,7 +1432,6 @@ export function computeStftSpectrogram(values, options = {}) {
     powerValues,
     rowCount,
     columnCount,
-    powerMatrix,
     peaksByTime,
     ridgePoints,
     timeFrequencyRegions,
@@ -2273,12 +2344,11 @@ function fitMatrixPencil(x, dt, dominantHz) {
   if (rows < 3) return null;
   const cols = x.length - rows;
   const cov = Array.from({ length: rows + 1 }, () => new Float64Array(rows + 1));
-  for (let lag = 0; lag <= rows; lag += 1) {
-    let dot = 0;
-    for (let k = 0; k < cols; k += 1) dot += x[k] * x[k + lag];
-    for (let i = 0; i + lag <= rows; i += 1) {
-      cov[i][i + lag] = cov[i + lag][i] = dot;
-      if (i + lag < rows) dot += x[i + cols] * x[i + cols + lag] - x[i] * x[i + lag];
+  for (let i = 0; i <= rows; i += 1) {
+    for (let j = i; j <= rows; j += 1) {
+      let sum = 0;
+      for (let k = 0; k < cols; k += 1) sum += x[i + k] * x[j + k];
+      cov[i][j] = cov[j][i] = sum;
     }
   }
   const dot = (a, b) => a.reduce((sum, v, i) => sum + v * b[i], 0);
@@ -3254,65 +3324,133 @@ function chooseDailyTrendResolution(sampleCount, maxChartPoints, sampleIntervalS
 }
 
 function normalizeDailyTrendTimestamps(timestamps, length, options = {}) {
-  const raw = ArrayBuffer.isView(timestamps) || Array.isArray(timestamps) ? Array.from(timestamps) : [];
+  const raw = ArrayBuffer.isView(timestamps) || Array.isArray(timestamps) ? timestamps : null;
   const startEpochMs = Number.isFinite(Number(options.analysisStartEpochMs))
     ? Number(options.analysisStartEpochMs)
     : Date.UTC(1970, 0, 1, 0, 0, 0);
   const stepMs = finitePositive(options.sampleIntervalSeconds, DEFAULT_DAILY_TREND_PARAMETERS.sampleIntervalSeconds) * 1000;
-  if (raw.length) {
-    return Array.from({ length }, (_, index) => {
+  const out = new Float64Array(length);
+  if (raw && raw.length) {
+    for (let index = 0; index < length; index += 1) {
       const value = Number(raw[index]);
-      if (!Number.isFinite(value)) return startEpochMs + index * stepMs;
-      return Math.abs(value) < 100_000_000_000 ? value * 1000 : value;
-    });
+      out[index] = !Number.isFinite(value)
+        ? startEpochMs + index * stepMs
+        : Math.abs(value) < 100_000_000_000 ? value * 1000 : value;
+    }
+    return out;
   }
-  return Array.from({ length }, (_, index) => startEpochMs + index * stepMs);
+  for (let index = 0; index < length; index += 1) out[index] = startEpochMs + index * stepMs;
+  return out;
 }
 
-function dailyTrendDateKey(epochMs, timeZone = "UTC", formatter = null) {
-  const date = new Date(epochMs);
-  if (!Number.isFinite(date.getTime())) return "invalid-date";
-  if (!timeZone || timeZone === "UTC") return date.toISOString().slice(0, 10);
-  try {
-    const parts = (formatter || new Intl.DateTimeFormat("en-US", {
-      timeZone,
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit"
-    })).formatToParts(date);
-    const part = type => parts.find(item => item.type === type)?.value || "";
-    const year = part("year");
-    const month = part("month");
-    const day = part("day");
-    if (year && month && day) return `${year}-${month}-${day}`;
-  } catch {}
-  return date.toISOString().slice(0, 10);
+function createDayIntervalResolver(timeZone = "UTC") {
+  let formatter = null;
+  if (timeZone && timeZone !== "UTC") {
+    try {
+      formatter = new Intl.DateTimeFormat("en-US", {
+        timeZone,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hourCycle: "h23"
+      });
+    } catch {
+      formatter = null;
+    }
+  }
+  const formatKeyAndSec = epochMs => {
+    if (!formatter) {
+      const d = new Date(epochMs);
+      return {
+        key: d.toISOString().slice(0, 10),
+        secOfDay: d.getUTCHours() * 3600 + d.getUTCMinutes() * 60 + d.getUTCSeconds()
+      };
+    }
+    const parts = formatter.formatToParts(new Date(epochMs));
+    let y = "", m = "", d = "", hh = 0, mm = 0, ss = 0;
+    for (const part of parts) {
+      if (part.type === "year") y = part.value;
+      else if (part.type === "month") m = part.value;
+      else if (part.type === "day") d = part.value;
+      else if (part.type === "hour") hh = Number(part.value) % 24;
+      else if (part.type === "minute") mm = Number(part.value);
+      else if (part.type === "second") ss = Number(part.value);
+    }
+    return { key: `${y}-${m}-${d}`, secOfDay: hh * 3600 + mm * 60 + ss };
+  };
+  const keyOnly = epochMs => formatKeyAndSec(epochMs).key;
+  const resolveInterval = epochMs => {
+    if (!formatter) {
+      const startMs = Math.floor(epochMs / 86_400_000) * 86_400_000;
+      return { dayKey: new Date(startMs).toISOString().slice(0, 10), startMs, endMs: startMs + 86_400_000 };
+    }
+    const secFloor = Math.floor(epochMs / 1000) * 1000;
+    const { key: dayKey, secOfDay } = formatKeyAndSec(secFloor);
+    let startMs = secFloor - secOfDay * 1000;
+    if (!(keyOnly(startMs) === dayKey && keyOnly(startMs - 1000) !== dayKey)) {
+      let lo = secFloor - 26 * 3600_000;
+      let hi = secFloor;
+      while (hi - lo > 1000) {
+        const mid = Math.floor((lo + hi) / 2000) * 1000;
+        if (keyOnly(mid) === dayKey) hi = mid;
+        else lo = mid;
+      }
+      startMs = hi;
+    }
+    let endMs = startMs + 86_400_000;
+    if (!(keyOnly(endMs) !== dayKey && keyOnly(endMs - 1000) === dayKey)) {
+      if (keyOnly(startMs + 82_800_000) !== dayKey && keyOnly(startMs + 82_799_000) === dayKey) {
+        endMs = startMs + 82_800_000;
+      } else if (keyOnly(startMs + 90_000_000) !== dayKey && keyOnly(startMs + 89_999_000) === dayKey) {
+        endMs = startMs + 90_000_000;
+      } else {
+        let lo = startMs + 20 * 3600_000;
+        let hi = startMs + 28 * 3600_000;
+        while (hi - lo > 1000) {
+          const mid = Math.floor((lo + hi) / 2000) * 1000;
+          if (keyOnly(mid) === dayKey) lo = mid;
+          else hi = mid;
+        }
+        endMs = hi;
+      }
+    }
+    return { dayKey, startMs, endMs };
+  };
+  let cachedStart = NaN, cachedEnd = NaN, cachedKey = "";
+  return epochMs => {
+    if (epochMs >= cachedStart && epochMs < cachedEnd) {
+      return { dayKey: cachedKey, startMs: cachedStart, endMs: cachedEnd };
+    }
+    const resolved = resolveInterval(epochMs);
+    cachedStart = resolved.startMs;
+    cachedEnd = resolved.endMs;
+    cachedKey = resolved.dayKey;
+    return resolved;
+  };
 }
 
 function groupDailyTrendSamples(values, timestamps, params) {
   const groupsByDate = new Map();
-  let formatter = null;
-  if (params.timeZone && params.timeZone !== "UTC") {
-    try {
-      formatter = new Intl.DateTimeFormat("en-US", {
-        timeZone: params.timeZone, year: "numeric", month: "2-digit", day: "2-digit"
-      });
-    } catch { /* retain UTC fallback for invalid time zones */ }
-  }
+  const resolveDay = createDayIntervalResolver(params.timeZone);
   for (let index = 0; index < values.length; index += 1) {
     const timestampMs = Number(timestamps[index]);
     if (!Number.isFinite(timestampMs)) continue;
-    const date = dailyTrendDateKey(timestampMs, formatter ? params.timeZone : "UTC", formatter);
-    if (!groupsByDate.has(date)) {
-      groupsByDate.set(date, {
-        date,
+    const { dayKey, startMs, endMs } = resolveDay(timestampMs);
+    let group = groupsByDate.get(dayKey);
+    if (!group) {
+      group = {
+        date: dayKey,
         values: [],
         timestamps: [],
         firstIndex: index,
-        lastIndex: index
-      });
+        lastIndex: index,
+        calendarDaySeconds: Math.round((endMs - startMs) / 1000)
+      };
+      groupsByDate.set(dayKey, group);
     }
-    const group = groupsByDate.get(date);
     group.values.push(values[index]);
     group.timestamps.push(timestampMs);
     group.lastIndex = index;
@@ -3320,8 +3458,9 @@ function groupDailyTrendSamples(values, timestamps, params) {
   return Array.from(groupsByDate.values()).sort((a, b) => a.timestamps[0] - b.timestamps[0]);
 }
 
-function dailyTrendStatsForGroup(group, index, params) {
-  const valid = [];
+function dailyTrendStatsForGroup(group, index, params, useFullCalendarDay = false) {
+  const gLen = group.values.length;
+  let validCount = 0;
   let sum = 0;
   let min = Infinity;
   let max = -Infinity;
@@ -3329,10 +3468,11 @@ function dailyTrendStatsForGroup(group, index, params) {
   let maxTimestampMs = null;
   let lowerBandSeconds = 0;
   let upperBandSeconds = 0;
-  for (let i = 0; i < group.values.length; i += 1) {
+  let nominalSqSum = 0;
+  for (let i = 0; i < gLen; i += 1) {
     const value = Number(group.values[i]);
     if (!Number.isFinite(value)) continue;
-    valid.push(value);
+    validCount += 1;
     sum += value;
     if (value < min) {
       min = value;
@@ -3344,25 +3484,46 @@ function dailyTrendStatsForGroup(group, index, params) {
     }
     if (value < params.bandMinHz) lowerBandSeconds += params.sampleIntervalSeconds;
     if (value > params.bandMaxHz) upperBandSeconds += params.sampleIntervalSeconds;
+    const nd = value - params.nominalHz;
+    nominalSqSum += nd * nd;
   }
   const spanSamples = group.timestamps.length
     ? Math.round((group.timestamps.at(-1) - group.timestamps[0]) / (params.sampleIntervalSeconds * 1000)) + 1
-    : group.values.length;
-  const expectedCount = Math.max(group.values.length, spanSamples);
+    : gLen;
+  const fullDaySamples = useFullCalendarDay
+    ? Math.round((params.expectedDaySeconds || group.calendarDaySeconds || 86400) / params.sampleIntervalSeconds)
+    : 0;
+  const expectedCount = Math.max(fullDaySamples, gLen, spanSamples);
   const dayLengthSeconds = expectedCount * params.sampleIntervalSeconds;
-  const missingSampleCount = Math.max(0, expectedCount - valid.length);
-  const coverageRatio = expectedCount ? valid.length / expectedCount : 0;
-  const sorted = valid.slice().sort((a, b) => a - b);
-  const mean = valid.length ? sum / valid.length : NaN;
-  const stdDev = standardDeviation(valid);
-  const rmsDeviationMhz = valid.length
-    ? Math.sqrt(valid.reduce((acc, value) => acc + (value - params.nominalHz) ** 2, 0) / valid.length) * 1000
-    : NaN;
-  const median = percentile(sorted, 0.5);
-  const p01 = percentile(sorted, 0.01);
-  const p05 = percentile(sorted, 0.05);
-  const p95 = percentile(sorted, 0.95);
-  const p99 = percentile(sorted, 0.99);
+  const missingSampleCount = Math.max(0, expectedCount - validCount);
+  const coverageRatio = expectedCount ? validCount / expectedCount : 0;
+  const sorted = new Float64Array(validCount);
+  let idx = 0;
+  for (let i = 0; i < gLen; i += 1) {
+    const value = Number(group.values[i]);
+    if (Number.isFinite(value)) sorted[idx++] = value;
+  }
+  sorted.sort();
+  const mean = validCount ? sum / validCount : NaN;
+  let stdDev = NaN;
+  if (validCount === 1) {
+    stdDev = 0;
+  } else if (validCount > 1) {
+    let sqSum = 0;
+    for (let i = 0; i < validCount; i += 1) {
+      const d = sorted[i] - mean;
+      sqSum += d * d;
+    }
+    stdDev = Math.sqrt(sqSum / validCount);
+  }
+  const rmsDeviationMhz = validCount ? Math.sqrt(nominalSqSum / validCount) * 1000 : NaN;
+  const median = percentileSorted(sorted, 0.5);
+  const p01 = percentileSorted(sorted, 0.01);
+  const p05 = percentileSorted(sorted, 0.05);
+  const p25 = percentileSorted(sorted, 0.25);
+  const p75 = percentileSorted(sorted, 0.75);
+  const p95 = percentileSorted(sorted, 0.95);
+  const p99 = percentileSorted(sorted, 0.99);
   return {
     date: group.date,
     index,
@@ -3371,7 +3532,7 @@ function dailyTrendStatsForGroup(group, index, params) {
     endTimestampMs: group.timestamps.at(-1) ?? null,
     dayLengthSeconds,
     expectedSampleCount: expectedCount,
-    validSampleCount: valid.length,
+    validSampleCount: validCount,
     missingSampleCount,
     coverageRatio,
     dataQualityScore: Math.round(clamp01(coverageRatio) * 100),
@@ -3384,9 +3545,7 @@ function dailyTrendStatsForGroup(group, index, params) {
     stdDevHz: stdDev,
     stdDevMhz: stdDev * 1000,
     rmsDeviationMhz,
-    iqrHz: Number.isFinite(percentile(sorted, 0.75)) && Number.isFinite(percentile(sorted, 0.25))
-      ? percentile(sorted, 0.75) - percentile(sorted, 0.25)
-      : NaN,
+    iqrHz: Number.isFinite(p75) && Number.isFinite(p25) ? p75 - p25 : NaN,
     p01,
     p05,
     p95,
@@ -3435,46 +3594,102 @@ function rollingMean(items, index, windowSize, key) {
 }
 
 function buildDailyTrendChart(groups, params) {
-  const all = groups.flatMap(group => group.values.map((value, index) => ({
-    value: Number(value),
-    timestampMs: group.timestamps[index],
-    date: group.date
-  }))).filter(item => Number.isFinite(item.timestampMs));
-  if (!all.length) return { points: [], range: { start: 0, end: 0 } };
-  const firstMs = all[0].timestampMs;
-  const lastMs = all.at(-1).timestampMs;
+  let firstMs = Infinity;
+  let lastMs = -Infinity;
+  let totalFiniteTs = 0;
+  for (const group of groups) {
+    const tsArr = group.timestamps;
+    for (let i = 0; i < tsArr.length; i += 1) {
+      const ts = tsArr[i];
+      if (!Number.isFinite(ts)) continue;
+      totalFiniteTs += 1;
+      if (ts < firstMs) firstMs = ts;
+      if (ts > lastMs) lastMs = ts;
+    }
+  }
+  if (!totalFiniteTs) return { points: [], range: { start: 0, end: 0 } };
   const bucketSeconds = params.effectiveResolutionSeconds;
   const bucketMs = bucketSeconds * 1000;
   const bucketCount = Math.max(1, Math.floor((lastMs - firstMs) / bucketMs) + 1);
-  const buckets = Array.from({ length: bucketCount }, (_, bucketIndex) => ({
-    startTimestampMs: firstMs + bucketIndex * bucketMs,
-    endTimestampMs: firstMs + (bucketIndex + 1) * bucketMs,
-    values: [],
-    validCount: 0
-  }));
-  for (const sample of all) {
-    const bucketIndex = clamp(Math.floor((sample.timestampMs - firstMs) / bucketMs), 0, bucketCount - 1);
-    buckets[bucketIndex].values.push(sample.value);
-    if (Number.isFinite(sample.value)) buckets[bucketIndex].validCount += 1;
+  const useQuantiles = params.envelopeMode === "p01-p99";
+  let points;
+  if (useQuantiles) {
+    const buckets = Array.from({ length: bucketCount }, () => []);
+    const totalCounts = new Uint32Array(bucketCount);
+    for (const group of groups) {
+      const vals = group.values;
+      const tsArr = group.timestamps;
+      for (let i = 0; i < vals.length; i += 1) {
+        const ts = tsArr[i];
+        if (!Number.isFinite(ts)) continue;
+        const b = clamp(Math.floor((ts - firstMs) / bucketMs), 0, bucketCount - 1);
+        totalCounts[b] += 1;
+        const v = Number(vals[i]);
+        if (Number.isFinite(v)) buckets[b].push(v);
+      }
+    }
+    points = buckets.map((clean, index) => {
+      const startTimestampMs = firstMs + index * bucketMs;
+      const endTimestampMs = firstMs + (index + 1) * bucketMs;
+      let sum = 0;
+      for (let i = 0; i < clean.length; i += 1) sum += clean[i];
+      const sorted = Float64Array.from(clean).sort();
+      const lower = percentileSorted(sorted, 0.01);
+      const upper = percentileSorted(sorted, 0.99);
+      return {
+        index,
+        second: (startTimestampMs - firstMs) / 1000,
+        centerSecond: (startTimestampMs + endTimestampMs - 2 * firstMs) / 2000,
+        startTimestampMs,
+        endTimestampMs,
+        meanHz: clean.length ? sum / clean.length : null,
+        minHz: Number.isFinite(lower) ? lower : null,
+        maxHz: Number.isFinite(upper) ? upper : null,
+        validCount: clean.length,
+        missingCount: Math.max(0, totalCounts[index] - clean.length)
+      };
+    });
+  } else {
+    const sums = new Float64Array(bucketCount);
+    const mins = new Float64Array(bucketCount).fill(Infinity);
+    const maxs = new Float64Array(bucketCount).fill(-Infinity);
+    const validCounts = new Uint32Array(bucketCount);
+    const totalCounts = new Uint32Array(bucketCount);
+    for (const group of groups) {
+      const vals = group.values;
+      const tsArr = group.timestamps;
+      for (let i = 0; i < vals.length; i += 1) {
+        const ts = tsArr[i];
+        if (!Number.isFinite(ts)) continue;
+        const b = clamp(Math.floor((ts - firstMs) / bucketMs), 0, bucketCount - 1);
+        totalCounts[b] += 1;
+        const v = Number(vals[i]);
+        if (!Number.isFinite(v)) continue;
+        validCounts[b] += 1;
+        sums[b] += v;
+        if (v < mins[b]) mins[b] = v;
+        if (v > maxs[b]) maxs[b] = v;
+      }
+    }
+    points = new Array(bucketCount);
+    for (let index = 0; index < bucketCount; index += 1) {
+      const startTimestampMs = firstMs + index * bucketMs;
+      const endTimestampMs = firstMs + (index + 1) * bucketMs;
+      const vc = validCounts[index];
+      points[index] = {
+        index,
+        second: (startTimestampMs - firstMs) / 1000,
+        centerSecond: (startTimestampMs + endTimestampMs - 2 * firstMs) / 2000,
+        startTimestampMs,
+        endTimestampMs,
+        meanHz: vc ? sums[index] / vc : null,
+        minHz: vc ? mins[index] : null,
+        maxHz: vc ? maxs[index] : null,
+        validCount: vc,
+        missingCount: Math.max(0, totalCounts[index] - vc)
+      };
+    }
   }
-  const points = buckets.map((bucket, index) => {
-    const clean = bucket.values.filter(Number.isFinite);
-    const mean = clean.length ? clean.reduce((sum, value) => sum + value, 0) / clean.length : null;
-    const lower = params.envelopeMode === "p01-p99" ? percentile(clean, 0.01) : minArrayFinite(clean);
-    const upper = params.envelopeMode === "p01-p99" ? percentile(clean, 0.99) : maxArrayFinite(clean);
-    return {
-      index,
-      second: (bucket.startTimestampMs - firstMs) / 1000,
-      centerSecond: (bucket.startTimestampMs + bucket.endTimestampMs - 2 * firstMs) / 2000,
-      startTimestampMs: bucket.startTimestampMs,
-      endTimestampMs: bucket.endTimestampMs,
-      meanHz: mean,
-      minHz: Number.isFinite(lower) ? lower : null,
-      maxHz: Number.isFinite(upper) ? upper : null,
-      validCount: clean.length,
-      missingCount: Math.max(0, bucket.values.length - clean.length)
-    };
-  });
   const validPoints = points.filter(point => Number.isFinite(point.meanHz));
   let minPoint = null;
   let maxPoint = null;
@@ -3501,9 +3716,22 @@ function buildDailyTrendChart(groups, params) {
   };
 }
 
-function buildDailyTrendHistogram(values, params) {
-  const clean = finiteValues(values);
-  if (!clean.length) {
+function buildDailyTrendHistogram(values, params, preSorted = null) {
+  let sorted = preSorted;
+  if (!sorted) {
+    const rawLen = values?.length || 0;
+    let count = 0;
+    for (let i = 0; i < rawLen; i += 1) {
+      if (Number.isFinite(values[i])) count += 1;
+    }
+    sorted = new Float64Array(count);
+    let idx = 0;
+    for (let i = 0; i < rawLen; i += 1) {
+      if (Number.isFinite(values[i])) sorted[idx++] = values[i];
+    }
+    sorted.sort();
+  }
+  if (!sorted.length) {
     return {
       basis: params.histogramBasis,
       normalization: params.histogramNormalization,
@@ -3516,20 +3744,23 @@ function buildDailyTrendHistogram(values, params) {
       medianHz: NaN
     };
   }
-  const min = minArrayFinite(clean);
-  const max = maxArrayFinite(clean);
+  const min = sorted[0];
+  const max = sorted[sorted.length - 1];
   const rawWidth = params.histogramBinWidthHz === "auto"
     ? Math.max(0.0001, (max - min) / 40 || 0.001)
     : params.histogramBinWidthHz;
   const binWidthHz = Math.max(0.000001, Number(rawWidth));
   const binCount = Math.max(1, Math.ceil((max - min) / binWidthHz) + 1);
-  const counts = new Array(binCount).fill(0);
-  for (const value of clean) {
+  const counts = new Uint32Array(binCount);
+  let sum = 0;
+  for (let i = 0; i < sorted.length; i += 1) {
+    const value = sorted[i];
+    sum += value;
     const index = clamp(Math.floor((value - min) / binWidthHz), 0, binCount - 1);
     counts[index] += 1;
   }
-  const total = clean.length;
-  const bins = counts.map((count, index) => {
+  const total = sorted.length;
+  const bins = Array.from(counts, (count, index) => {
     const startHz = min + index * binWidthHz;
     const endHz = startHz + binWidthHz;
     const durationSeconds = count * params.sampleIntervalSeconds;
@@ -3549,7 +3780,7 @@ function buildDailyTrendHistogram(values, params) {
       value
     };
   });
-  const meanHz = clean.reduce((sum, value) => sum + value, 0) / total;
+  const meanHz = sum / total;
   return {
     basis: params.histogramBasis,
     normalization: params.histogramNormalization,
@@ -3557,9 +3788,9 @@ function buildDailyTrendHistogram(values, params) {
     bins,
     totalCount: total,
     totalDurationSeconds: total * params.sampleIntervalSeconds,
-    totalPercent: bins.reduce((sum, bin) => sum + bin.percent, 0),
+    totalPercent: bins.reduce((acc, bin) => acc + bin.percent, 0),
     meanHz,
-    medianHz: percentile(clean, 0.5),
+    medianHz: percentileSorted(sorted, 0.5),
     nominalHz: params.nominalHz,
     bandMinHz: params.bandMinHz,
     bandMaxHz: params.bandMaxHz
@@ -3610,14 +3841,30 @@ function theilSenSlope(pairs) {
   return percentile(slopes, 0.5);
 }
 
-function percentile(values, p) {
-  const clean = finiteValues(values).sort((a, b) => a - b);
-  if (!clean.length) return NaN;
-  const index = (clean.length - 1) * p;
+function percentileSorted(sorted, p) {
+  const n = sorted?.length || 0;
+  if (!n) return NaN;
+  const index = (n - 1) * p;
   const lower = Math.floor(index);
   const upper = Math.ceil(index);
-  if (lower === upper) return clean[lower];
-  return clean[lower] + (clean[upper] - clean[lower]) * (index - lower);
+  if (lower === upper) return sorted[lower];
+  return sorted[lower] + (sorted[upper] - sorted[lower]) * (index - lower);
+}
+
+function percentile(values, p) {
+  const rawLen = values?.length || 0;
+  let count = 0;
+  for (let i = 0; i < rawLen; i += 1) {
+    if (Number.isFinite(values[i])) count += 1;
+  }
+  if (!count) return NaN;
+  const clean = new Float64Array(count);
+  let idx = 0;
+  for (let i = 0; i < rawLen; i += 1) {
+    if (Number.isFinite(values[i])) clean[idx++] = values[i];
+  }
+  clean.sort();
+  return percentileSorted(clean, p);
 }
 
 function minArrayFinite(values) {
@@ -3664,10 +3911,28 @@ function timezoneOffsetLabel(timeZone, epochMs = null) {
 }
 
 function standardDeviation(values) {
-  const clean = finiteValues(values);
-  if (clean.length < 2) return 0;
-  const mean = clean.reduce((a, b) => a + b, 0) / clean.length;
-  return Math.sqrt(clean.reduce((sum, v) => sum + (v - mean) ** 2, 0) / clean.length);
+  const rawLen = values?.length || 0;
+  let count = 0;
+  let sum = 0;
+  for (let i = 0; i < rawLen; i += 1) {
+    const v = values[i];
+    if (Number.isFinite(v)) {
+      count += 1;
+      sum += v;
+    }
+  }
+  if (count === 0) return NaN;
+  if (count < 2) return 0;
+  const mean = sum / count;
+  let sq = 0;
+  for (let i = 0; i < rawLen; i += 1) {
+    const v = values[i];
+    if (Number.isFinite(v)) {
+      const d = v - mean;
+      sq += d * d;
+    }
+  }
+  return Math.sqrt(sq / count);
 }
 
 function countBandViolationEvents(values, minHz, maxHz) {
@@ -4025,6 +4290,7 @@ export const FrequencyAnalysisCore = {
   DEFAULT_WELCH_PARAMETERS,
   analyzeDataQuality,
   computeBasicStats,
+  computeCoherenceAndCrossPsd,
   computeCrossCorrelation,
   computeCrossPowerSpectralDensity,
   computeDailyFrequencyTrend,

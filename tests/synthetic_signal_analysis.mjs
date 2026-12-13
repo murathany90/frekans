@@ -127,10 +127,19 @@ assertEqual(mrRocof.calculatedCount, 8, "MR calculatedCount");
 assertEqual(mrRocof.edgeDiscardCount, 2, "MR edgeDiscardCount");
 assertEqual(mrRocof.regressionWindowDiscardCount, 0, "MR regressionWindowDiscardCount");
 
-// 5. Large-array safety: extrema must not use spread syntax that overflows the call stack.
+// 5. Large-array safety: extrema must not use spread syntax that overflows the call stack,
+// and strictly monotonic ramps return NaN for the absent opposite-sign extremum.
+const risingOnlyRocof = computeRocof([50, 50.01, 50.02, 50.03], { sampleIntervalSeconds: 1 });
+if (!(risingOnlyRocof.maxPositive > 0) || !Number.isNaN(risingOnlyRocof.maxNegative)) {
+  throw new Error("rising-only ramp should have positive maxPositive and NaN maxNegative");
+}
+
 const millionSampleRamp = new Float64Array(1_000_005);
+const midpoint = Math.floor(millionSampleRamp.length / 2);
 for (let index = 0; index < millionSampleRamp.length; index += 1) {
-  millionSampleRamp[index] = 50 + index * 0.000001;
+  millionSampleRamp[index] = index <= midpoint
+    ? 50 + index * 0.000001
+    : 50 + (millionSampleRamp.length - 1 - index) * 0.000001;
 }
 const millionRocof = computeRocof(millionSampleRamp, {
   method: "central",

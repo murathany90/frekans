@@ -1,4 +1,5 @@
 import {
+  computeBasicStats,
   computeCrossCorrelation,
   computeCoherenceAndCrossPsd,
   computeCrossPowerSpectralDensity,
@@ -52,6 +53,7 @@ function runAnalysis(type, payload, parameters) {
   }
   if (type === "crossPsd") return computeCrossPowerSpectralDensity(a, b, parameters);
   if (type === "crossCorrelation") return computeCrossCorrelation(a, b, parameters);
+  if (type === "stats" || type === "basicStats") return computeBasicStats(series, parameters);
   if (type === "rocof") return computeRocof(series, parameters);
   if (type === "oscillation") return computeOscillationCandidates(series, parameters);
   if (type === "trend") return computeDailyFrequencyTrend(series, timestamps, parameters);
@@ -67,8 +69,13 @@ export function typed(value) {
 }
 
 export function spectrogramTransfers(result) {
-  if (!result || (result.method !== "stft-spectrogram" && result.method !== "oscillation-candidates")) return [];
+  if (!result) return [];
   const transfers = [];
+  if (result.series instanceof Float64Array && result.series.buffer instanceof ArrayBuffer) {
+    transfers.push(result.series.buffer);
+    return transfers;
+  }
+  if (result.method !== "stft-spectrogram" && result.method !== "oscillation-candidates") return [];
   if (ArrayBuffer.isView(result.powerValues) && result.powerValues.buffer instanceof ArrayBuffer) transfers.push(result.powerValues.buffer);
   if (ArrayBuffer.isView(result.timeBins) && result.timeBins.buffer instanceof ArrayBuffer) transfers.push(result.timeBins.buffer);
   if (ArrayBuffer.isView(result.timeBinsSeconds) && result.timeBinsSeconds.buffer instanceof ArrayBuffer) transfers.push(result.timeBinsSeconds.buffer);
