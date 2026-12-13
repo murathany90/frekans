@@ -44,8 +44,8 @@
         }
       },
       "sourcePageUrl": "https://www.netztransparenz.de/de-de/Regelenergie/Daten-Regelreserve/Sek%C3%BCndliche-Daten",
-      "discoveryMethod": "2026 için güvenilir statik otomatik indirme bağlantısı doğrulanmadı; manuel aylık CSV import yolu kullanılır.",
-      "automation": "manual_monthly_import",
+      "discoveryMethod": "Otomatik güncellemeler saniyelik frekans için doğrulanmış bir API yoksa resmî ZIP indirmesini kullanır. Aylık CSV içe aktarma da desteklenir.",
+      "automation": "official_zip_with_manual_import",
       "timezone": "Europe/Berlin"
     }
   }
