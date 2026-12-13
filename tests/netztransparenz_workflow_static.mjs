@@ -26,6 +26,8 @@ for (const snippet of [
   "gh secret list",
   "scripts/netztransparenz_client.py --check",
   "scripts/fetch_netztransparenz.py",
+  "--check-inventory",
+  "steps.fetch.outputs.archive_changed == 'true'",
   "python -m pytest tests",
   "node tests/frontend_static_smoke.mjs",
   "node tests/frontend_prompt4_static.mjs",

@@ -96,6 +96,13 @@ def existing_meta_hash(data_root: Path, entry: TeiasEntry) -> str | None:
         return None
 
 
+def json_matches(path: Path, expected: object) -> bool:
+    try:
+        return json.loads(path.read_text(encoding="utf-8")) == expected
+    except (OSError, ValueError):
+        return False
+
+
 def process_entry(
     entry: TeiasEntry,
     data_root: Path,
@@ -118,14 +125,25 @@ def process_entry(
         previous = json.loads(paths["meta"].read_text(encoding="utf-8"))
         if package.status == "critical" and previous.get("status") in {"complete", "partial"}:
             raise ValueError(f"Refusing to replace {entry.local_date} with a critical-quality download")
+        if (previous.get("status") in ACTIVE_STATUSES
+                and paths["frequency"].is_file()
+                and paths["frequency"].stat().st_size == package.expected_samples * 2
+                and isinstance(previous.get("validSamples"), int)
+                and package.valid_samples < previous["validSamples"]):
+            raise ValueError(f"Refusing to replace {entry.local_date} with fewer valid samples")
     if previous_hash == package.sha256:
         # A parser repair can change samples even when the raw CSV is identical.
         if (all(p.is_file() for p in paths.values())
                 and paths["frequency"].stat().st_size == package.expected_samples * 2
                 and read_frequency_i16(paths["frequency"]) == package.encoded
-                and all(previous.get(k) == package.meta[k] for k in ("status", "qualityScore", "validSamples"))):
+                and all(previous.get(k) == package.meta[k] for k in ("status", "qualityScore", "validSamples"))
+                and json_matches(paths["minute"], package.minute)
+                and json_matches(paths["hourly"], package.hourly)):
             return {"date": entry.local_date, "status": "unchanged", "sha256": package.sha256,
                     "validSamples": package.valid_samples, "qualityScore": package.quality_score}
+        for key in ("previousSha256", "revisionDetected"):
+            if key in previous:
+                package.meta[key] = previous[key]
     elif previous_hash:
         package.meta["previousSha256"] = previous_hash
         package.meta["revisionDetected"] = True

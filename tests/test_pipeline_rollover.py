@@ -1,7 +1,7 @@
 import json
 import struct
 import sys
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 import pytest
@@ -225,3 +225,94 @@ def test_data_writers_serialize_and_checkout_branch_tip():
         assert "git push || true" not in text
         assert "git push --force" not in text
     assert len(groups) == 1
+
+def test_refresh_rejects_incomplete_revision_and_processes_other_days(monkeypatch, tmp_path):
+    payload = b"Datum;Zeit;Frequenz\n01.11.2026;00:00:00;50\n01.11.2026;00:00:01;50\n"
+    def download(start, end, **kwargs):
+        return {"data": payload, "sourceUrl": "test", "httpStatus": 200,
+                "sourceSize": len(payload), "latestPublishedDate": "2026-11-02"}
+    monkeypatch.setattr(netz, "download_official_zip", download)
+    args = netz.build_parser().parse_args(["--from", "2026-11-01", "--to", "2026-11-02",
+        "--source", "zip", "--refresh", "--output-root", str(tmp_path), "--request-delay", "0"])
+    netz.run(args)
+    path = netz.source_day_paths(tmp_path, "2026-11-01")["frequency"]
+    original = path.read_bytes()
+    payload = b"Datum;Zeit;Frequenz\n01.11.2026;00:00:00;50\n02.11.2026;00:00:00;50\n"
+    result = netz.run(args)
+    assert result["status"] == "partial"
+    assert result["lastError"]["dates"] == ["2026-11-01"]
+    assert [item["status"] for item in result["processed"]] == ["rejected", "critical"]
+    assert path.read_bytes() == original
+    assert netz.is_existing_valid(tmp_path, "2026-11-02")
+
+
+def test_fill_missing_skips_unpublished_and_avoids_discovery(monkeypatch, tmp_path):
+    class Frozen(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return cls(2026, 11, 5, tzinfo=UTC).astimezone(tz)
+    monkeypatch.setattr(netz, "datetime", Frozen)
+    def unexpected(*args, **kwargs):
+        raise AssertionError("unexpected network call")
+    monkeypatch.setattr(netz, "discover_frequency_endpoint", unexpected)
+    args = netz.build_parser().parse_args(["--from", "2026-11-03", "--to", "2026-11-04",
+        "--output-root", str(tmp_path), "--request-delay", "0"])
+    result = netz.run(args)
+    assert result["status"] == "not_yet_published"
+    assert result["notYetPublishedDates"] == ["2026-11-03", "2026-11-04"]
+
+
+def test_refresh_isolates_a_wrong_product_day_from_new_frequency_data(monkeypatch, tmp_path):
+    payload = ("Datum;Zeit;Frequenz\n"
+               + "01.11.2026;00:00:00;50\n"
+               + "01.11.2026;00:00:01;50\n").encode()
+
+    def download(*args, **kwargs):
+        return {"data": payload, "sourceUrl": "test", "httpStatus": 200,
+                "sourceSize": len(payload), "latestPublishedDate": "2026-11-02"}
+
+    monkeypatch.setattr(netz, "download_official_zip", download)
+    args = netz.build_parser().parse_args(["--from", "2026-11-01", "--to", "2026-11-02",
+        "--source", "zip", "--refresh", "--output-root", str(tmp_path), "--request-delay", "0"])
+    netz.run(args)
+    path = netz.source_day_paths(tmp_path, "2026-11-01")["frequency"]
+    original = path.read_bytes()
+    payload = ("Datum;Zeit;Frequenz\n" + "01.11.2026;00:00:00;500\n" * 10
+               + "02.11.2026;00:00:00;50.003\n").encode()
+    result = netz.run(args)
+    assert result["lastError"]["dates"] == ["2026-11-01"]
+    assert path.read_bytes() == original
+    assert netz.is_existing_valid(tmp_path, "2026-11-02")
+
+
+def test_inventory_can_skip_zip_postback_without_hiding_new_days(monkeypatch):
+    file = {"filename": "test.zip", "start": date(2026, 12, 1), "end": date(2026, 12, 12)}
+    posts = []
+    monkeypatch.setattr(netz, "discover_official_frequency_files",
+                        lambda *a, **kw: {"files": [file], "latestPublishedDate": "2026-12-12"})
+    monkeypatch.setattr(netz, "postback_download_file",
+                        lambda item, **kw: posts.append(item["filename"]) or b"PK")
+    start, end = date(2026, 12, 12), date(2026, 12, 13)
+    assert netz.download_official_zip(start, end, missing_dates=[end])["data"] is None
+    assert not posts
+    assert netz.download_official_zip(start, end, missing_dates=[start, end])["data"] == b"PK"
+    assert posts == ["test.zip"]
+
+
+def test_teias_rejects_less_complete_revision_and_repairs_helpers(monkeypatch, tmp_path):
+    entry = TeiasEntry('2027-01-01', '20270101.csv', 'slug', 'text/csv', 0, 'local')
+    body = b'00:00:00\t1,000\t49,900\n00:00:01\t2,000\t49,901'
+    monkeypatch.setattr(fetch_teias, 'download_entry', lambda *a, **kw: (body, 200))
+    fetch_teias.process_entry(entry, tmp_path)
+    directory = tmp_path / 'teias/2027/01'
+    meta = directory / '20270101.meta.json'
+    original = meta.read_bytes()
+    body = b'00:00:00\t1,000\t49,900'
+    with pytest.raises(ValueError, match='fewer valid samples'):
+        fetch_teias.process_entry(entry, tmp_path)
+    assert meta.read_bytes() == original
+    body += b'\n00:00:01\t2,000\t49,901'
+    minute = directory / '20270101.minute.json'
+    minute.write_text('broken', encoding='utf-8')
+    assert fetch_teias.process_entry(entry, tmp_path)['status'] != 'unchanged'
+    assert isinstance(read_json(minute), list)

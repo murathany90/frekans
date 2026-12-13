@@ -307,13 +307,13 @@ def detect_csv_columns(rows: list[list[str]]) -> tuple[int, int, int, int]:
     raise ValueError("Frequency CSV did not contain timestamp and frequency columns")
 
 
-def parse_json_payload(data: bytes, *, requested_from: str, requested_to: str) -> list[dict[str, Any]]:
+def parse_json_payload(data: bytes, *, requested_from: str, requested_to: str, validate: bool = True) -> list[dict[str, Any]]:
     payload = json.loads(data.decode("utf-8-sig"))
     if isinstance(payload, dict) and isinstance(payload.get("d"), str):
         nested = json.loads(payload["d"])
         grid_data = nested.get("gridData")
         if grid_data:
-            return parse_frequency_payload(grid_data.encode("utf-8"), requested_from=requested_from, requested_to=requested_to)
+            return parse_frequency_payload(grid_data.encode("utf-8"), requested_from=requested_from, requested_to=requested_to, validate=validate)
     records = payload if isinstance(payload, list) else payload.get("data", []) if isinstance(payload, dict) else []
     parsed: list[dict[str, Any]] = []
     for row in records:
@@ -337,10 +337,11 @@ def parse_json_payload(data: bytes, *, requested_from: str, requested_to: str) -
             record["fold"] = timestamp.fold
         record.update(local_date=timestamp.date().isoformat(), local_time=timestamp.strftime("%H:%M:%S"))
         parsed.append(record)
-    return validate_frequency_records(parsed, requested_from=requested_from, requested_to=requested_to)["records"]
+    return (validate_frequency_records(parsed, requested_from=requested_from, requested_to=requested_to)["records"]
+            if validate else parsed)
 
 
-def parse_csv_payload(data: bytes, *, requested_from: str, requested_to: str) -> list[dict[str, Any]]:
+def parse_csv_payload(data: bytes, *, requested_from: str, requested_to: str, validate: bool = True) -> list[dict[str, Any]]:
     text = data.decode("utf-8-sig", errors="replace")
     if not text.strip():
         raise ValueError("Empty frequency CSV")
@@ -363,7 +364,8 @@ def parse_csv_payload(data: bytes, *, requested_from: str, requested_to: str) ->
         if not local_date or not local_time:
             continue
         parsed.append({"local_date": local_date, "local_time": local_time, "frequency_hz": frequency})
-    return validate_frequency_records(parsed, requested_from=requested_from, requested_to=requested_to)["records"]
+    return (validate_frequency_records(parsed, requested_from=requested_from, requested_to=requested_to)["records"]
+            if validate else parsed)
 
 
 def normalize_csv_date(raw: Any) -> str:
@@ -385,7 +387,7 @@ def normalize_csv_time(raw: Any) -> str:
     return f"{hour:02d}:{minute:02d}:{second:02d}"
 
 
-def parse_frequency_payload(data: bytes, *, requested_from: str, requested_to: str, content_type: str | None = None) -> list[dict[str, Any]]:
+def parse_frequency_payload(data: bytes, *, requested_from: str, requested_to: str, content_type: str | None = None, validate: bool = True) -> list[dict[str, Any]]:
     response_format = detect_response_format(data, content_type)
     if response_format == "empty":
         raise ValueError("Empty frequency response")
@@ -403,12 +405,14 @@ def parse_frequency_payload(data: bytes, *, requested_from: str, requested_to: s
                         archive.read(name),
                         requested_from=requested_from,
                         requested_to=requested_to,
+                        validate=validate,
                     )
                 )
-        return validate_frequency_records(records, requested_from=requested_from, requested_to=requested_to)["records"]
+        return (validate_frequency_records(records, requested_from=requested_from, requested_to=requested_to)["records"]
+                if validate else records)
     if response_format == "json":
-        return parse_json_payload(data, requested_from=requested_from, requested_to=requested_to)
-    return parse_csv_payload(data, requested_from=requested_from, requested_to=requested_to)
+        return parse_json_payload(data, requested_from=requested_from, requested_to=requested_to, validate=validate)
+    return parse_csv_payload(data, requested_from=requested_from, requested_to=requested_to, validate=validate)
 
 
 def validate_frequency_records(records: list[dict[str, Any]], *, requested_from: str, requested_to: str) -> dict[str, Any]:
@@ -669,12 +673,19 @@ def write_daily_data(
             }
         )
         if not package.valid_samples:
-            raise ValueError(f"No encodable samples for {local_date}")
+            written.append({"date": local_date, "status": "rejected", "reason": "no_encodable_samples"})
+            continue
         if previous_valid:
             # A growing monthly ZIP has a new hash even if every earlier day is identical.
             if not force:
-                if previous_meta.get("validSamples", 0) > package.valid_samples:
-                    raise ValueError(f"Refusing to replace {local_date} with a less complete download")
+                previous_observed = previous_meta.get("validSamples", 0) - previous_meta.get("forwardFilledSeconds", 0)
+                incoming_observed = package.valid_samples - package.meta["forwardFilledSeconds"]
+                if previous_observed > incoming_observed or previous_meta.get("validSamples", 0) > package.valid_samples:
+                    written.append({"date": local_date, "status": "rejected", "reason": "less_complete",
+                                    "sourceMethod": previous_meta.get("sourceMethod"),
+                                    "previousValidSamples": previous_meta.get("validSamples"),
+                                    "downloadValidSamples": package.valid_samples})
+                    continue
                 if (read_frequency_i16(source_day_paths(root, local_date)["frequency"]) == package.encoded
                         and all(previous_meta.get(k) == package.meta[k] for k in (
                             "validSamples", "qualityScore", "forwardFilledSeconds", "invalidFrequencySamples",
@@ -809,12 +820,18 @@ def download_official_zip(
     *,
     config: dict[str, Any] | None = None,
     session: requests.Session | None = None,
+    missing_dates: list[date] | None = None,
 ) -> dict[str, Any]:
     resolved = config or load_config()
     http = session or requests.Session()
     http.headers.update({"User-Agent": USER_AGENT})
     discovery = discover_official_frequency_files(local_from, local_to, config=resolved, session=http)
-    file_info = max(discovery["files"], key=lambda item: (item["end"], -item["start"].toordinal()))
+    files = discovery["files"]
+    if missing_dates is not None:
+        files = [item for item in files if any(item["start"] <= day <= item["end"] for day in missing_dates)]
+        if not files:
+            return {"data": None, "latestPublishedDate": discovery["latestPublishedDate"]}
+    file_info = max(files, key=lambda item: (item["end"], -item["start"].toordinal()))
     data = postback_download_file(file_info, config=resolved, session=http)
     return {
         "data": data,
@@ -950,20 +967,30 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
     dates_to_attempt = [day.isoformat() for day in date_range(requested_start, requested_end)]
     candidate_dates = dates_to_attempt
     if args.fill_missing and not args.force:
-        candidate_dates = sorted(set(dates_to_attempt) - set(summary["existingValidDates"]))
+        candidate_dates = list(summary["missingDates"])
     lag_cutoff = initial_missing["latestPublishedDate"]
+    check_inventory = args.fill_missing and not args.force and getattr(args, "check_inventory", False)
+    if check_inventory:
+        candidate_dates += initial_missing["notYetPublishedDates"]
+        candidate_dates.sort()
+    candidate_set = set(candidate_dates)
 
     try:
+        api_available = None
         for segment_start, segment_end in group_dates_by_month(candidate_dates):
+            segment_dates = {day for day in candidate_set if segment_start.isoformat() <= day <= segment_end.isoformat()}
+            if args.source == "auto" and api_available is None:
+                api_available = discover_frequency_endpoint(config).get("endpointFound")
             if args.source == "api":
                 source = download_api_range(segment_start, segment_end, config=config)
                 source_method = "api"
-            elif args.source == "auto" and discover_frequency_endpoint(config).get("endpointFound"):
+            elif args.source == "auto" and api_available:
                 source = download_api_range(segment_start, segment_end, config=config)
                 source_method = "api"
             else:
                 try:
-                    source = download_official_zip(segment_start, segment_end, config=config)
+                    options = {"missing_dates": [parse_iso_date(day) for day in segment_dates]} if check_inventory else {}
+                    source = download_official_zip(segment_start, segment_end, config=config, **options)
                     source_method = "official_zip"
                 except FileNotFoundError:
                     # On month/year rollover the new ZIP need not exist yet.
@@ -971,14 +998,30 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
                         continue
                     raise
 
+            latest_source_date = parse_iso_date(str(source.get("latestPublishedDate", segment_end.isoformat())))
+            summary["sourceMethod"] = source_method
+            summary["latestPublishedDate"] = max(str(summary.get("latestPublishedDate") or ""), latest_source_date.isoformat())
+            if source["data"] is None:
+                continue  # inventory is unchanged, no ZIP POST or parser work required
             records = parse_frequency_payload(
                 source["data"],
                 requested_from=segment_start.isoformat(),
                 requested_to=segment_end.isoformat(),
                 content_type=source.get("contentType"),
+                validate=False,
             )
-            normalized = normalize_local_timestamps(records)
-            latest_source_date = parse_iso_date(str(source.get("latestPublishedDate", segment_end.isoformat())))
+            by_day: dict[str, list[dict[str, Any]]] = {}
+            for record in records:
+                day = record["local_date"]
+                if day in segment_dates and day <= latest_source_date.isoformat():
+                    by_day.setdefault(day, []).append(record)
+            accepted = []
+            for day, rows in sorted(by_day.items()):
+                try:
+                    accepted.extend(validate_frequency_records(rows, requested_from=day, requested_to=day)["records"])
+                except ValueError as error:
+                    summary["processed"].append({"date": day, "status": "rejected", "reason": str(error)})
+            normalized = normalize_local_timestamps(accepted)
             source_available_dates = {
                 day
                 for day in normalized.samples_by_day
@@ -1001,22 +1044,27 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
                 refresh=not args.fill_missing,
             )
             summary["processed"].extend(written)
-            summary["sourceMethod"] = source_method
-            summary["latestPublishedDate"] = max(str(summary.get("latestPublishedDate") or ""), latest_source_date.isoformat())
             summary["rawRecordCount"] += filtered.raw_record_count
             summary["normalizedRecordCount"] += filtered.normalized_record_count
             summary["largestGapSeconds"] = max(summary["largestGapSeconds"], filtered.largest_gap_seconds)
             if not args.force:
                 time.sleep(float(args.request_delay))
 
-        update_manifest(data_root)
+        changed = any(item["status"] in ACTIVE_STATUSES for item in summary["processed"])
+        if changed or not (data_root / "manifest.json").is_file():
+            update_manifest(data_root)
         published_through = max(lag_cutoff, summary["latestPublishedDate"] or "")
         absent = [day for day in dates_to_attempt if not is_existing_valid(data_root, day)]
         summary["notYetPublishedDates"] = [day for day in absent if day > published_through]
         summary["missingDates"] = [day for day in absent if day <= published_through]
         summary["invalidDates"] = [day for day in summary["invalidDates"] if day in absent]
-        changed = any(item["status"] in ACTIVE_STATUSES for item in summary["processed"])
-        if summary["missingDates"] and changed:
+        rejected = [item for item in summary["processed"] if item.get("status") == "rejected"]
+        if rejected:
+            summary["status"] = "partial"
+            summary["lastError"] = {"step": "daily_revision", "category": "validation_failed",
+                                    "message": "Rejected invalid or less complete daily data",
+                                    "dates": [item["date"] for item in rejected], "httpStatus": None}
+        elif summary["missingDates"] and changed:
             summary["status"] = "partial"
         elif summary["missingDates"]:
             summary["status"] = "failed"
@@ -1056,6 +1104,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--fill-missing", dest="fill_missing", action="store_true", default=True)
     parser.add_argument("--no-fill-missing", "--refresh", dest="fill_missing", action="store_false",
                         help="Also check existing automatic days for source revisions")
+    parser.add_argument("--check-inventory", action="store_true",
+                        help="Check official listings for earlier publication and skip ZIPs without missing dates")
     parser.add_argument("--source", choices=("auto", "api", "zip"), default="auto")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--force", action="store_true")

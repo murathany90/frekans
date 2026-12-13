@@ -367,34 +367,48 @@ def split_csv_line(line: str) -> list[str]:
     return next(csv.reader([line], delimiter=delimiter, quotechar='"'))
 
 
-def parse_teias_row(cols: list[str], fallback_date: str = "") -> tuple[str, int, float] | None:
+def is_teias_counter(raw: str) -> bool:
+    number = parse_frequency(raw)
+    return number.is_integer() and 0 <= number <= 86400
+
+
+def parse_teias_row(cols: list[str], fallback_date: str = "", schema: tuple[int, int, int | None] | None = None) -> tuple[str, int, float] | None:
+    if schema is not None:
+        time_index, freq_index, date_index = schema
+        if max(time_index, freq_index, date_index or 0) >= len(cols):
+            return None
+        timestamp = cols[time_index].strip()
+        second = time_to_second(timestamp)
+        row_date = normalize_date(cols[date_index]) if date_index is not None else ""
+        if second < 0 and " " in timestamp:
+            date_part, time_part = timestamp.rsplit(" ", 1)
+            second = time_to_second(time_part)
+            row_date = row_date or normalize_date(date_part)
+        return row_date or fallback_date, second, parse_frequency(cols[freq_index])
+    # Official headerless exports: fixed eight-column schema, or legacy
+    # time/ordinal/frequency schema. Never infer Hz from a plausible value.
     if len(cols) >= 8 and time_to_second(cols[4]) >= 0:
         return normalize_date(cols[7]), time_to_second(cols[4]), parse_frequency(cols[6])
-    if any("frekans" in c.lower() or "frequency" in c.lower() for c in cols):
-        return None
-    # Legacy tabular exports contain time, row ordinal, then frequency. Looking
-    # for a plausible Hz value here mistakes ordinals near 50 for measurements.
-    if len(cols) >= 3 and time_to_second(cols[0]) >= 0 and math.isfinite(parse_frequency(cols[1])):
-        if len(cols[2].strip()) >= 8 and (row_date := normalize_date(cols[2])):
-            return row_date, time_to_second(cols[0]), parse_frequency(cols[1])
-        row_date = next((d for c in cols[3:] if (d := normalize_date(c))), fallback_date)
-        return row_date, time_to_second(cols[0]), parse_frequency(cols[2])
-    time_index = next((i for i, c in enumerate(cols) if time_to_second(c) >= 0), -1)
-    date_index = next((i for i, c in enumerate(cols) if normalize_date(c)), -1)
-    if time_index < 0:
-        return None
-    freq_index = -1
-    for i, col in enumerate(cols):
-        if i in (time_index, date_index):
-            continue
-        frequency = parse_frequency(col)
-        if 45 < frequency < 55:
-            freq_index = i
-            break
-    if freq_index < 0:
-        return None
-    row_date = normalize_date(cols[date_index]) if date_index >= 0 else fallback_date
-    return row_date, time_to_second(cols[time_index]), parse_frequency(cols[freq_index])
+    second = time_to_second(cols[0]) if cols else -1
+    if second >= 0 and len(cols) == 3:
+        date_column = normalize_date(cols[2])
+        if date_column:
+            return date_column, second, parse_frequency(cols[1])
+        if is_teias_counter(cols[1]):
+            return fallback_date, second, parse_frequency(cols[2])
+    if second >= 0 and len(cols) == 4 and normalize_date(cols[3]) and is_teias_counter(cols[1]):
+        return normalize_date(cols[3]), second, parse_frequency(cols[2])
+    return None
+
+
+def teias_header_schema(cols: list[str]) -> tuple[int, int, int | None] | None:
+    names = [c.strip().casefold().replace("ı", "i") for c in cols]
+    freq = [i for i, c in enumerate(names) if "frekans" in c or "frequency" in c]
+    clock = [i for i, c in enumerate(names) if any(x in c for x in ("saat", "zaman", "time"))]
+    dates = [i for i, c in enumerate(names) if "tarih" in c or "date" in c]
+    if len(freq) != 1 or len(clock) != 1 or len(dates) > 1:
+        raise ValueError("Unknown TEIAS header schema")
+    return clock[0], freq[0], dates[0] if dates else None
 
 
 def parse_teias_csv(
@@ -414,15 +428,16 @@ def parse_teias_csv(
     duplicate_samples = 0
     lines = [line for line in text.splitlines() if line.strip()]
 
-    if lines and any(name in lines[0].lower() for name in ("frekans", "frequency")):
-        lines = lines[1:]
+    schema = None
+    if lines and any(name in lines[0].casefold() for name in ("frekans", "frequency")):
+        schema = teias_header_schema(split_csv_line(lines.pop(0)))
 
     for raw_line in lines:
         parsed_rows += 1
         if raw_line.lstrip().startswith("<"):
             invalid_rows += 1
             continue
-        row = parse_teias_row(split_csv_line(raw_line), fallback_date=fallback_date)
+        row = parse_teias_row(split_csv_line(raw_line), fallback_date=fallback_date, schema=schema)
         if not row:
             invalid_rows += 1
             continue
@@ -534,6 +549,9 @@ def build_source_index(data_root: str | Path, source: str, year: int | None = No
         }
         if meta.get("sourceMethod"):
             day_record["sourceMethod"] = meta["sourceMethod"]
+        if source == "netztransparenz":
+            # Manual imports do not apply forward fill.
+            day_record["forwardFilledSeconds"] = meta.get("forwardFilledSeconds", 0)
         if (source == "teias" and meta.get("minimumHz") is not None
                 and meta["minimumHz"] <= 49 and meta["maximumHz"] >= 51):
             with (root / files["frequency"]).open("rb") as binary:

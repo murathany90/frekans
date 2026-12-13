@@ -102,3 +102,20 @@ def test_teias_parser_accepts_tab_delimited_frequency_without_date_column():
     assert package.meta["validSamples"] == 3
     assert package.minimum_hz == 49.982
     assert package.maximum_hz == 49.985
+
+
+def test_teias_header_selects_named_frequency_and_local_date_time():
+    data = 'Tarih;Saat;Sayaç;Sistem Frekansı\n08.12.2026;00:00:00;49;50,123\n'.encode()
+    package = parse_teias_csv(data, source_url='local')
+    assert package.local_date == '2026-12-08'
+    assert package.minimum_hz == 50.123
+
+
+def test_teias_rejects_unknown_schema_instead_of_guessing_hz():
+    import pytest
+    with pytest.raises(ValueError, match='No TEIAS'):
+        parse_teias_csv(b'foo;00:00:00;49;50,123', source_url='local', fallback_date='2026-12-08')
+    with pytest.raises(ValueError, match='Unknown TEIAS header'):
+        parse_teias_csv(b'foo;frequency;other\n00:00:00;50;49', source_url='local', fallback_date='2026-12-08')
+    with pytest.raises(ValueError, match='No TEIAS'):
+        parse_teias_csv(b'00:00:00;49,8;50,123', source_url='local', fallback_date='2026-12-08')

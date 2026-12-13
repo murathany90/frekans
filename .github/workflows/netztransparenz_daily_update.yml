@@ -58,7 +58,7 @@ jobs:
 
       - name: Verify secret names and environment
         id: secrets
-        if: github.event.inputs.source != 'zip' && github.event.inputs.dry_run != 'true'
+        if: github.event.inputs.source == 'api' && github.event.inputs.dry_run != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           NETZTRANSPARENZ_CLIENT_ID: ${{ secrets.NETZTRANSPARENZ_CLIENT_ID }}
@@ -85,7 +85,7 @@ jobs:
 
       - name: OAuth token check
         id: oauth
-        if: github.event.inputs.source != 'zip' && github.event.inputs.dry_run != 'true'
+        if: github.event.inputs.source == 'api' && github.event.inputs.dry_run != 'true'
         env:
           NETZTRANSPARENZ_CLIENT_ID: ${{ secrets.NETZTRANSPARENZ_CLIENT_ID }}
           NETZTRANSPARENZ_CLIENT_SECRET: ${{ secrets.NETZTRANSPARENZ_CLIENT_SECRET }}
@@ -100,20 +100,40 @@ jobs:
           DATE_TO: ${{ github.event.inputs.date_to }}
           SOURCE_INPUT: ${{ github.event.inputs.source }}
           DRY_RUN: ${{ github.event.inputs.dry_run }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           set -euo pipefail
           args=()
           if [ -n "$DATE_FROM" ]; then args+=(--from "$DATE_FROM"); fi
           if [ -n "$DATE_TO" ]; then args+=(--to "$DATE_TO"); fi
           if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
-          python scripts/fetch_netztransparenz.py "${args[@]}" --source "${SOURCE_INPUT:-auto}" --refresh
+          # Weekly and manual runs check revisions. Other runs read the official
+          # inventory and fetch only ZIPs that cover missing published dates.
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] || { [ "$(date -u +%u)" = "7" ] && [ "$(date -u +%H)" -lt 12 ]; }; then
+            args+=(--refresh)
+          else
+            args+=(--check-inventory)
+          fi
+          python scripts/fetch_netztransparenz.py "${args[@]}" --source "${SOURCE_INPUT:-auto}"
+          if [ -n "$(git status --porcelain -- data ':!data/status.json')" ]; then
+            echo "archive_changed=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Validate data
         id: validate
+        if: steps.fetch.outputs.archive_changed == 'true'
         run: python scripts/validate_frequency.py
+
+      - name: Build site
+        id: build
+        if: steps.fetch.outputs.archive_changed == 'true'
+        run: python scripts/build_site.py
 
       - name: Run tests
         id: tests
+        if: steps.fetch.outputs.archive_changed == 'true'
+        env:
+          GRIDFREQ_TEST_DIST_READY: "1"
         run: |
           python -m pytest tests
           node tests/frontend_static_smoke.mjs
@@ -128,10 +148,6 @@ jobs:
           node tests/netztransparenz_workflow_static.mjs
           node tests/synthetic_signal_analysis.mjs
           node tests/spectral_methods.mjs
-
-      - name: Build site
-        id: build
-        run: python scripts/build_site.py
 
       - name: Secret scan
         id: secret_scan
