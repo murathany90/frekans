@@ -8,36 +8,8 @@ on:
       - "LICENSE"
       - "assets/**"
       - "site.webmanifest"
-      - "tests/frontend_smoke_playwright.mjs"
-      - "tests/frontend_germany_only_daily_playwright.mjs"
-      - "tests/frontend_prompt2_static.mjs"
-      - "tests/frontend_prompt3_static.mjs"
-      - "tests/frontend_prompt4_static.mjs"
-      - "tests/frontend_prompt5_static.mjs"
-      - "tests/frontend_prompt5_playwright.mjs"
-      - "tests/frontend_prompt6_static.mjs"
-      - "tests/frontend_analysis_simplification_static.mjs"
-      - "tests/frontend_analysis_simplification_playwright.mjs"
-      - "tests/frontend_hash_routing_static.mjs"
-      - "tests/frontend_brand_static.mjs"
-      - "tests/frontend_public_sharing_static.mjs"
-      - "tests/frontend_source_labels_static.mjs"
-      - "tests/frontend_regions_static.mjs"
-      - "tests/frontend_live_frequency_static.mjs"
-      - "tests/frontend_basic_stats_static.mjs"
-      - "tests/frequency_regions_time_deviation.mjs"
-      - "tests/frontend_data_sources_modal_static.mjs"
-      - "tests/frontend_hash_routing_playwright.mjs"
-      - "tests/frontend_regions_playwright.mjs"
-      - "tests/frontend_live_frequency_playwright.mjs"
-      - "tests/frontend_basic_stats_playwright.mjs"
-      - "tests/frontend_chart_state_tooltips_playwright.mjs"
-      - "tests/frontend_daily_mobile_compact_playwright.mjs"
-      - "tests/frontend_prompt6_playwright.mjs"
-      - "tests/frontend_data_sources_modal_playwright.mjs"
-      - "tests/frontend_initial_load_playwright.mjs"
-      - "tests/readme_documentation_static.mjs"
-      - "tests/spectral_methods.mjs"
+      - "tests/**"
+      - "scripts/**"
       - ".github/workflows/frontend_tests.yml"
   pull_request:
     paths:
@@ -46,43 +18,15 @@ on:
       - "LICENSE"
       - "assets/**"
       - "site.webmanifest"
-      - "tests/frontend_smoke_playwright.mjs"
-      - "tests/frontend_germany_only_daily_playwright.mjs"
-      - "tests/frontend_prompt2_static.mjs"
-      - "tests/frontend_prompt3_static.mjs"
-      - "tests/frontend_prompt4_static.mjs"
-      - "tests/frontend_prompt5_static.mjs"
-      - "tests/frontend_prompt5_playwright.mjs"
-      - "tests/frontend_prompt6_static.mjs"
-      - "tests/frontend_analysis_simplification_static.mjs"
-      - "tests/frontend_analysis_simplification_playwright.mjs"
-      - "tests/frontend_hash_routing_static.mjs"
-      - "tests/frontend_brand_static.mjs"
-      - "tests/frontend_public_sharing_static.mjs"
-      - "tests/frontend_source_labels_static.mjs"
-      - "tests/frontend_regions_static.mjs"
-      - "tests/frontend_live_frequency_static.mjs"
-      - "tests/frontend_basic_stats_static.mjs"
-      - "tests/frequency_regions_time_deviation.mjs"
-      - "tests/frontend_data_sources_modal_static.mjs"
-      - "tests/frontend_hash_routing_playwright.mjs"
-      - "tests/frontend_regions_playwright.mjs"
-      - "tests/frontend_live_frequency_playwright.mjs"
-      - "tests/frontend_basic_stats_playwright.mjs"
-      - "tests/frontend_chart_state_tooltips_playwright.mjs"
-      - "tests/frontend_daily_mobile_compact_playwright.mjs"
-      - "tests/frontend_prompt6_playwright.mjs"
-      - "tests/frontend_data_sources_modal_playwright.mjs"
-      - "tests/frontend_initial_load_playwright.mjs"
-      - "tests/readme_documentation_static.mjs"
-      - "tests/spectral_methods.mjs"
+      - "tests/**"
+      - "scripts/**"
       - ".github/workflows/frontend_tests.yml"
   workflow_dispatch:
 
 jobs:
   frontend:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
 
@@ -93,6 +37,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Install build and reference dependencies
+        run: python -m pip install -r scripts/requirements.txt numpy scipy
+
+      - name: Run Python and numerical reference checks
+        run: python -m pytest tests -q
 
       - name: Install Playwright
         run: npm install --no-save playwright
@@ -121,6 +71,22 @@ jobs:
           node tests/readme_documentation_static.mjs
           node tests/synthetic_signal_analysis.mjs
           node tests/spectral_methods.mjs
+          node tests/workflow_static_smoke.mjs
+          node tests/spectral_quality_core.mjs
+          node tests/scientific_edge_cases.mjs
+          node tests/rocof_quality_core.mjs
+          node tests/oscillation_candidates_core.mjs
+          node tests/netztransparenz_workflow_static.mjs
+          node tests/frontend_spectral_static.mjs
+          node tests/frontend_rocof_static.mjs
+          node tests/frontend_oscillation_static.mjs
+          node tests/frontend_netztransparenz_status_static.mjs
+          node tests/frontend_data_coverage_static.mjs
+          node tests/frontend_daily_trend_static.mjs
+          node tests/frontend_band_violation_static.mjs
+          node tests/data_quality_core.mjs
+          node tests/daily_frequency_trend_core.mjs
+          node tests/analysis_worker_typed.mjs
 
       - name: Start local HTTP server
         run: |
@@ -156,6 +122,13 @@ jobs:
           node tests/frontend_basic_stats_playwright.mjs
           node tests/frontend_chart_state_tooltips_playwright.mjs
           node tests/frontend_daily_mobile_compact_playwright.mjs
+          node tests/frontend_ui_accessibility_playwright.mjs
+          node tests/frontend_spectral_playwright.mjs
+          node tests/frontend_scientific_integration_playwright.mjs
+          node tests/frontend_rocof_playwright.mjs
+          node tests/frontend_oscillation_playwright.mjs
+          node tests/frontend_daily_trend_playwright.mjs
+          node tests/frontend_band_violation_playwright.mjs
 
       - name: Upload Playwright artifacts
         if: always()

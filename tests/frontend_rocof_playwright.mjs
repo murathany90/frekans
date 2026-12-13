@@ -112,7 +112,7 @@ try {
         .filter(series => /R\+|R-|R−/.test(series.name || ""))
         .flatMap(series => series.markArea?.data?.map(item => item?.[0]?.name).filter(Boolean) || []),
       resetHidden: document.querySelector("#qualityZoomResetBtn").hidden,
-      reportPreview: document.querySelector("#reportPreview")?.textContent || ""
+      reportPreview: document.querySelector("#analysisReportPreview")?.textContent || ""
     };
   }, { tr: buildSeries(), de: buildSeries(0.0002) });
 
@@ -171,7 +171,7 @@ try {
     }
     const json = JSON.parse(captured.find(item => item.filename === "analysis-result.json")?.content || "{}");
     return {
-      preview: document.querySelector("#reportPreview")?.textContent || "",
+      preview: document.querySelector("#analysisReportPreview")?.textContent || "",
       downloads: captured.map(item => item.filename),
       csv: captured.find(item => item.filename === "analysis-events.csv")?.content || "",
       workerThreshold: workerAnalysisParameters("rocof").thresholdHzPerSecond,
@@ -234,7 +234,7 @@ try {
         const visibleText = [
           document.querySelector("#analysisLab")?.innerText || "",
           document.querySelector("#rocofResultNotice")?.innerText || "",
-          document.querySelector("#reportPreview")?.innerText || ""
+          document.querySelector("#analysisReportPreview")?.innerText || ""
         ].join("\n");
         const visibleTextLower = visibleText.toLocaleLowerCase(language === "tr" ? "tr-TR" : "en-US");
         outcomes.push({
@@ -376,7 +376,7 @@ try {
             cards: document.querySelectorAll("#analysisResultCards .analysis-result-card").length,
             rows: document.querySelectorAll("#analysisEventsBody tr.event-row").length,
             heatmap: chart.series.some(item => item.type === "heatmap" && /RoCoF/.test(item.name || "")),
-            reportOk: /RoCoF/.test(document.querySelector("#reportPreview")?.textContent || "")
+            reportOk: /RoCoF/.test(document.querySelector("#analysisReportPreview")?.textContent || "")
           });
         }
       }

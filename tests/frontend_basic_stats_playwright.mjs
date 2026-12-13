@@ -109,7 +109,15 @@ try {
       de: series,
       overall: { pairedCount: 3600 }
     };
+    const defaults = computeStatsAnalysisResult("stats", "tr", current, ["2026-01-01"]);
+    if (defaults.stats.max !== 52 || defaults.stats.count !== 3575 || defaults.stats.zenithRecoverySeconds !== 1) {
+      throw new Error("A real 52 Hz excursion must survive the default bounds and recover after one second.");
+    }
+    // The narrower, user-selected screening interval still excludes this point.
+    const validMax = state.settings.validMax;
+    state.settings.validMax = 51;
     const result = computeStatsAnalysisResult("stats", "tr", current, ["2026-01-01"]);
+    state.settings.validMax = validMax;
     state.analysis.lastResult = result;
     renderAnalysisResult(result);
     const chart = window.echarts.getInstanceByDom(document.querySelector("#analysisMainChart"));

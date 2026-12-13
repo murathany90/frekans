@@ -12,7 +12,7 @@ if __package__ in (None, ""):
 
 from scripts.normalize_frequency import build_manifest
 from scripts.build_reports_pdf import generate_reports_pdfs
-from scripts.validate_frequency import validate_data_root, write_storage_report
+from scripts.validate_frequency import validate_data_root
 
 CUSTOM_DOMAIN = "gridfreq.com"
 REQUIRED_DOMAIN_FILES = ("CNAME", "robots.txt", "sitemap.xml", "site.webmanifest")
@@ -97,15 +97,15 @@ def build_site(data_root: Path = Path("data"), dist_root: Path = Path("dist"), r
         shutil.copy2("index.html", dist_root / "source-index.html")
     copy_domain_files(dist_root, require_domain_files=bool(require_domain_files))
     copy_tree(Path("assets"), dist_root / "assets")
-    # Minimal build/test workspaces do not include the publication package.  The
-    # real Pages build does, and generation remains strict there (12 PDFs).
-    if REPORTS_PACKAGE.is_dir():
-        generate_reports_pdfs(REPORTS_PACKAGE)
     copy_reports_package(dist_root)
-    build_manifest(data_root)
-    copy_tree(data_root, dist_root / "data")
-    validation = validate_data_root(data_root)
-    write_storage_report(validation)
+    # Generate only in the staging tree. A preview must never rewrite tracked
+    # PDFs, publication manifests or indexes in the source checkout.
+    if REPORTS_PACKAGE.is_dir():
+        generate_reports_pdfs(dist_root / REPORTS_PACKAGE)
+    published_data = dist_root / "data"
+    copy_tree(data_root, published_data)
+    build_manifest(published_data)
+    validation = validate_data_root(published_data)
     total_bytes = sum(path.stat().st_size for path in dist_root.rglob("*") if path.is_file())
     return {"dist": str(dist_root), "bytes": total_bytes, "dataIssues": validation["issues"]}
 

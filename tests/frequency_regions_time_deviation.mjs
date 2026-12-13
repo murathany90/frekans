@@ -1,5 +1,29 @@
 import { strict as assert } from "node:assert";
-import { calculateElectricalTimeDeviation, formatSignedSeconds } from "../assets/frequency-regions.mjs";
+import { calculateElectricalTimeDeviation, formatSignedSeconds, daySeconds, periodDates,
+  maskOrdinalArtifact, summarizeDeviationDays } from "../assets/frequency-regions.mjs";
+
+assert.equal(daySeconds("2027-03-28", "netztransparenz"), 82800);
+assert.equal(daySeconds("2027-10-31", "netztransparenz"), 90000);
+assert.equal(daySeconds("2027-03-28", "teias"), 86400);
+assert.equal(periodDates("2028-02-29", "latest-month").length, 29);
+assert.equal(calculateElectricalTimeDeviation(new Float32Array(61).fill(NaN)).hasLargeGap, true);
+const sparse = summarizeDeviationDays([
+  { date: "2027-01-01", expectedSamples: 86400 },
+  { date: "2027-01-02", expectedSamples: 86400, validSamples: 43200, averageHz: 50.01 }
+]);
+assert.equal(sparse.coverageRatio, 0.25);
+assert.ok(Math.abs(sparse.seconds - 8.64) < 1e-10);
+assert.equal(sparse.rows[0].seconds, null);
+assert.equal(summarizeDeviationDays([{ expectedSamples: 90000 }]).seconds, null);
+const legacy = new Float32Array(80).fill(NaN);
+legacy.set([49, 50, 51], 48);
+assert.equal(maskOrdinalArtifact(legacy), 45);
+assert.ok(legacy.every(Number.isNaN));
+legacy.set([49, 50, 51, 52], 48);
+assert.equal(maskOrdinalArtifact(legacy), null);
+assert.equal(legacy[48], 49);
+assert.equal(summarizeDeviationDays([{expectedSamples: 10, averageHz: 50, validSamples: 10,
+  legacyOrdinalStart: 45}]).validSamples, 7);
 
 {
   const result = calculateElectricalTimeDeviation([49.99, 50.01, 50.00], {

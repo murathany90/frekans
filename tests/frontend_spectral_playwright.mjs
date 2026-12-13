@@ -142,7 +142,7 @@ try {
           document.querySelector("#spectralDetailSummary")?.innerText || "",
           document.querySelector("#analysisEventsHead")?.innerText || "",
           document.querySelector("#analysisEventsBody")?.innerText || "",
-          document.querySelector("#reportPreview")?.innerText || ""
+          document.querySelector("#analysisReportPreview")?.innerText || ""
         ].join("\n");
         const spectralDetailText = document.querySelector("#spectralDetailSummary")?.innerText || "";
         const resultCards = [...document.querySelectorAll("#analysisResultCards .analysis-result-card")]

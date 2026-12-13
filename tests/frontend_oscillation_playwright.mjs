@@ -120,7 +120,7 @@ try {
         document.querySelector("#analysisResultCards")?.innerText || "",
         document.querySelector("#analysisEventsHead")?.innerText || "",
         document.querySelector("#analysisEventsBody")?.innerText || "",
-        document.querySelector("#reportPreview")?.innerText || ""
+        document.querySelector("#analysisReportPreview")?.innerText || ""
       ].join("\n");
       const forbidden = language === "tr"
         ? ["Oscillation Candidate", "Classification", "Confidence score"]

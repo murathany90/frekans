@@ -148,7 +148,7 @@ try {
     }
     const csv = captured.find(item => item.filename === "analysis-events.csv")?.content || "";
     return {
-      preview: document.querySelector("#reportPreview")?.textContent || "",
+      preview: document.querySelector("#analysisReportPreview")?.textContent || "",
       downloads: captured.map(item => ({ filename: item.filename, type: item.type, hasBandText: /Bant|Band|Aİ|Üİ|LBV|UBV/.test(item.content) })),
       csv
     };
@@ -314,7 +314,7 @@ try {
             cards: document.querySelectorAll("#analysisResultCards .analysis-result-card").length,
             rows: document.querySelectorAll("#analysisEventsBody tr.event-row").length,
             heatmap,
-            reportOk: /Toplam ihlal süresi|Total violation duration/.test(document.querySelector("#reportPreview")?.textContent || "")
+            reportOk: /Toplam ihlal süresi|Total violation duration/.test(document.querySelector("#analysisReportPreview")?.textContent || "")
           });
         }
       }

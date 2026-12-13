@@ -49,9 +49,9 @@
       --navy: #0d2f4f;
       --blue: #176b9c;
       --cyan: #1b98b5;
-      --teal: #178276;
+      --teal: #107568;
       --ink: #17212b;
-      --muted: #617181;
+      --muted: #506476;
       --line: #d8e2ea;
       --panel: #ffffff;
       --bg: #f3f7fa;
@@ -62,7 +62,7 @@
       --red: #c83c3c;
       --amber: #b37400;
       --green: #19714d;
-      --shadow: 0 6px 20px rgba(13, 47, 79, 0.08);
+      --shadow: 0 3px 12px rgba(13, 47, 79, 0.055);
       --radius: 14px;
     }
 
@@ -81,7 +81,7 @@
     button, input, select { font: inherit; }
 
     .app-header {
-      background: linear-gradient(120deg, var(--navy), #164f78 65%, var(--cyan));
+      background: linear-gradient(120deg, var(--navy), #164f78 65%, #106a7f);
       color: #fff;
       padding: 8px clamp(12px, 3vw, 34px);
       box-shadow: var(--shadow);
@@ -158,8 +158,9 @@
 
     .tabs {
       display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      background: rgba(255,255,255,.12);
+      grid-template-columns: 1.65fr 1.35fr repeat(4, 1fr);
+      min-width: 0;
+      background: rgba(8,32,54,.24);
       border: 1px solid rgba(255,255,255,.2);
       border-radius: 10px;
       padding: 3px;
@@ -171,8 +172,12 @@
     .tab-button {
       border: 0;
       background: transparent;
-      color: rgba(255,255,255,.75);
-      padding: 7px 8px;
+      color: #f3f9fc;
+      min-width: 0;
+      min-height: 38px;
+      line-height: 1.2;
+      padding: 6px;
+      overflow-wrap: anywhere;
       border-radius: 7px;
       cursor: pointer;
       font-weight: 700;
@@ -182,10 +187,10 @@
     }
 
     .tab-button:hover { background: rgba(255,255,255,.15); color: #fff; }
-    .tab-button.active { background: rgba(255,255,255,.92); color: var(--navy); }
-
-    .tab-button:hover { background: var(--soft-blue); color: var(--navy); }
-    .tab-button.active { background: var(--navy); color: #fff; }
+    .tab-button.active { background: #fff; color: var(--navy); }
+    .app-header :focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+    .header-actions .btn { min-height: 40px; padding: 6px 12px; font-size: .86rem; }
+    .header-actions .btn:hover { background: rgba(255,255,255,.2); }
 
     .cal-toggle-btn {
       width: 100%; min-height: 39px;
@@ -287,23 +292,30 @@
 
     .section-title h2,
     .section-title h3 { margin: 0; color: var(--navy); }
-    .section-title p { margin: 4px 0 0; color: var(--muted); max-width: 920px; }
+    .section-title h2 { font-size: clamp(1.15rem, 1.65vw, 1.38rem); }
+    .section-title h3 { font-size: 1.06rem; }
+    .section-title p { margin: 4px 0 0; color: var(--muted); max-width: 920px; font-size: .91rem; }
+    .section-title > div { min-width: 0; }
+    .kpi, .coverage-item, .analysis-result-card, .regions-summary-item, .live-frequency-kpi {
+      font-variant-numeric: tabular-nums;
+    }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 
     .drop-zone {
-      min-height: 180px;
+      min-height: 112px;
       border: 2px dashed #a9c2d3;
       border-radius: 13px;
       background: linear-gradient(180deg, #fbfdff, #f2f8fc);
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
+      padding: 15px;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      column-gap: 14px;
+      align-content: center;
+      text-align: left;
+      overflow-wrap: anywhere;
       cursor: pointer;
       transition: .18s ease;
     }
@@ -323,13 +335,18 @@
       place-items: center;
       background: var(--soft-blue);
       color: var(--blue);
-      font-size: 1.4rem;
-      margin-bottom: 10px;
+      grid-row: span 2;
+      align-self: center;
+      font-weight: 700;
+      font-size: 1rem;
     }
 
     .drop-zone strong { color: var(--navy); }
     .drop-zone small { color: var(--muted); margin-top: 6px; }
-    .hidden-input { display: none; }
+    .drop-zone:has(+ input:focus-visible) { outline: 3px solid var(--blue); outline-offset: 2px; }
+    #tab-settings .card { box-shadow: none; }
+    #tab-settings .section-title { align-items: center; }
+    #tab-settings .card h3 { font-size: .95rem; }
 
     .btn {
       border: 1px solid transparent;
@@ -473,8 +490,13 @@
       margin-top: 12px;
     }
 
+    .regions-tags { margin: 0 0 8px; }
+    .regions-panel-card { display: flex; flex-direction: column; justify-content: center; }
+    .regions-panel-card p { font-size: .93rem; }
     .regions-actions .btn {
-      flex: 1 1 140px;
+      flex: 1 1 135px;
+      font-size: .88rem;
+      padding-inline: 8px;
     }
 
     .regions-periods .btn {
@@ -498,6 +520,11 @@
       margin-top: 12px;
     }
 
+    @media (min-width: 1100px) {
+      .regions-map-host svg[data-map-layout="continental-europe-focus"] { max-height: 360px; }
+      .regions-tech-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .regions-control-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
     .regions-summary-item,
     .regions-tech-item,
     .regions-control-item {
@@ -580,7 +607,7 @@
 
     .auto-data-grid {
       display: grid;
-      grid-template-columns: minmax(240px, 1.25fr) repeat(2, minmax(170px, .75fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
       align-items: stretch;
     }
@@ -723,9 +750,34 @@
 
     .control-bar {
       display: grid;
-      grid-template-columns: repeat(6, minmax(130px, 1fr));
-      gap: 10px;
-      align-items: end;
+      grid-template-columns: minmax(225px, 1.6fr) repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      align-items: center;
+    }
+    .control-bar .btn, .control-bar .cal-toggle-btn {
+      min-height: 42px;
+      padding: 7px 8px;
+      font-size: .9rem;
+    }
+    #tab-chart .date-picker-shell { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px; }
+    #tab-chart .panel.no-print { padding-block: 10px; }
+    #coverageSummary { margin: 8px 0; }
+    #filterToggleBtn[aria-expanded="true"] { background: var(--navy); color: #fff; }
+    .cal-dropdown, .filter-dropdown {
+      top: 100%;
+      max-width: calc(100vw - 48px);
+      max-height: min(72dvh, 520px);
+      overflow-y: auto;
+    }
+    .cal-dropdown { left: 0; }
+    .calendar-nav button { min-height: 34px; min-width: 34px; }
+    button.cal-day { border: 0; min-width: 0; }
+    button.cal-day:focus-visible { outline: 2px solid var(--navy); outline-offset: -2px; }
+    .cal-day.no-data { color: #5a6e7c; }
+    @media (min-width: 821px) and (max-width: 1080px) {
+      #tab-chart .date-picker-shell { display: flex; }
+      #tab-chart .date-picker-shell > label { position: absolute; clip-path: inset(50%); }
+      #tab-chart .date-picker-shell > div:first-of-type { width: 100%; }
     }
 
     .info-button {
@@ -829,6 +881,7 @@
       transition: opacity .18s;
       z-index: 10;
     }
+    .chart-wrapper:focus-within .chart-toolbar,
     .chart-wrapper:hover .chart-toolbar,
     .chart-wrapper:fullscreen .chart-toolbar {
       opacity: 1;
@@ -882,11 +935,12 @@
       border-color: rgba(23,107,156,.42);
     }
     .chart-toolbar button:focus-visible,
-    .btn:focus-visible,
+    button:focus-visible,
+    a:focus-visible,
     select:focus-visible,
     input:focus-visible,
     summary:focus-visible {
-      outline: 3px solid rgba(23,107,156,.35);
+      outline: 2px solid var(--blue);
       outline-offset: 2px;
     }
     .chart-toolbar button.loading { opacity: .68; pointer-events: none; }
@@ -1046,6 +1100,11 @@
     .hour-tooltip-active {
       outline: 2px solid rgba(34, 211, 238, .65) !important;
       outline-offset: -2px;
+    }
+    .hour-matrix td.metric-name {
+      display: table-cell;
+      white-space: normal;
+      overflow-wrap: anywhere;
     }
     .metric-name {
       position: relative;
@@ -1546,14 +1605,38 @@
       background: #fbfdfe;
       padding: 0 10px 8px;
     }
+    details.advanced-panel:not([open]) { padding-bottom: 0; }
     details.advanced-panel summary {
       cursor: pointer;
-      font-weight: 900;
+      font-size: .92rem;
+      font-weight: 700;
       color: var(--navy);
-      min-height: 32px;
+      min-height: 40px;
       display: flex;
       align-items: center;
+      gap: 10px;
     }
+    details.advanced-panel summary::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      transform: rotate(-45deg);
+    }
+    details.advanced-panel[open] summary::before { transform: rotate(45deg); }
+    #analysisEmptyState {
+      margin: 0;
+      padding: 20px 14px;
+      border: 1px dashed #b7cddb;
+      border-radius: 9px;
+      background: #f6fafd;
+      color: var(--muted);
+      font-size: .92rem;
+      line-height: 1.55;
+    }
+    #analysisResultCards:empty { display: none; }
+    #oscChartWrapper[hidden], #oscCountTag[hidden] { display: none; }
     .coverage-summary,
     .source-health-summary {
       display: grid;
@@ -2157,7 +2240,8 @@
     }
 
     @media (max-width: 1200px) {
-      .control-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .brand { min-width: 0; }
+      .brand p { display: none; }
       .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .oscillation-controls { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .analysis-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -2165,11 +2249,19 @@
       .settings-grid { grid-template-columns: 1fr 1fr; }
     }
 
+    @media (max-width: 940px) {
+      .header-row { gap: 6px; }
+      .brand-logo { width: 32px; height: 32px; }
+      .brand h1 { font-size: 1.18rem; }
+      .header-actions .btn { min-height: 34px; }
+      .tabs { order: 1; flex-basis: 100%; max-width: none; }
+      .tab-button { font-size: .82rem; min-height: 40px; }
+    }
+    @media (max-width: 700px) {
+      .tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .tab-button { padding: 4px 3px; font-size: .8rem; }
+    }
     @media (max-width: 820px) {
-      .brand { min-width: 0; }
-      .brand-logo { width: 34px; height: 34px; }
-      .brand p { display: none; }
-      .tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; }
       .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
       .auto-data-grid { grid-template-columns: 1fr; }
       .source-health-summary,
@@ -2180,7 +2272,7 @@
       .hour-matrix th, .hour-matrix td { font-size: .75rem; padding: 6px 4px; }
       .desktop-hour-view { display: none; }
       .mobile-hour-view { display: block; }
-      .control-bar { grid-template-columns: 1fr 1fr; }
+      #filterToggleBtn .full-label { display: none; }
       .kpi-grid { grid-template-columns: 1fr 1fr; }
       .oscillation-controls { grid-template-columns: 1fr 1fr; }
       .analysis-controls,
@@ -2225,7 +2317,22 @@
       }
       #tab-chart .control-bar .date-picker-shell {
         grid-column: 1 / -1;
+        display: flex;
+        align-items: stretch;
+        gap: 4px;
       }
+      .analysis-action-field > label { display: none; }
+      .analysis-filter-bar .button-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px; }
+      .analysis-filter-bar .field select { font-size: .9rem; text-overflow: ellipsis; }
+      .analysis-controls.compact .field [type="date"], .analysis-controls.compact .field select {
+        min-width: 0;
+        max-width: 100%;
+      }
+      .analysis-filter-bar .copy-date-btn { min-height: 24px; }
+      .analysis-filter-bar .analysis-date-label-row { height: 24px; }
+      .analysis-filter-bar .cal-toggle-btn,
+      .analysis-filter-bar .field select,
+      .analysis-action-field .btn { min-height: 44px; }
       #tab-chart .control-bar .date-picker-shell > div[style*="display:flex"] {
         gap: 6px !important;
       }
@@ -2310,7 +2417,7 @@
       .quarter-hour { min-width: 0; }
       .chart { height: 360px; }
       .chart-wrapper {
-        padding-top: 52px;
+        padding-top: 0;
         max-width: 100%;
         min-width: 0;
         overflow-x: hidden;
@@ -2331,11 +2438,14 @@
         overflow-wrap: anywhere;
       }
       .chart-toolbar {
-        left: 8px;
-        right: 8px;
+        position: static;
         justify-content: flex-end;
         opacity: 1;
+        margin: 0 0 6px;
       }
+      .chart-wrapper:not(:fullscreen) { display: flex; flex-direction: column; }
+      .chart-wrapper .chart-toolbar { order: -1; }
+      .chart-wrapper:fullscreen .chart-toolbar { position: absolute; }
       .chart-toolbar .quality-zoom-reset-btn {
         width: 40px;
         min-width: 40px;
@@ -2352,6 +2462,8 @@
         overflow-x: auto;
       }
       .chart-layer-controls .chart-layer-toggle {
+        font-size: .78rem;
+        padding-inline: 8px;
         min-height: 40px;
         height: 40px;
       }
@@ -2382,7 +2494,8 @@
       .regions-map-toolbar { align-items: stretch; }
       .regions-map-toolbar select { width: 100%; }
       .regions-summary-grid,
-      .regions-tech-grid,
+      .regions-tech-grid { gap: 6px; }
+      .regions-summary-item, .regions-tech-item { padding: 8px; overflow-wrap: anywhere; }
       .regions-control-grid { grid-template-columns: 1fr; gap: 8px; }
       .regions-actions .btn { flex-basis: calc(50% - 8px); min-width: 0; }
       body { overflow-x: hidden; }
@@ -2394,8 +2507,13 @@
       .data-sources-header h2 { font-size: 1.04rem; }
       .data-sources-header p { font-size: .8rem; }
       .quarter-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      .tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .tab-button { padding: 6px 4px; font-size: .72rem; }
+      .app-header { padding: 6px 10px; }
+      main { margin-top: 10px; }
+      #tab-settings .btn { padding: 7px; font-size: .82rem; }
+      #tab-settings .grid-2 { gap: 8px; }
+      #tab-settings .card { padding: 10px; }
+      .drop-zone { padding: 10px; column-gap: 8px; font-size: .9rem; }
+      .drop-icon { width: 34px; height: 34px; font-size: .86rem; }
       .regions-map-card,
       .regions-panel-card,
       .regions-info-card { padding: 10px; }
@@ -2404,6 +2522,17 @@
       .regions-periods .btn { flex: 1 1 calc(50% - 7px); min-width: 0; }
     }
 
+    @media (max-width: 359px) {
+      #freqChartWrapper .chart-toolbar,
+      #freqChartWrapper .chart-layer-controls { gap: 2px; }
+      #freqChartWrapper .chart-layer-toggle { padding-inline: 4px; }
+      #freqChartWrapper .chart-toolbar > button { width: 38px; min-width: 38px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0s !important; }
+    }
     @media (prefers-reduced-motion: no-preference) {
       .data-sources-modal:not(.hidden) .data-sources-dialog {
         animation: modalIn .14s ease-out both;
@@ -2414,6 +2543,11 @@
       }
     }
 
+    #analysisExport { margin-top: 12px; min-width: 0; }
+    #analysisExport summary { cursor: pointer; color: var(--navy); font-weight: 650; }
+    #analysisExport .actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+    #analysisReportPreview { overflow-x: auto; }
+    #analysisReportPreview img { max-width: 100%; }
     @media print {
       body { background: #fff; }
       .app-header, .no-print, #tab-settings { display: none !important; }
@@ -2421,8 +2555,10 @@
       .panel { box-shadow: none; break-inside: avoid; page-break-inside: avoid; }
       .hour-matrix-shell, .hour-matrix { break-inside: avoid; page-break-inside: avoid; }
       .tab-panel { display: none !important; }
-      body.print-report #tab-reports { display: block !important; }
-      body.print-report .tab-panel:not(#tab-reports) { display: none !important; }
+      body.print-report #tab-oscillation { display: block !important; }
+      body.print-report #tab-oscillation > :not(#analysisExport),
+      body.print-report #analysisExport > :not(#analysisReportPreview) { display: none !important; }
+      body.print-report #analysisReportPreview { overflow: visible; }
       .report-preview section,
       .report-preview .print-section,
       .print-chart-snapshot { break-inside: avoid; page-break-inside: avoid; }
@@ -2436,14 +2572,14 @@
 <body>
   <header class="app-header">
     <div class="header-row">
-      <a class="brand" href="https://gridfreq.com/" aria-label="GridFreq ana sayfa">
+      <a class="brand" href="https://gridfreq.com/" aria-label="GridFreq ana sayfa" data-i18n-aria="appHome">
         <img class="brand-logo" src="assets/brand/favicon.svg" alt="" width="38" height="38" aria-hidden="true">
         <div class="brand-copy">
           <h1 data-i18n="appTitle">GridFreq</h1>
           <p data-i18n="appSubtitle">Türkiye ve Kıta Avrupası Şebeke Frekansı Analiz Platformu</p>
         </div>
       </a>
-      <nav class="tabs" aria-label="Uygulama sekmeleri">
+      <nav class="tabs" role="tablist" aria-label="Uygulama sekmeleri" data-i18n-aria="appTabs">
         <button class="tab-button active" data-tab="tab-regions" data-i18n="tabRegions">Frekans Bölgeleri</button>
         <button class="tab-button" data-tab="tab-live-frequency" data-route="#/live-frequency" data-i18n="tabLiveFrequency">Canlı Frekans</button>
         <button class="tab-button" data-tab="tab-chart" data-i18n="tabChart">Günlük</button>
@@ -2452,7 +2588,7 @@
         <button class="tab-button" data-tab="tab-settings" data-i18n="tabSettings">Veri</button>
       </nav>
       <div class="header-actions">
-        <button class="btn btn-light" id="langToggle" type="button" aria-label="Dil seçimi">TR | EN</button>
+        <button class="btn btn-light" id="langToggle" type="button" aria-label="Dil seçimi" data-i18n-aria="switchLanguage">TR | EN</button>
       </div>
     </div>
   </header>
@@ -2472,7 +2608,7 @@
           <div class="regions-map-card">
             <div class="regions-map-toolbar">
               <label for="regionsMobileSelect" data-i18n="regionsSelectLabel">Bölge seçimi</label>
-              <select id="regionsMobileSelect" aria-label="Frekans bölgesi seçimi">
+              <select id="regionsMobileSelect" aria-label="Frekans bölgesi seçimi" data-i18n-aria="regionsSelectLabel">
                 <option value="continental-europe|TR">Türkiye · TEİAŞ</option>
                 <option value="continental-europe|CE">Kıta Avrupası Senkron Bölgesi</option>
               </select>
@@ -2510,13 +2646,22 @@
               <h3 data-i18n="regionsTimeDeviationTitle">Elektriksel zaman sapması</h3>
               <p data-i18n="regionsTimeDeviationDesc">Sapma, ∫(f − 50 Hz) / 50 Hz dt yaklaşımıyla hesaplanır; eksik örnekler gerçek veri gibi doldurulmaz.</p>
             </div>
-            <div class="regions-periods" role="group" aria-label="Zaman sapması dönemi">
+            <div class="regions-periods" role="group" aria-label="Zaman sapması dönemi" data-i18n-aria="deviationPeriod">
               <button class="btn btn-secondary active" type="button" data-region-period="latest-day" data-i18n="regionsPeriodLatest">Son gün</button>
-              <button class="btn btn-secondary" type="button" data-region-period="latest-month" data-i18n="regionsPeriodMonth">Son ay</button>
+              <button class="btn btn-secondary" type="button" data-region-period="latest-month" data-i18n="regionsPeriodMonth">Ay başından beri</button>
               <button class="btn btn-secondary" type="button" data-region-period="custom" data-i18n="regionsPeriodCustom">Özel dönem</button>
             </div>
           </div>
-          <div id="regionsTimeDeviationStatus" class="status-banner muted" style="margin-top:10px" data-i18n="regionsTimeDeviationLoading">Zaman sapması hesaplanıyor.</div>
+          <div id="regionsTimeDeviationStatus" role="status" class="status-banner muted" style="margin-top:10px" data-i18n="regionsTimeDeviationLoading">Zaman sapması hesaplanıyor.</div>
+          <details id="regionsDailyCoverage" hidden>
+            <summary style="cursor:pointer;padding:8px 0" data-i18n="regionsDailySummary">Günlük kapsama ve sapma</summary>
+            <div style="max-height:260px;overflow:auto">
+              <table style="width:100%;font-variant-numeric:tabular-nums">
+                <thead><tr><th scope="col" data-i18n="regionsDateLabel">Tarih</th><th scope="col" data-i18n="regionsValidLabel">Geçerli / beklenen (s)</th><th scope="col" data-i18n="qualityCoverage">Kapsama</th><th scope="col">Δt (s)</th></tr></thead>
+                <tbody id="regionsDailyRows"></tbody>
+              </table>
+            </div>
+          </details>
         </div>
       </div>
 
@@ -2619,30 +2764,33 @@
 
     <!-- SEKME GÜNLÜK FREKANS -->
     <section id="tab-chart" class="tab-panel">
-      <div class="panel no-print" style="padding-bottom:0">
+      <div class="panel no-print">
         <div class="control-bar">
           <div class="field date-picker-shell" data-date-picker="daily" style="position:relative">
-            <label data-i18n="dateSelectLabel">Tarih Seçimi</label>
+            <label for="calToggle" data-i18n="dateSelectLabel">Tarih Seçimi</label>
             <div style="display:flex;gap:4px;align-items:stretch">
-              <button class="btn btn-secondary" id="prevDayBtn" type="button" aria-label="Önceki gün" title="◀" style="min-height:39px;min-width:36px;padding:4px 8px">◀</button>
+              <button class="btn btn-secondary" id="prevDayBtn" type="button" aria-label="Önceki gün" data-i18n-aria="previousDay" style="min-height:39px;min-width:36px;padding:4px 8px">◀</button>
               <button type="button" class="cal-toggle-btn" id="calToggle" style="flex:1;min-width:0">
                 <span id="calToggleText" data-i18n="calToggleText">Tarih seçin</span>
-                <span>▾</span>
+                <span aria-hidden="true">▾</span>
               </button>
-              <button class="btn btn-secondary" id="nextDayBtn" type="button" aria-label="Sonraki gün" title="▶" style="min-height:39px;min-width:36px;padding:4px 8px">▶</button>
+              <button class="btn btn-secondary" id="nextDayBtn" type="button" aria-label="Sonraki gün" data-i18n-aria="nextDay" style="min-height:39px;min-width:36px;padding:4px 8px">▶</button>
             </div>
             <div class="cal-dropdown hidden" id="calDropdown">
               <div class="calendar-nav">
-                <button id="calPrevMonth" type="button">◀</button>
-                <span id="calMonthYear"></span>
-                <button id="calNextMonth" type="button">▶</button>
+                <button id="calPrevMonth" type="button" data-i18n-aria="previousMonth">◀</button>
+                <span id="calMonthYear" aria-live="polite"></span>
+                <button id="calNextMonth" type="button" data-i18n-aria="nextMonth">▶</button>
               </div>
               <div class="calendar-grid" id="calGrid"></div>
             </div>
             <input type="hidden" id="dateSelect" value="" />
           </div>
           <div class="field" style="position:relative">
-            <button class="btn btn-secondary" id="filterToggleBtn" type="button" style="min-height:39px;font-size:1.1rem">⚙</button>
+            <button class="btn btn-secondary" id="filterToggleBtn" type="button" aria-controls="filterDropdown" aria-expanded="false" data-i18n-aria="chartSettings">
+              <span aria-hidden="true">⚙</span>
+              <span class="full-label" data-i18n="chartSettings">Grafik ayarları</span>
+            </button>
             <div class="filter-dropdown hidden" id="filterDropdown">
               <div class="filter-row">
                 <label for="alignmentSelect" data-i18n="alignmentLabel">Zaman eşleştirme</label>
@@ -2677,7 +2825,7 @@
           </button>
         </div>
       </div>
-      <div class="panel" style="padding-top:0">
+      <div class="panel">
         <div class="section-title">
           <div>
             <h2 data-i18n="section24h">24 Saatlik Frekans Karşılaştırması</h2>
@@ -2689,9 +2837,9 @@
         </div>
         <div id="coverageSummary" class="coverage-summary" aria-live="polite"></div>
         <div class="chart-wrapper" id="freqChartWrapper">
-          <div id="frequencyChart" class="chart"></div>
+          <div id="frequencyChart" class="chart" role="img" data-i18n-aria="section24h"></div>
           <div class="chart-toolbar">
-            <div class="chart-layer-controls" role="group" aria-label="Grafik katmanları">
+            <div class="chart-layer-controls" role="group" aria-label="Grafik katmanları" data-i18n-aria="chartLayers">
               <button type="button" class="chart-layer-toggle" data-layer="difference" aria-pressed="false" data-i18n="diffLayerBtn">Fark</button>
               <button type="button" class="chart-layer-toggle" data-layer="minmax" aria-pressed="false" data-i18n="minMaxLayerBtn">Maks/Min</button>
             </div>
@@ -2823,7 +2971,7 @@
             <summary data-i18n="dataSourcesQualityTitle">Veri işleme ve kalite</summary>
             <ul class="data-sources-list">
               <li data-i18n="dataSourcesQualityBullet1">Tarih ve saat damgaları ayrıştırılır, geçersiz zaman kayıtları sayılır.</li>
-              <li data-i18n="dataSourcesQualityBullet2">49–51 Hz dışındaki frekans değerleri geçersiz frekans örneği olarak işaretlenir.</li>
+              <li data-i18n="dataSourcesQualityBullet2">Arşiv 46,7233–53,2767 Hz değerlerini saklar. Analiz sınırları ayarlardan değiştirilebilir.</li>
               <li data-i18n="dataSourcesQualityBullet3">Yinelenen saniye kayıtları sayılır; son değer korunurken kalite puanı etkilenir.</li>
               <li data-i18n="dataSourcesQualityBullet4">Eksik örnek sayısı, beklenen yerel gün uzunluğu ve geçerli örnek sayısından hesaplanır.</li>
               <li data-i18n="dataSourcesQualityBullet5">Günlük .frequency.i16 dosyaları, meta.json, minute.json ve hourly.json özetleri üretilir.</li>
@@ -2865,22 +3013,22 @@
         <div class="analysis-controls analysis-filter-bar">
           <div class="field date-picker-shell analysis-date-field" data-date-picker="analysis" style="position:relative">
             <div class="analysis-date-label-row">
-              <label data-i18n="analysisDateLabel">Tarih</label>
+              <label for="analysisCalToggle" data-i18n="analysisDateLabel">Tarih</label>
               <button id="copyDailyDateBtn" class="copy-date-btn" type="button" data-i18n="copyDailyDateBtn">Günlük tarihten al</button>
             </div>
             <div style="display:flex;gap:4px;align-items:stretch">
-              <button class="btn btn-secondary" id="analysisPrevDayBtn" type="button" aria-label="Önceki gün" title="◀" style="min-height:39px;min-width:36px;padding:4px 8px">◀</button>
+              <button class="btn btn-secondary" id="analysisPrevDayBtn" type="button" aria-label="Önceki gün" data-i18n-aria="previousDay" style="min-height:39px;min-width:36px;padding:4px 8px">◀</button>
               <button type="button" class="cal-toggle-btn" id="analysisCalToggle" style="flex:1;min-width:0">
                 <span id="analysisCalToggleText" data-i18n="calToggleText">Tarih seçin</span>
-                <span>▾</span>
+                <span aria-hidden="true">▾</span>
               </button>
-              <button class="btn btn-secondary" id="analysisNextDayBtn" type="button" aria-label="Sonraki gün" title="▶" style="min-height:39px;min-width:36px;padding:4px 8px">▶</button>
+              <button class="btn btn-secondary" id="analysisNextDayBtn" type="button" aria-label="Sonraki gün" data-i18n-aria="nextDay" style="min-height:39px;min-width:36px;padding:4px 8px">▶</button>
             </div>
             <div class="cal-dropdown hidden" id="analysisCalDropdown">
               <div class="calendar-nav">
-                <button id="analysisCalPrevMonth" type="button">◀</button>
-                <span id="analysisCalMonthYear"></span>
-                <button id="analysisCalNextMonth" type="button">▶</button>
+                <button id="analysisCalPrevMonth" type="button" data-i18n-aria="previousMonth">◀</button>
+                <span id="analysisCalMonthYear" aria-live="polite"></span>
+                <button id="analysisCalNextMonth" type="button" data-i18n-aria="nextMonth">▶</button>
               </div>
               <div class="calendar-grid" id="analysisCalGrid"></div>
             </div>
@@ -3023,6 +3171,15 @@
             <div class="field" data-param-key="band" data-spectral-primary="true"><label id="bandMinControlLabel" for="bandMin" data-i18n="bandMinLabel">Alt bant (Hz)</label><input id="bandMin" type="number" min="0" max="0.45" step="0.01" value="0.10" /></div>
             <div class="field" data-param-key="band" data-spectral-primary="true"><label id="bandMaxControlLabel" for="bandMax" data-i18n="bandMaxLabel">Üst bant (Hz)</label><input id="bandMax" type="number" min="0.001" max="0.5" step="0.01" value="0.20" /></div>
             <div class="field" data-param-key="threshold"><label for="oscThreshold" data-i18n="oscThresholdLabel">Filtrelenmiş genlik olay eşiği (mHz)</label><input id="oscThreshold" type="number" min="0.1" max="200" step="0.5" value="10" /></div>
+            <div class="field" data-param-key="dampingMethod">
+              <label for="oscDampingMethod" data-i18n="oscDampingLabel">Sönümleme yöntemi</label>
+              <select id="oscDampingMethod">
+                <option value="envelope-regression" data-i18n="dampEnvelope">Zarf regresyonu</option>
+                <option value="log-decrement" data-i18n="dampLog">Logaritmik azalma</option>
+                <option value="damped-sinusoid-fit" data-i18n="dampFit">Sönümlü sinüs uyumu</option>
+                <option value="matrix-pencil" data-i18n="dampPencil">Matrix Pencil (tek mod)</option>
+              </select>
+            </div>
             <div class="field" data-param-key="thresholdMode"><label for="oscThresholdMode" data-i18n="oscThresholdModeLabel">Eşik modu</label><select id="oscThresholdMode"><option value="fixed" data-i18n="oscThresholdModeFixed">Sabit eşik</option><option value="adaptive" data-i18n="oscThresholdModeAdaptive">MAD tabanlı adaptif eşik</option></select></div>
             <div class="field" data-param-key="window" data-spectral-primary="true"><label id="windowSecControlLabel" for="windowSec" data-i18n="windowSecLabel">RMS değerlendirme penceresi (sn)</label><input id="windowSec" type="number" min="8" max="3600" step="1" value="256" /></div>
             <div class="field" data-param-key="window"><label id="stepSecControlLabel" for="stepSec" data-i18n="stepSecLabel">Analiz pencere adımı (sn)</label><input id="stepSec" type="number" min="1" max="3600" step="1" value="128" /></div>
@@ -3073,8 +3230,9 @@
           <span class="tag" id="oscCountTag" data-i18n="oscCountTag">0 bulgu</span>
         </div>
         <div id="analysisResultCards" class="result-card-grid"></div>
+        <p id="analysisEmptyState" role="status" hidden></p>
         <div class="chart-wrapper" id="oscChartWrapper">
-          <div id="analysisMainChart" class="chart tall"></div>
+          <div id="analysisMainChart" class="chart tall" role="img" aria-labelledby="oscChartTitle"></div>
           <div class="chart-toolbar">
             <button type="button" class="quality-zoom-reset-btn hidden" id="qualityZoomResetBtn" data-action="resetzoom" data-chart="analysisMainChart" aria-label="Görünümü Sıfırla" title="Görünümü Sıfırla"><svg class="quality-zoom-reset-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v6h6"/><path d="M8 12h8"/></svg><span id="qualityZoomResetText" class="quality-zoom-reset-text" data-i18n="qualityResetZoomBtn">Görünümü Sıfırla</span></button>
             <button type="button" aria-label="Tam ekran" title="Tam ekran" data-action="fullscreen" data-chart="analysisMainChart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5"/><path d="M16 3h5v5"/><path d="M21 16v5h-5"/><path d="M8 21H3v-5"/></svg></button>
@@ -3101,6 +3259,15 @@
         </div>
       </div>
 
+      <details class="panel" id="analysisExport" hidden>
+        <summary data-i18n="analysisExportLabel">Analiz raporu ve dışa aktarma</summary>
+        <div class="actions">
+          <button type="button" class="btn btn-secondary" id="analysisDownloadJson">JSON</button>
+          <button type="button" class="btn btn-secondary" id="analysisDownloadCsv">CSV</button>
+          <button type="button" class="btn btn-secondary" id="analysisPrint" data-i18n="analysisPrintLabel">Yazdır / PDF</button>
+        </div>
+        <div class="report-preview" id="analysisReportPreview"></div>
+      </details>
     </section>
 
     <!-- SEKME 3: RAPORLAR VE MAKALELER -->
@@ -3133,7 +3300,7 @@
               <strong data-i18n="netzDropTitle">CSV dosyasını seçin veya sürükleyin</strong>
               <small data-i18n="netzDropExample">Örnek: Frequenz_20260601_20260630.csv</small>
             </label>
-            <input class="hidden-input" id="deFiles" type="file" accept=".csv,text/csv" />
+            <input class="sr-only" id="deFiles" type="file" accept=".csv,text/csv" />
           </div>
 
           <div class="card">
@@ -3148,7 +3315,7 @@
               <strong data-i18n="teiasDropTitle">Bir veya birden fazla günlük CSV seçin</strong>
               <small data-i18n="teiasDropExample">Örnek: 20260603.csv, 20260604.csv…</small>
             </label>
-            <input class="hidden-input" id="trFiles" type="file" accept=".csv,text/csv" multiple />
+            <input class="sr-only" id="trFiles" type="file" accept=".csv,text/csv" multiple />
           </div>
         </div>
 
@@ -3243,8 +3410,8 @@
           <div class="card settings-card">
             <h3 data-i18n="settingsQualityTitle">Veri Kalitesi</h3>
             <div class="field"><label for="nominalFrequency" data-i18n="nominalFreqLabel">Nominal frekans (Hz)</label><input id="nominalFrequency" type="number" step="0.001" value="50" /></div>
-            <div class="field"><label for="validMin" data-i18n="validMinLabel">Geçerli alt sınır (Hz)</label><input id="validMin" type="number" step="0.001" value="49" /></div>
-            <div class="field"><label for="validMax" data-i18n="validMaxLabel">Geçerli üst sınır (Hz)</label><input id="validMax" type="number" step="0.001" value="51" /></div>
+            <div class="field"><label for="validMin" data-i18n="validMinLabel">Geçerli alt sınır (Hz)</label><input id="validMin" type="number" step="0.001" value="46.723" /></div>
+            <div class="field"><label for="validMax" data-i18n="validMaxLabel">Geçerli üst sınır (Hz)</label><input id="validMax" type="number" step="0.001" value="53.277" /></div>
             <div class="field"><label for="maxGap" data-i18n="maxGapLabel">Doğrusal doldurma (sn)</label><input id="maxGap" type="number" min="0" max="30" step="1" value="2" /></div>
             <div class="field"><label for="minPairedRatio" data-i18n="minPairedRatioLabel">Min. eşlenmiş veri oranı (%)</label><input id="minPairedRatio" type="number" min="1" max="100" step="1" value="90" /></div>
           </div>
@@ -3484,6 +3651,10 @@
       const dateIndex = cols.findIndex(c => /^(\d{2}[.\/-]\d{2}[.\/-]\d{4}|\d{4}-\d{2}-\d{2})$/.test((c || '').trim()));
       if (timeIndex < 0 || dateIndex < 0) return null;
 
+      // In the older time/ordinal/Hz schema the ordinal itself can be 46–54.
+      if (dateIndex === timeIndex + 3 && /^\d+$/.test((cols[timeIndex + 1] || '').trim())) {
+        return { date: normalizeDate(cols[dateIndex]), second: timeToSecond(cols[timeIndex]), frequency: parseFrequency(cols[timeIndex + 2]) };
+      }
       let freqIndex = -1;
       for (let i = 0; i < cols.length; i++) {
         if (i === timeIndex || i === dateIndex) continue;
@@ -3829,8 +4000,8 @@
       deSummerOffset: 2,
       manualOffsetHours: 1,
       nominalFrequency: 50,
-      validMin: 49,
-      validMax: 51,
+      validMin: 46.723,
+      validMax: 53.277,
       repeatedValueSeconds: 15,
       maxGapSeconds: 2,
       minPairedRatio: 90,
@@ -4078,7 +4249,7 @@
         descriptionKey: 'analysisOscillationDesc',
         allowedSources: ['tr', 'de', 'both', 'diff', 'common', 'differential'],
         allowedResolutions: ['1s'],
-        parameterKeys: ['band', 'threshold', 'thresholdMode', 'window', 'step', 'filter', 'duration'],
+        parameterKeys: ['band', 'threshold', 'thresholdMode', 'dampingMethod', 'window', 'step', 'filter', 'duration'],
         requiresPairedSeries: false,
         minSampleIntervalSeconds: 1,
         preferredResolution: '1s',
@@ -4410,6 +4581,21 @@
           risk: 'Too low increases false positives; too high can miss candidates.',
           recommended: '10 mHz.',
           profile: 'Analysis profiles do not change this threshold.'
+        }
+      },
+      dampingMethod: {
+        engineParameter: 'dampingMethod', unit: null, controlIds: ['oscDampingMethod'],
+        tr: {
+          label: 'Sönümleme yöntemi', meaning: 'Zarf ve logaritmik azalma genlikten, sinüs uyumu ve tek modlu Matrix Pencil filtreli dalgadan sönümleme tahmin eder.',
+          increase: 'Uyum kalitesini ve çevrim sayısını inceleyin.', decrease: 'Kısa kayıtlarda tahmin verilmeyebilir.',
+          risk: 'Yakın modlar ve sürekli zorlama sonucu yanıltabilir.', recommended: 'Zarf regresyonu ile başlayın.',
+          profile: 'Yöntem, aday seçimini değiştirmez.'
+        },
+        en: {
+          label: 'Damping method', meaning: 'Envelope and decrement use amplitudes. Sinusoid fit and single-mode Matrix Pencil use the filtered waveform.',
+          increase: 'Inspect fit quality and cycle count.', decrease: 'Short recordings may lack estimates.',
+          risk: 'Nearby modes and sustained forcing can bias estimates.', recommended: 'Start with envelope regression.',
+          profile: 'The method leaves candidate detection unchanged.'
         }
       },
       thresholdMode: {
@@ -5238,7 +5424,7 @@
         }
       },
       oscillation: {
-        parameterKeys: ['date', 'alignment', 'band', 'threshold', 'thresholdMode', 'window', 'step', 'filter', 'duration'],
+        parameterKeys: ['date', 'alignment', 'band', 'threshold', 'thresholdMode', 'dampingMethod', 'window', 'step', 'filter', 'duration'],
         glossary: ['bandPassFilter', 'firFilter', 'rms', 'snr', 'prominence', 'minimumCycles', 'ridge', 'heuristicConfidence', 'ringdown', 'forcedOscillation', 'dampingRatio', 'negativeDamping', 'timeConstant', 'fitQuality'],
         tr: {
           title: 'Salınım Adayı Tespiti',
@@ -5250,7 +5436,7 @@
           table: ['Her satır bir salınım adayı aralığıdır.', 'Süre, tepe, RMS, baskın frekans, SNR, aday türü, güven skoru ve veri kalitesi birlikte okunmalıdır.', 'Satıra tıklama ilgili zaman aralığına yakınlaştırır; filtre, pencere, harmonik, fit ve boşluk ayrıntıları açılır satırda yer alır.'],
           mistakes: ['Güven skorunu kalibre edilmiş olasılık gibi okumayın.', 'Filtre bandı yanlışsa aday kaçabilir veya komşu mod gürültüyle karışabilir.', 'Kısa yüksek genlik tek başına kalıcı salınım kanıtı değildir.', 'Damping oranı yalnız uygun ringdown olaylarında tahmin edilir. Sürekli veya dış kaynakla zorlanan salınımlarda yaklaşık sıfır damping değeri sistem kararsızlığı anlamına gelmeyebilir.'],
           ai: ['Aday frekansı Welch ve Spektrogram’da çapraz kontrol edin.', 'Aday iki kaynakta da görünüyorsa Koherens ve Faz analiziyle destek arayın.', 'Düşük güvenli adaylarda bant, eşik, minimum çevrim ve veri kalitesini yeniden değerlendirin.'],
-          math: ['Motor bant geçiren FIR filtre, zarf tabanlı histerezis, kısa sonlu boşluk birleştirme ve minimum çevrim koşulu kullanır.', 'Damping modeli x(t) = c + A exp(sigma t) cos(2 pi fd t + phi) biçiminde yorumlanır; bu sürümde pratik tahmin zarf regresyonundan türetilir.']
+          math: ['Motor bant geçiren FIR filtre, zarf tabanlı histerezis, kısa sonlu boşluk birleştirme ve minimum çevrim koşulu kullanır.', 'Damping modeli x(t) = c + A exp(sigma t) cos(2 pi fd t + phi) biçiminde yorumlanır. Seçilen yöntem zarfı, tepe genliklerini veya filtreli dalgayı kullanır.']
         },
         en: {
           title: 'Oscillation Candidate Detection',
@@ -5262,7 +5448,7 @@
           table: ['Each row is one oscillation candidate interval.', 'Read duration, peak, RMS, dominant frequency, SNR, candidate type, confidence, and data quality together.', 'Clicking a row zooms the related time interval; filter, window, harmonic, fit, and gap details are in the expandable row.'],
           mistakes: ['Do not read heuristic confidence as calibrated probability.', 'A wrong filter band can miss a candidate or mix a neighboring mode with noise.', 'A short high-amplitude burst alone does not prove a persistent oscillation.', 'Damping ratio is estimated only for suitable ringdown events. In sustained or externally forced oscillations, a near-zero damping value may not indicate system instability.'],
           ai: ['Cross-check candidate frequency in Welch and Spectrogram.', 'If the candidate appears in both sources, look for support in Coherence and Phase.', 'For low-confidence candidates, revisit band, thresholds, minimum cycles, and data quality.'],
-          math: ['The engine uses a band-pass FIR filter, envelope hysteresis, short finite-gap merging, and minimum-cycle checks.', 'The damping model is interpreted as x(t) = c + A exp(sigma t) cos(2 pi fd t + phi); this version derives the practical estimate from envelope regression.']
+          math: ['The engine uses a band-pass FIR filter, envelope hysteresis, short finite-gap merging, and minimum-cycle checks.', 'The damping model is interpreted as x(t) = c + A exp(sigma t) cos(2 pi fd t + phi). The selected method uses the envelope, peak amplitudes or filtered waveform.']
         }
       },
       crossCorrelation: {
@@ -6161,28 +6347,29 @@
       updateRegionsTimeDeviation();
     }
 
-    async function loadRegionsSeriesForPeriod(sourceId, latestDate, period) {
-      if (!sourceId || !latestDate) return { dates: [], series: [] };
-      if (period !== 'latest-month') {
-        await loadAutoDay(sourceId, latestDate);
-        const target = sourceId === 'teias' ? state.tr : state.de;
-        return { dates: [latestDate], series: [target.get(latestDate)] };
-      }
+    async function loadRegionsSeriesForPeriod(sourceId, latestDate, period, nominalHz) {
+      const { periodDates, daySeconds, summarizeDeviationDays } = window.GridFreqRegions;
+      const dates = periodDates(latestDate, period);
+      await ensureManifestYearLoaded(dateToYear(latestDate));
       const source = state.auto.manifest?.sources?.[sourceId];
-      const month = latestDate.slice(0, 7);
-      const dates = (source?.availableDates || []).filter(date => date.startsWith(month)).slice(-31);
-      const series = [];
-      for (const date of dates) {
-        await loadAutoDay(sourceId, date);
-        const target = sourceId === 'teias' ? state.tr : state.de;
-        if (target.has(date)) series.push(target.get(date));
-      }
-      return { dates, series };
+      const available = new Set(source?.availableDates || []);
+      const days = await mapWithConcurrency(dates, MAX_ANALYSIS_DAY_CONCURRENCY, async date => {
+        const expectedSamples = daySeconds(date, sourceId);
+        if (!available.has(date)) return { date, expectedSamples };
+        const day = source.days?.[date];
+        // Older shards do not have a daily mean. Fetch only metadata in that case.
+        const info = Number.isFinite(day?.averageHz) ? day : await fetchJson(day?.files?.meta || source.files[date].meta);
+        if (info.expectedSamples !== expectedSamples || info.validSamples > expectedSamples ||
+            (info.validSamples && !Number.isFinite(info.averageHz))) throw new Error(date);
+        return { ...info, date, expectedSamples };
+      });
+      return { dates, result: summarizeDeviationDays(days, nominalHz), sourceId };
     }
 
     async function updateRegionsTimeDeviation() {
       const status = $('regionsTimeDeviationStatus');
       if (!status) return;
+      $('regionsDailyCoverage').hidden = true;
       const sequence = ++state.regions.requestSequence;
       const region = findRegion();
       const sourceId = selectedRegionSource(region);
@@ -6197,7 +6384,7 @@
         status.textContent = t('regionsCustomPeriodHint');
         return;
       }
-      const cacheKey = `${sourceId}:${latestDate}:${state.regions.timeDeviationPeriod}`;
+      const cacheKey = [sourceId, latestDate, state.regions.timeDeviationPeriod, state.auto.manifest?.updatedAtUtc].join(":");
       const cached = state.regions.timeDeviationCache.get(cacheKey);
       if (cached) {
         renderRegionsTimeDeviationResult(cached);
@@ -6206,18 +6393,8 @@
       status.className = 'status-banner muted';
       status.textContent = t('regionsTimeDeviationLoading');
       try {
-        const periodData = await loadRegionsSeriesForPeriod(sourceId, latestDate, state.regions.timeDeviationPeriod);
+        const rendered = await loadRegionsSeriesForPeriod(sourceId, latestDate, state.regions.timeDeviationPeriod, region.nominalFrequencyHz || 50);
         if (sequence !== state.regions.requestSequence) return;
-        const samples = [];
-        periodData.series.forEach(series => {
-          if (!series) return;
-          for (let i = 0; i < series.length; i++) samples.push(series[i]);
-        });
-        const calculator = window.GridFreqRegions?.calculateElectricalTimeDeviation;
-        const formatter = window.GridFreqRegions?.formatSignedSeconds;
-        if (!calculator || !formatter) throw new Error('GridFreqRegions module is unavailable');
-        const result = calculator(samples, { nominalFrequencyHz: region.nominalFrequencyHz || 50, sampleIntervalSeconds: 1 });
-        const rendered = { result, dates: periodData.dates, sourceId };
         state.regions.timeDeviationCache.set(cacheKey, rendered);
         renderRegionsTimeDeviationResult(rendered);
       } catch (error) {
@@ -6231,6 +6408,15 @@
       const status = $('regionsTimeDeviationStatus');
       if (!status) return;
       const result = payload?.result;
+      const rows = result?.rows || [];
+      $('regionsDailyCoverage').hidden = rows.length < 2;
+      $('regionsDailyRows').replaceChildren(...rows.map(day => {
+        const row = document.createElement('tr');
+        const values = [displayDate(day.date), numberText(day.validSamples) + ' / ' + numberText(day.expectedSamples),
+          percent(day.validSamples / day.expectedSamples), day.seconds == null ? '—' : fmt(day.seconds, 3)];
+        for (const value of values) row.insertCell().textContent = value;
+        return row;
+      }));
       const value = window.GridFreqRegions?.formatSignedSeconds(result?.seconds);
       const coverage = `${fmt((result?.coverageRatio || 0) * 100, 2)}%`;
       const range = payload?.dates?.length > 1
@@ -6332,6 +6518,9 @@
       initWorkers();
       initDropZones();
       initButtons();
+      $('analysisDownloadJson').addEventListener('click', exportAnalysisJson);
+      $('analysisDownloadCsv').addEventListener('click', exportAnalysisCsv);
+      $('analysisPrint').addEventListener('click', printReport);
       initAppTooltips();
       applySettingsToForm();
       lang = initialLanguage();
@@ -6358,8 +6547,24 @@
     }
 
     function initTabs() {
-      document.querySelectorAll('.tab-button').forEach(btn => {
-        btn.addEventListener('click', () => activateTab(btn.dataset.tab, true));
+      const tabs = [...document.querySelectorAll('.tab-button')];
+      tabs.forEach((btn, index) => {
+        const panel = $(btn.dataset.tab);
+        btn.id = btn.dataset.tab + '-button';
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-controls', panel.id);
+        btn.setAttribute('aria-selected', String(btn.classList.contains('active')));
+        btn.tabIndex = btn.classList.contains('active') ? 0 : -1;
+        panel.setAttribute('role', 'tabpanel');
+        panel.setAttribute('aria-labelledby', btn.id);
+        btn.addEventListener('click', () => activateTab(panel.id, true));
+        btn.addEventListener('keydown', event => {
+          if (event.altKey || event.metaKey || event.ctrlKey) return;
+          const next = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: tabs.length - 1 }[event.key];
+          if (next === undefined) return;
+          event.preventDefault();
+          tabs[(next + tabs.length) % tabs.length].focus();
+        });
       });
     }
 
@@ -6367,10 +6572,13 @@
       const btn = document.querySelector(`.tab-button[data-tab="${tabId}"]`);
       const panel = $(tabId);
       if (!btn || !panel) return;
-      document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      panel.classList.add('active');
+      document.querySelectorAll('.tab-button').forEach(tab => {
+        const active = tab === btn;
+        tab.classList.toggle('active', active);
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+        $(tab.dataset.tab).classList.toggle('active', active);
+      });
       if (syncUrl) updateRoute({ path: routePathForTab(tabId) }, { mode: 'push' });
       window.dispatchEvent(new CustomEvent('gridfreq:tabchange', { detail: { tabId } }));
       if (tabId === 'tab-regions') renderRegionsView();
@@ -6513,8 +6721,7 @@
       $('regionsAnalysisBtn').addEventListener('click', openSelectedRegionAnalysis);
       $('regionsDataBtn').addEventListener('click', () => activateTab('tab-settings', true));
 
-      $('filterToggleBtn').addEventListener('click', (e) => { e.stopPropagation(); $('filterDropdown').classList.toggle('hidden'); });
-      document.addEventListener('click', (e) => { if (!$('filterDropdown').classList.contains('hidden') && !$('filterToggleBtn').contains(e.target) && !$('filterDropdown').contains(e.target)) $('filterDropdown').classList.add('hidden'); });
+      bindDropdown($('filterToggleBtn'), $('filterDropdown'));
       document.addEventListener('click', e => {
         const panel = $('analysisInfoPanel');
         const toggle = $('analysisInfoToggle');
@@ -6678,46 +6885,76 @@
     }
 
     function handleKeyboardShortcut(e) {
-      if (e.target.matches('input, select, textarea')) return;
-      if (e.key === 'ArrowLeft') { e.preventDefault(); navigateDay(-1); }
-      else if (e.key === 'ArrowRight') { e.preventDefault(); navigateDay(1); }
-      else if (e.key === 'f' || e.key === 'F') {
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.target.isContentEditable ||
+          e.target.closest('input, select, textarea, [role="dialog"], [role="tablist"], .cal-dropdown')) return;
+      const daily = $('tab-chart').classList.contains('active');
+      const analysis = $('tab-oscillation').classList.contains('active');
+      if (!daily && !analysis) return;
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        if (analysis && (analysisDateModeValue() !== 'single' || $('analysisCalToggle').disabled)) return;
         e.preventDefault();
-        const wrapper = document.fullscreenElement ? null : ($('freqChartWrapper')?.contains($('frequencyChart')) ? $('freqChartWrapper') : $('oscChartWrapper'));
-        if (document.fullscreenElement) { document.exitFullscreen(); }
-        else if (state.current && wrapper) { wrapper.requestFullscreen(); }
+        navigateDay(e.key === 'ArrowLeft' ? -1 : 1, daily ? 'daily' : 'analysis');
+        return;
       }
-      else if (e.key === 'r' || e.key === 'R') {
-        e.preventDefault();
-        state.frequencyChart?.dispatchAction({ type: 'dataZoom', start: 0, end: 100 });
-        state.oscillationChart?.dispatchAction({ type: 'dataZoom', start: 0, end: 100 });
-      }
+      if (daily ? !state.current : $('oscChartWrapper').hidden) return;
+      const chartId = daily ? 'frequencyChart' : 'analysisMainChart';
+      if (e.key.toLowerCase() === 'f') toggleChartFullscreen(chartId);
+      if (e.key.toLowerCase() === 'r') resetChartZoom(chartId);
+    }
+
+    function bindDropdown(toggle, dropdown, onOpen) {
+      toggle.setAttribute('aria-controls', dropdown.id);
+      toggle.setAttribute('aria-expanded', 'false');
+      const setOpen = open => {
+        dropdown.classList.toggle('hidden', !open);
+        toggle.setAttribute('aria-expanded', String(open));
+        if (open) onOpen?.();
+      };
+      toggle.addEventListener('click', () => setOpen(dropdown.classList.contains('hidden')));
+      const dismissOutside = event => {
+        if (!dropdown.classList.contains('hidden') && !toggle.contains(event.target) && !dropdown.contains(event.target)) setOpen(false);
+      };
+      document.addEventListener('click', dismissOutside);
+      document.addEventListener('focusin', dismissOutside);
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !dropdown.classList.contains('hidden')) {
+          setOpen(false);
+          toggle.focus();
+        }
+      });
     }
 
     function bindDatePickerControls(kind) {
       const cfg = datePickerConfig(kind);
-      $(cfg.toggleId).addEventListener('click', event => {
-        event.stopPropagation();
-        $(cfg.dropdownId).classList.toggle('hidden');
+      const grid = $(cfg.gridId);
+      bindDropdown($(cfg.toggleId), $(cfg.dropdownId), () => {
+        const iso = $(cfg.hiddenId).value;
+        if (iso) cfg.calendarDate.setTime(new Date(iso + 'T12:00:00').getTime());
+        renderDatePickerCalendar(kind);
+        grid.querySelector('.selected, [tabindex="0"]')?.focus();
       });
-      $(cfg.prevMonthId).addEventListener('click', event => {
-        event.stopPropagation();
-        cfg.calendarDate.setMonth(cfg.calendarDate.getMonth() - 1);
-        renderCalendar();
-      });
-      $(cfg.nextMonthId).addEventListener('click', event => {
-        event.stopPropagation();
-        cfg.calendarDate.setMonth(cfg.calendarDate.getMonth() + 1);
-        renderCalendar();
+      const moveMonth = step => {
+        cfg.calendarDate.setMonth(cfg.calendarDate.getMonth() + step, 1);
+        renderDatePickerCalendar(kind);
+      };
+      $(cfg.prevMonthId).addEventListener('click', () => moveMonth(-1));
+      $(cfg.nextMonthId).addEventListener('click', () => moveMonth(1));
+      grid.addEventListener('keydown', event => {
+        const offset = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[event.key];
+        if (!offset || !event.target.dataset.date) return;
+        event.preventDefault();
+        const next = new Date(event.target.dataset.date + 'T12:00:00');
+        next.setDate(next.getDate() + offset);
+        if (next.getMonth() !== cfg.calendarDate.getMonth()) {
+          cfg.calendarDate.setTime(next.getTime());
+          renderDatePickerCalendar(kind);
+        }
+        const days = grid.querySelectorAll('button.cal-day');
+        days.forEach((day, index) => { day.tabIndex = index === next.getDate() - 1 ? 0 : -1; });
+        days[next.getDate() - 1]?.focus();
       });
       $(cfg.prevDayId).addEventListener('click', () => navigateDay(-1, kind));
       $(cfg.nextDayId).addEventListener('click', () => navigateDay(1, kind));
-      document.addEventListener('click', event => {
-        const dropdown = $(cfg.dropdownId);
-        if (!dropdown.classList.contains('hidden') && !$(cfg.toggleId).contains(event.target) && !dropdown.contains(event.target)) {
-          dropdown.classList.add('hidden');
-        }
-      });
     }
 
     function datePickerConfig(kind) {
@@ -6793,7 +7030,10 @@
       const cfg = datePickerConfig(kind);
       $(cfg.hiddenId).value = iso;
       $(cfg.toggleTextId).textContent = iso ? displayDate(iso) : t('calToggleText');
-      $(cfg.gridId).querySelectorAll('.cal-day').forEach(el => el.classList.toggle('selected', el.dataset.date === iso));
+      $(cfg.gridId).querySelectorAll('button.cal-day').forEach(day => {
+        day.classList.toggle('selected', day.dataset.date === iso);
+        day.setAttribute('aria-pressed', String(day.dataset.date === iso));
+      });
       updateDateNavButtons(kind);
     }
 
@@ -6935,7 +7175,11 @@
       if (knownYears.size && !knownYears.has(year)) return false;
       if (state.auto.loadedManifestYears.has(year)) return true;
       if (state.auto.manifestShardPromises.has(year)) {
-        await state.auto.manifestShardPromises.get(year);
+        try { await state.auto.manifestShardPromises.get(year); }
+        catch (error) {
+          if (error.name !== 'AbortError' || signal?.aborted) throw error;
+          return ensureManifestYearLoadedFor(manifest, year, { signal });
+        }
         return state.auto.loadedManifestYears.has(year);
       }
       const promise = fetchJson(manifestShardPath(manifest, year), { signal })
@@ -6997,14 +7241,16 @@
     async function loadAutoDataCatalog({ force = false } = {}) {
       if (state.auto.manifest && !force) return;
       if (force) {
+        trimAutoDataCache(0);
+        state.regions.timeDeviationCache.clear();
         state.auto.loadedManifestYears.clear();
         state.auto.manifestShardPromises.clear();
       }
       updateAutoDataPanel('loading');
       try {
-        const manifest = await loadManifestWithFallback();
-        let status = null;
-        try { status = await fetchJson('status.json'); } catch { status = null; }
+        const [manifest, status] = await Promise.all([
+          loadManifestWithFallback(), fetchJson('status.json').catch(() => null)
+        ]);
         state.auto.manifest = manifest;
         state.auto.status = status;
         state.auto.loadError = null;
@@ -7510,7 +7756,12 @@
         const rangeFallback = limitedDateMode ? (dates.at(-1) || latestCommonDate() || selected) : selected;
         const start = $('analysisStartDate').value || rangeFallback;
         const end = $('analysisEndDate').value || rangeFallback;
-        return dates.filter(date => date >= start && date <= end);
+        const selectedDates = dates.filter(date => date >= start && date <= end);
+        if (['quality', 'stats', 'events', 'rocof'].includes(type) && selectedDates.length) {
+          const first = selectedDates[0], last = selectedDates.at(-1);
+          return Array.from({ length: calendarSpan([first, last]) }, (_, i) => addDays(first, i));
+        }
+        return selectedDates;
       }
       if (mode === 'last7' || mode === 'last30') {
         const limit = mode === 'last7' ? 7 : 30;
@@ -7581,7 +7832,7 @@
     }
 
     function dailyTrendTimestampSeries(date, count, bounds = analysisWindowBounds(), source = getAnalysisSource()) {
-      const timezone = dailyTrendTimezone(source);
+      const timezone = $('analysisAlignment')?.value === 'utcAuto' ? 'Europe/Istanbul' : sourceTimezoneForAnalysis(source);
       const startEpoch = localMidnightEpochMs(date, timezone);
       const base = Number.isFinite(startEpoch) ? startEpoch + (bounds.start || 0) * 1000 : Date.parse(`${date}T00:00:00Z`);
       return Float64Array.from({ length: count }, (_, index) => base + index * 1000);
@@ -7710,7 +7961,8 @@
       const hasTrCandidate = state.tr.has(date) || hasAutoCatalogDay('teias', date);
       const hasDirectDeCandidate = state.de.has(date) || hasAutoCatalogDay('netztransparenz', date);
       const deDates = new Set();
-      if (hasTrCandidate) {
+      if (hasTrCandidate || alignment.mode === 'utcAuto') {
+        if (alignment.mode === 'utcAuto') deDates.add(addDays(date, -1));
         deDates.add(shiftSecondLabel(0, -deltaSeconds, date).date);
         deDates.add(shiftSecondLabel(86399, -deltaSeconds, date).date);
       }
@@ -7746,18 +7998,27 @@
       const targetKey = AUTO_SOURCE_TO_STATE[source];
       if (!targetKey || !files?.frequency) return false;
       const target = targetKey === 'de' ? state.de : state.tr;
-      if (target.has(date) && isAutoLoaded(source, date)) return true;
       const version = state.auto.manifest?.updatedAtUtc || 'local';
       const cacheKey = `${source}:${date}:${version}:1s`;
       const cached = state.auto.autoDataCache.get(cacheKey);
       if (cached) {
+        state.auto.autoDataCache.delete(cacheKey);
+        state.auto.autoDataCache.set(cacheKey, cached);
+        if (target.get(date) === cached.series) return true;
         target.set(date, cached.series);
         state.auto.loadedDays.add(`${source}:${date}`);
         state.quality = state.quality.filter(q => !(q.source === targetKey && q.date === date));
         state.quality.push(cached.quality);
         return true;
       }
-      if (state.auto.inFlightAutoLoads.has(cacheKey)) return state.auto.inFlightAutoLoads.get(cacheKey);
+      const pending = state.auto.inFlightAutoLoads.get(cacheKey);
+      if (pending) {
+        try { return await pending; }
+        catch (error) {
+          if (error.name !== 'AbortError' || signal?.aborted) throw error;
+          return loadAutoDay(source, date, { signal });
+        }
+      }
 
       const task = (async () => {
         state.datePerf.startedFetches += 1;
@@ -7768,6 +8029,21 @@
         if (!binaryResponse.ok) throw new Error(`${files.frequency} HTTP ${binaryResponse.status}`);
         const series = decodeFrequencyBinary(await binaryResponse.arrayBuffer(), meta);
         const quality = qualityFromMeta(meta, targetKey);
+        if (targetKey === 'tr' && window.GridFreqRegions.maskOrdinalArtifact(series) !== null) {
+          quality.count -= 3;
+          quality.missing += 3;
+          quality.invalid += 3;
+          quality.status = 'partial';
+          quality.min = Infinity;
+          quality.max = -Infinity;
+          let sum = 0;
+          for (const hz of series) if (Number.isFinite(hz)) {
+            quality.min = Math.min(quality.min, hz);
+            quality.max = Math.max(quality.max, hz);
+            sum += hz;
+          }
+          quality.mean = quality.count ? sum / quality.count : NaN;
+        }
         target.set(date, series);
         state.auto.loadedDays.add(`${source}:${date}`);
         state.quality = state.quality.filter(q => !(q.source === targetKey && q.date === date));
@@ -7785,9 +8061,16 @@
     }
 
     function trimAutoDataCache(limit = 10) {
-      while (state.auto.autoDataCache.size > limit) {
-        const first = state.auto.autoDataCache.keys().next().value;
-        state.auto.autoDataCache.delete(first);
+      for (const [key, { series, quality }] of state.auto.autoDataCache) {
+        if (state.auto.autoDataCache.size <= limit) break;
+        const { source, date } = quality;
+        if (loadingDates.has(date)) continue;
+        state.auto.autoDataCache.delete(key);
+        const target = source === 'de' ? state.de : state.tr;
+        if (target.get(date) !== series || !isAutoLoaded(STATE_TO_AUTO_SOURCE[source], date)) continue;
+        target.delete(date);
+        state.auto.loadedDays.delete(STATE_TO_AUTO_SOURCE[source] + ':' + date);
+        state.quality = state.quality.filter(item => item !== quality);
       }
     }
 
@@ -7797,9 +8080,10 @@
       const scale = Number(encoding.scale ?? 10000);
       const missing = Number(encoding.missingValue ?? -32768);
       const view = new DataView(buffer);
-      const output = new Float32Array(86400);
-      output.fill(NaN);
-      const samples = Math.min(86400, Math.floor(buffer.byteLength / 2));
+      const samples = Number(meta?.expectedSamples ?? buffer.byteLength / 2);
+      if (![82800, 86400, 90000].includes(samples) || buffer.byteLength !== samples * 2 ||
+          !Number.isFinite(base) || !Number.isFinite(scale) || scale <= 0) throw new Error('Invalid frequency data length or encoding');
+      const output = new Float32Array(samples);
       for (let i = 0; i < samples; i++) {
         const raw = view.getInt16(i * 2, true);
         output[i] = raw === missing ? NaN : base + raw / scale;
@@ -7979,7 +8263,8 @@
         const hasDe = deDates.has(iso);
         const coverageClass = hasTr && hasDe ? ' has-both' : hasTr ? ' has-tr' : hasDe ? ' has-de' : ' no-data';
         const qualityClass = badQualityDates.has(iso) ? ' bad-quality' : '';
-        html += `<div class="cal-day${selected}${coverageClass}${qualityClass}" data-date="${iso}" title="${calendarDayTitle(iso, hasTr, hasDe, badQualityDates.has(iso))}">${d}<div class="cal-dots">${dots}</div></div>`;
+        const label = escapeHtml(calendarDayTitle(iso, hasTr, hasDe, badQualityDates.has(iso)));
+        html += `<button type="button" class="cal-day${selected}${coverageClass}${qualityClass}" data-date="${iso}" tabindex="-1" aria-pressed="${Boolean(selected)}" aria-label="${label}" title="${label}">${d}<span class="cal-dots">${dots}</span></button>`;
       }
 
       grid.innerHTML = html;
@@ -7987,9 +8272,12 @@
       const toggleText = $(cfg.toggleTextId);
       toggleText.textContent = hidden.value ? displayDate(hidden.value) : t('calToggleText');
 
+      const currentDay = grid.querySelector('button.selected') || grid.querySelector('button.cal-day');
+      if (currentDay) currentDay.tabIndex = 0;
       grid.querySelectorAll('.cal-day[data-date]').forEach(day => {
         day.addEventListener('click', () => {
-          $(cfg.dropdownId).classList.add('hidden');
+          $(cfg.toggleId).click();
+          $(cfg.toggleId).focus();
           if (kind === 'analysis') selectAnalysisDate(day.dataset.date);
           else selectDate(day.dataset.date);
         });
@@ -8058,19 +8346,37 @@
     }
 
     function germanyUtcOffset(isoDate) {
-      const [year, month, day] = isoDate.split('-').map(Number);
-      const current = Date.UTC(year, month - 1, day, 12);
-      const dstStart = lastSundayUtc(year, 2);  // Mart
-      const dstEnd = lastSundayUtc(year, 9);    // Ekim
-      return current >= dstStart && current < dstEnd
-        ? Number(state.settings.deSummerOffset)
-        : Number(state.settings.deWinterOffset);
+      return window.GridFreqRegions.berlinMidnightOffset(isoDate,
+        Number(state.settings.deWinterOffset), Number(state.settings.deSummerOffset));
     }
 
-    function lastSundayUtc(year, monthIndex) {
-      const last = new Date(Date.UTC(year, monthIndex + 1, 0, 1));
-      const day = last.getUTCDay();
-      return Date.UTC(year, monthIndex, last.getUTCDate() - day, 1);
+    // The report axis is the 24-hour Istanbul day. Copy elapsed UTC seconds
+    // from each overlapping archive day instead of shifting civil clock labels.
+    function alignedEuropeanDay(date, alignment) {
+      const output = emptyFrequencySeries();
+      for (const shift of [-1, 0, 1]) {
+        const sourceDate = addDays(date, shift);
+        const day = state.de.get(sourceDate);
+        if (!day) continue;
+        const auto = alignment.mode === 'utcAuto';
+        const offset = auto ? Number(state.settings.teiasUtcOffset) - germanyUtcOffset(sourceDate) : alignment.deltaHours;
+        const start = shift * 86400 + Math.round(offset * 3600);
+        const first = Math.max(0, -start);
+        const end = Math.min(day.length, 86400 - start);
+        if (end <= first && (auto || day.length === 86400)) continue;
+        if (auto || day.length === 86400) {
+          output.set(day.subarray(first, end), start + first);
+        } else {
+          // Clock-label modes cannot distinguish both 02:00 hours. Leave the
+          // ambiguous hour missing, just like the nonexistent spring hour.
+          const delta = day.length - 86400;
+          for (let wall = Math.max(0, -start); wall < Math.min(86400, 86400 - start); wall++) {
+            if (wall >= 7200 && wall < 10800) continue;
+            output[start + wall] = day[wall < 7200 ? wall : wall + delta];
+          }
+        }
+      }
+      return output;
     }
 
     function shiftSecondLabel(second, shiftSeconds, isoDate) {
@@ -8090,7 +8396,26 @@
     // -----------------------------
     // GÜNLÜK KARŞILAŞTIRMA
     // -----------------------------
+    const loadingDates = new Map();
+
     async function prepareDailyContext(date, alignmentMode = null, { signal } = {}) {
+      signal?.throwIfAborted();
+      const dates = [addDays(date, -1), date, addDays(date, 1)];
+      for (const key of dates) loadingDates.set(key, (loadingDates.get(key) || 0) + 1);
+      try {
+        const context = await readDailyContext(date, alignmentMode, { signal });
+        signal?.throwIfAborted();
+        return context;
+      } finally {
+        for (const key of dates) {
+          if (loadingDates.get(key) === 1) loadingDates.delete(key);
+          else loadingDates.set(key, loadingDates.get(key) - 1);
+        }
+        trimAutoDataCache();
+      }
+    }
+
+    async function readDailyContext(date, alignmentMode, { signal }) {
       if (state.dataMode === 'auto') {
         await ensureAutoDataForReport(date, alignmentMode, { signal });
       }
@@ -8098,23 +8423,9 @@
       const alignment = getAlignment(date, alignmentMode);
       const deltaSeconds = Math.round(alignment.deltaHours * 3600);
       const hasTrDay = state.tr.has(date);
-      const hasDirectDeDay = state.de.has(date);
       const trRaw = hasTrDay ? state.tr.get(date) : emptyFrequencySeries();
       const tr = sanitizeAndInterpolate(trRaw, state.settings);
-      const deAligned = emptyFrequencySeries();
-
-      if (hasTrDay) {
-        for (let s = 0; s < 86400; s++) {
-          // Kıta Avrupası yerel zamanı = TEİAŞ yerel zamanı - fark
-          const target = shiftSecondLabel(s, -deltaSeconds, date);
-          const day = state.de.get(target.date);
-          if (!day) continue;
-          const v = day[target.second];
-          if (isValidFrequency(v)) deAligned[s] = v;
-        }
-      } else if (hasDirectDeDay) {
-        deAligned.set(state.de.get(date));
-      }
+      const deAligned = alignedEuropeanDay(date, alignment);
 
       const de = sanitizeAndInterpolate(deAligned, state.settings);
       if (!hasFiniteSamples(tr) && !hasFiniteSamples(de)) {
@@ -8251,7 +8562,8 @@
         pairedCount += 1;
         const d = (x - y) * 1000;
         sumDiff += d; sumAbsDiff += Math.abs(d); sumSqDiff += d * d;
-        sx += x; sy += y; sxx += x * x; syy += y * y; sxy += x * y;
+        const dx = x - nominal, dy = y - nominal;
+        sx += dx; sy += dy; sxx += dx * dx; syy += dy * dy; sxy += dx * dy;
       }
 
       const denom = Math.sqrt((pairedCount * sxx - sx * sx) * (pairedCount * syy - sy * sy));
@@ -8268,7 +8580,7 @@
         biasMhz: pairedCount ? sumDiff / pairedCount : NaN,
         maeMhz: pairedCount ? sumAbsDiff / pairedCount : NaN,
         rmseMhz: pairedCount ? Math.sqrt(sumSqDiff / pairedCount) : NaN,
-        correlation: pairedCount > 2 && denom > 0 ? (pairedCount * sxy - sx * sy) / denom : NaN
+        correlation: pairedCount >= 10 && denom > 0 ? Math.max(-1, Math.min(1, (pairedCount * sxy - sx * sy) / denom)) : NaN
       };
     }
 
@@ -8309,7 +8621,21 @@
       }, true);
     }
 
+    function setAnalysisPlaceholder(key) {
+      const message = $('analysisEmptyState');
+      message.hidden = !key;
+      $('oscCountTag').hidden = Boolean(key);
+      $('oscChartWrapper').hidden = Boolean(key);
+      if (key) {
+        message.dataset.i18n = key;
+        message.textContent = t(key);
+      } else {
+        state.oscillationChart?.resize();
+      }
+    }
+
     function renderOscillationEmpty() {
+      setAnalysisPlaceholder('oscChartEmpty');
       updateOscillationSourceUi();
       $('analysisMainChart')?.classList.remove('quality-chart');
       if ($('analysisMainChart')) $('analysisMainChart').style.height = '';
@@ -8334,6 +8660,7 @@
       const def = analysisDefinition(type);
       const columns = def.tableColumns || [];
       const emptyKey = def.emptyStateKey || 'oscNoAnalysis';
+      setAnalysisPlaceholder(def.emptyStateKey || 'analysisStartHint');
       $('analysisMainChart')?.classList.toggle('quality-chart', false);
       if ($('analysisMainChart')) $('analysisMainChart').style.height = '';
       setQualityZoomResetVisible(false);
@@ -8448,7 +8775,6 @@
 
       const axisMin = detailMode ? view.start : 0;
       const axisMax = detailMode ? Math.max(view.start + 1, view.end - 1) : 86399;
-      const labelInterval = detailMode && (view.end - view.start) <= 900 ? 60 : detailMode ? 300 : 7200;
       const legendData = [
         t('seriesTr'),
         t('seriesDe'),
@@ -8463,6 +8789,7 @@
         animation: false,
         color: ['#176b9c', '#222222', '#c83c3c'],
         tooltip: {
+          confine: true,
           trigger: 'axis',
           axisPointer: { type: 'cross' },
           formatter: params => {
@@ -8476,15 +8803,21 @@
             return `<strong>${secondToTime(second)}</strong><br>${lines}`;
           }
         },
-        legend: { top: 8, data: legendData, selected: chartLegendSelectedOption(legendData) },
-        grid: { left: 62, right: showDiff ? 68 : 28, top: 54, bottom: 72 },
+        legend: { type: 'scroll', top: 6, data: legendData, selected: chartLegendSelectedOption(legendData) },
+        grid: { left: 56, right: showDiff ? 60 : 28, top: 62, bottom: 72 },
         xAxis: {
           type: 'value', min: axisMin, max: axisMax, boundaryGap: false,
           interval: detailMode ? 900 : 3600,
           axisLabel: {
-            formatter: value => secondToTime(Math.round(value)).slice(0, 5),
-            hideOverlap: true,
-            interval: labelInterval
+            formatter: value => {
+              const width = state.frequencyChart.getWidth() - (showDiff ? 116 : 84);
+              const step = width < 245 ? 6 : width < 390 ? 4 : width < 560 ? 3 : width < 1080 ? 2 : 1;
+              if (!detailMode && value % (step * 3600) !== 0 && value !== axisMax) return '';
+              return secondToTime(Math.round(value)).slice(0, 5);
+            },
+            showMinLabel: true,
+            showMaxLabel: true,
+            hideOverlap: true
           },
           splitLine: {
             show: true,
@@ -8719,7 +9052,6 @@
       document.addEventListener('keydown', event => {
         if (event.key === 'Escape') {
           hideAppTooltip();
-          $('filterDropdown')?.classList.add('hidden');
         }
       });
       window.addEventListener('scroll', () => {
@@ -9051,6 +9383,7 @@
       if (key === 'duration') return `${Number($('minDuration')?.value || state.settings.minDuration || 0)} ${secondsUnitShort()}`;
       if (key === 'band') return `${fmt(Number($('bandMin')?.value || 0), 3)}–${fmt(Number($('bandMax')?.value || 0), 3)} Hz`;
       if (key === 'threshold') return `${fmt(Number($('oscThreshold')?.value || state.settings.thresholdMhz || 0), 1)} mHz`;
+      if (key === 'dampingMethod') return localizedEnumValue('oscDampingMethod');
       if (key === 'thresholdMode') return localizedEnumValue('oscThresholdMode');
       if (key === 'window') return `${Number($('windowSec')?.value || state.settings.windowSec || 0)} ${secondsUnitShort()}`;
       if (key === 'step') return `${Number($('stepSec')?.value || state.settings.stepSec || 0)} ${secondsUnitShort()}`;
@@ -9451,7 +9784,7 @@
       const spectral = isSpectralAnalysis(type);
       setControlLabel('bandMinControlLabel', spectral ? 'spectralMinHzLabel' : 'bandMinLabel');
       setControlLabel('bandMaxControlLabel', spectral ? 'spectralMaxHzLabel' : 'bandMaxLabel');
-      setControlLabel('windowSecControlLabel', spectral ? 'spectralSegmentSecondsLabel' : 'windowSecLabel');
+      setControlLabel('windowSecControlLabel', spectral || type === 'coherence' ? 'spectralSegmentSecondsLabel' : 'windowSecLabel');
       setControlLabel('stepSecControlLabel', spectral ? 'spectralStepSecondsLabel' : 'stepSecLabel');
       const scale = $('spectralScale');
       if (scale && spectral && scale.dataset.analysisType !== type) {
@@ -9533,6 +9866,7 @@
       const toggle = $('analysisInfoToggle');
       if (!panel || !toggle) return;
       const shouldOpen = typeof force === 'boolean' ? force : panel.classList.contains('hidden');
+      if (!shouldOpen && panel.classList.contains('hidden')) return;
       if (shouldOpen) {
         state.analysisHelp.previousFocus = document.activeElement;
         state.analysisHelp.activeGlossaryLetter = 'all';
@@ -9622,6 +9956,10 @@
       }
       document.querySelectorAll('.analysis-controls.compact [data-param-key]').forEach(field => {
         const advancedSpectralPrimary = spectral && field.dataset.spectralPrimary === 'true';
+        if (type === 'crossCorrelation' && field.querySelector('#windowSec, #stepSec')) {
+          field.hidden = true;
+          return;
+        }
         field.hidden = advancedSpectralPrimary || !visible.has(field.dataset.paramKey);
       });
       updateHelpKeyButtons();
@@ -9792,7 +10130,8 @@
     }
 
     function buildSamplingMetadata(series, intervalSeconds = 1, method = 'mean') {
-      const valid = series ? finiteValues(series).length : 0;
+      let valid = 0;
+      if (series) for (const value of series) if (Number.isFinite(value)) valid++;
       const total = series?.length || 0;
       const sampleRateHz = 1 / Math.max(1, intervalSeconds);
       const nyquistHz = sampleRateHz / 2;
@@ -10001,6 +10340,7 @@
     }
 
     function renderOscillationChart(meta) {
+      setAnalysisPlaceholder(null);
       if (!state.oscillationChart || !state.filteredOscillation || !state.current) return;
       const threshold = Number(meta.threshold);
       const source = state.oscillationSource || 'tr';
@@ -10162,51 +10502,56 @@
       state.analysis.running = true;
       const runToken = ++state.analysis.runToken;
       state.analysis.activeRunToken = runToken;
+      const controller = new AbortController();
+      state.analysis.loadController = controller;
+      const { signal } = controller;
       $('analysisRunBtn').disabled = true;
       setBanner('analysisStatus', t('analysisRunning'), 'warn');
-      let delegatedToWorker = false;
       try {
         if (type === 'quality' && dateList.length > 1) {
-          const result = await computeQualityRangeResult(source, dateList);
+          const result = await computeQualityRangeResult(source, dateList, signal);
           commitAnalysisResult(result, date, type, runToken);
           return;
         }
         if (type === 'stats' && dateList.length > 1) {
-          const result = await computeStatsRangeResult(source, dateList);
+          const result = await computeStatsRangeResult(source, dateList, signal);
           commitAnalysisResult(result, date, type, runToken);
           return;
         }
         if (type === 'events' && dateList.length > 1) {
-          const result = await computeBandViolationRangeResult(source, dateList);
+          const result = await computeBandViolationRangeResult(source, dateList, signal);
           commitAnalysisResult(result, date, type, runToken);
           return;
         }
         if (type === 'rocof' && dateList.length > 1) {
-          const result = await computeRocofRangeResult(source, dateList);
+          const result = await computeRocofRangeResult(source, dateList, signal);
           commitAnalysisResult(result, date, type, runToken);
           return;
         }
         if (type === 'trend' && dateList.length > 1) {
-          const result = await computeTrendRangeResult(source, dateList, runToken);
+          const result = await computeTrendRangeResult(source, dateList, runToken, signal);
           commitAnalysisResult(result, date, type, runToken);
           return;
         }
-        const current = await prepareDailyContext(date, $('analysisAlignment').value);
+        const spectralRange = isSpectralAnalysis(type) && dateList.length > 1
+          ? await prepareSpectralRange(type, source, dateList, signal)
+          : null;
+        const current = spectralRange?.current || await prepareDailyContext(date, $('analysisAlignment').value, { signal });
         if (!isCurrentAnalysisRun(runToken)) return;
         state.current = current;
         state.analysis.rawSeries = current.rawSeries;
         state.analysis.displaySeries = current.displaySeries;
         state.analysis.analysisSeries = current.analysisSeries;
-        const analysisInput = type === 'quality'
+        const analysisInput = spectralRange?.input || (type === 'quality'
           ? prepareQualityAnalysisInput(source, current)
           : type === 'events'
             ? { sampling: buildSamplingMetadata(null, 1, 'good-quality-canonical') }
             : type === 'rocof'
               ? { sampling: buildSamplingMetadata(null, 1, 'good-quality-canonical') }
-              : prepareAnalysisInput(type, source, current, validation);
+              : prepareAnalysisInput(type, source, current, validation));
         state.analysis.sampling = analysisInput.sampling;
         updateAnalysisSamplingInfo(analysisInput.sampling);
-        if (type !== 'quality' && requiresPairedSource(source, type) && current.overall.pairedCount < 1800) {
+        if (type !== 'quality' && requiresPairedSource(source, type) && (spectralRange?.pairedCount ?? current.overall.pairedCount) < 1800) {
           throw new Error(t('analysisNoCommonDate'));
         }
         updateOscillationSourceUi();
@@ -10217,7 +10562,9 @@
       } catch (error) {
         if (isCurrentAnalysisRun(runToken)) setBanner('analysisStatus', error?.message || t('analysisError'), 'error');
       } finally {
-        if (!delegatedToWorker && isCurrentAnalysisRun(runToken)) {
+        controller.abort();
+        if (isCurrentAnalysisRun(runToken)) {
+          state.analysis.loadController = null;
           state.analysis.running = false;
           state.analysis.activeRunToken = null;
           $('analysisRunBtn').disabled = false;
@@ -10225,8 +10572,29 @@
       }
     }
 
+    function calendarSpan(dates) {
+      return dates.length ? 1 + Math.round((Date.parse(dates.at(-1)) - Date.parse(dates[0])) / 86400000) : 0;
+    }
+
+    async function prepareSpectralRange(type, source, dates, signal) {
+      const series = new Float32Array(calendarSpan(dates) * 86400).fill(NaN);
+      let current, pairedCount = 0;
+      await mapWithConcurrency(dates, MAX_ANALYSIS_DAY_CONCURRENCY, async (date, index) => {
+        const day = await prepareDailyContext(date, $('analysisAlignment').value, { signal });
+        const offset = (Date.parse(date) - Date.parse(dates[0])) / 1000;
+        series.set(measuredAnalysisSeries(source, day), offset);
+        pairedCount += day.overall.pairedCount;
+        if (index === dates.length - 1) current = day;
+      });
+      signal?.throwIfAborted();
+      const sampling = buildSamplingMetadata(series, 1, 'raw-second');
+      sampling.requestedResolution = $('analysisResolution')?.value || 'auto';
+      sampling.resolution = '1s';
+      return { current, pairedCount, input: { type, source, resolution: '1s', intervalSeconds: 1, series, sampling } };
+    }
+
     function validateSpectralDateList(type, dateList = []) {
-      if (type === 'psd' && dateList.length > 7) {
+      if (type === 'psd' && calendarSpan(dateList) > 7) {
         return t('analysisPsdRangeLimitError');
       }
       if (type === 'spectrogram') {
@@ -10238,7 +10606,7 @@
         const fftLengthSamples = nextPowerOfTwoLocal(Math.max(8, Math.round(segmentSeconds)));
         const binCount = Math.floor(fftLengthSamples / 2) + 1;
         const frequencyBinCount = Math.max(1, Math.round((Math.min(0.5, maxHz) - Math.max(0, minHz)) / Math.max(1 / fftLengthSamples, 1e-12)));
-        const sampleCount = Math.max(0, dateList.length * 86400);
+        const sampleCount = Math.max(0, calendarSpan(dateList) * 86400);
         const windowCount = Math.max(0, Math.floor((sampleCount - segmentSeconds) / Math.max(1, stepSeconds)) + 1);
         const estimatedCellCount = windowCount * Math.min(binCount, frequencyBinCount);
         const maxCells = Math.max(10_000, Math.round(Number($('spectralMaxCells')?.value || state.settings.spectralMaxCells || DEFAULT_SETTINGS.spectralMaxCells)));
@@ -10257,6 +10625,8 @@
     }
 
     function cancelAnalysis() {
+      state.analysis.loadController?.abort();
+      state.analysis.loadController = null;
       state.analysis.activeRunToken = null;
       state.analysis.runToken += 1;
       if (state.analysis.workerPending?.reject) {
@@ -10286,14 +10656,20 @@
       return ['psd', 'spectrogram', 'coherence', 'crossCorrelation', 'oscillation', 'trend'].includes(type);
     }
 
+    function measuredAnalysisSeries(source, current) {
+      const raw = sourceSeries(source, current.rawSeries || current);
+      if (!raw) throw new Error(t('analysisNoSeries'));
+      return Float32Array.from(raw, value => isValidFrequency(value) ? value : NaN);
+    }
+
     function prepareAnalysisInput(type, source, current, validation = validateAnalysisSelection(type, source, $('analysisResolution')?.value || 'auto')) {
       if (type === 'trend') return prepareDailyTrendInputFromCurrent(source, current, validation);
       const intervalSeconds = RESOLUTION_SECONDS[validation.resolution] || 1;
       const method = 'mean';
-      const baseSeries = sourceSeries(source, current);
+      const baseSeries = shouldUseAnalysisWorker(type) ? measuredAnalysisSeries(source, current) : sourceSeries(source, current);
       if (!baseSeries) throw new Error(t('analysisNoSeries'));
       const windowed = analysisWindowSeries(baseSeries);
-      const series = resampleSeries(windowed, intervalSeconds, method);
+      const series = intervalSeconds === 1 && isSpectralAnalysis(type) ? windowed : resampleSeries(windowed, intervalSeconds, method);
       const input = {
         type,
         source,
@@ -10306,10 +10682,13 @@
       input.sampling.requestedResolution = $('analysisResolution')?.value || 'auto';
       input.sampling.resolution = validation.resolution;
       if (type === 'crossCorrelation' || type === 'coherence') {
-        input.a = resampleSeries(analysisWindowSeries(current.tr), intervalSeconds, method);
-        input.b = resampleSeries(analysisWindowSeries(current.de), intervalSeconds, method);
+        input.a = analysisWindowSeries(measuredAnalysisSeries('tr', current));
+        input.b = analysisWindowSeries(measuredAnalysisSeries('de', current));
         input.sampling = buildSamplingMetadata(input.a, intervalSeconds, method);
-        input.sampling.validSamples = Math.min(finiteValues(input.a).length, finiteValues(input.b).length);
+        input.sampling.validSamples = 0;
+        for (let i = 0; i < input.a.length; i++) {
+          if (Number.isFinite(input.a[i]) && Number.isFinite(input.b[i])) input.sampling.validSamples++;
+        }
         input.sampling.missingRatio = input.a.length ? 1 - input.sampling.validSamples / input.a.length : 0;
         input.sampling.requestedResolution = $('analysisResolution')?.value || 'auto';
         input.sampling.resolution = validation.resolution;
@@ -10327,7 +10706,9 @@
         payload.b = Float64Array.from(analysisInput.b);
         transfers.push(payload.a.buffer, payload.b.buffer);
       } else {
-        payload.series = Float64Array.from(analysisInput.series);
+        // Spectral inputs are owned by this run and the result uses only
+        // sampling metadata. Transfer the view once instead of widening it twice.
+        payload.series = isSpectralAnalysis(type) ? analysisInput.series : Float64Array.from(analysisInput.series);
         transfers.push(payload.series.buffer);
         if (type === 'trend') {
           payload.timestamps = Float64Array.from(analysisInput.timestamps || []);
@@ -10458,7 +10839,7 @@
           minimumValidRatio: defaults.minimumValidRatio,
           gapHandlingMethod: defaults.gapHandlingMethod,
           dampingEnabled: true,
-          dampingMethod: defaults.dampingMethod,
+          dampingMethod: $('oscDampingMethod').value || defaults.dampingMethod,
           source
         };
       }
@@ -10494,10 +10875,11 @@
       const stepSeconds = Number($('stepSec')?.value || defaults.stepSeconds || Math.max(1, segmentSeconds / 2));
       const minValidRatio = clamp(Number($('spectralMinValidRatioPct')?.value || defaults.minValidRatio * 100) / 100, 0, 1);
       const selectedScale = $('spectralScale')?.value || defaults.scale || 'linear';
-      const analysisDate = state.current?.date || $('analysisDateSelect')?.value;
-      const dataTimezone = sourceTimezoneForAnalysis(source);
+      const analysisDate = $('analysisDateMode')?.value === 'range'
+        ? resolveAnalysisDates(source, type)[0] : $('analysisDateSelect')?.value || state.current?.date;
+      const dataTimezone = $('analysisAlignment')?.value === 'utcAuto' ? 'Europe/Istanbul' : sourceTimezoneForAnalysis(source);
       const displayTimezone = spectralDisplayTimezone(source);
-      const analysisStartEpochMs = localMidnightEpochMs(analysisDate, dataTimezone);
+      const analysisStartEpochMs = localMidnightEpochMs(analysisDate, dataTimezone) + analysisWindowBounds().start * 1000;
       const base = {
         sampleRateHz,
         sampleIntervalSeconds,
@@ -10562,7 +10944,7 @@
       return results;
     }
 
-    async function computeTrendRangeResult(source, dateList, runToken = state.analysis.activeRunToken) {
+    async function computeTrendRangeResult(source, dateList, runToken = state.analysis.activeRunToken, signal) {
       const core = window.FrequencyAnalysisCore;
       if (!core) throw new Error(t('analysisCoreMissing'));
       const bounds = analysisWindowBounds();
@@ -10571,13 +10953,13 @@
       const trendItems = trendDates.map((date, index) => ({ date, index }));
       const trendResults = await mapWithConcurrency(trendItems, MAX_ANALYSIS_DAY_CONCURRENCY, async ({ date, index }) => {
         if (!isCurrentAnalysisRun(runToken)) return null;
-        const current = await prepareDailyContext(date, $('analysisAlignment').value);
+        const current = await prepareDailyContext(date, $('analysisAlignment').value, { signal });
         if (!isCurrentAnalysisRun(runToken)) return null;
         const baseSeries = sourceSeries(source, current);
         if (!baseSeries) return null;
         const series = Float64Array.from(analysisWindowSeries(baseSeries), value => Number(value));
         const timestamps = dailyTrendTimestampSeries(date, series.length, bounds, source);
-        return { index, date, series, timestamps, current };
+        return { index, date, series, timestamps, current: index === trendItems.length - 1 ? current : null };
       });
       if (!isCurrentAnalysisRun(runToken)) throw new Error(t('analysisCanceled'));
       const ordered = trendResults.filter(Boolean).sort((a, b) => a.index - b.index);
@@ -11502,7 +11884,10 @@
           endSecond: Number.isFinite(statsMeta.maxSecond) ? statsMeta.maxSecond + 1 : NaN,
           drilldownType: 'max'
         },
+        row('nadirRecovery', statsValueText(stats.nadirRecoverySeconds, 0, ' s'), 'recoveryHelp', { metricHelp: true }),
+        row('zenithRecovery', statsValueText(stats.zenithRecoverySeconds, 0, ' s'), 'recoveryHelp', { metricHelp: true }),
         group('statsGroupDeviation'),
+        row('regionsTimeDeviationTitle', statsValueText(stats.electricalTimeDeviationSeconds, 3, ' s'), 'statsTimeHelp', { metricHelp: true }),
         row('statsVariance', statsValueText(stats.variance, 8, ' Hz²'), 'statsHelpVariance', { metricHelp: true }),
         row('statsStdDev', statsValueText(stats.stdDev, 6, ' Hz'), 'statsHelpStdDev', { metricHelp: true }),
         row('rmsDeviation', statsValueText(stats.rmsDeviationMhz, 2, ' mHz'), 'statsHelpRms', { metricHelp: true }),
@@ -11538,6 +11923,7 @@
       const core = window.FrequencyAnalysisCore;
       const band = statsBandBounds();
       const stats = core.computeBasicStats(good.values, {
+        startSecond: good.startSecond, sampleIntervalSeconds: 1,
         nominalHz: state.settings.nominalFrequency,
         bandMinHz: band.min,
         bandMaxHz: band.max
@@ -11612,10 +11998,28 @@
       return buildStatsResultFromGoodSeries(type, source, current, dateList, good, quality, quality.qualityEvents || []);
     }
 
-    async function computeStatsRangeResult(source, dateList) {
+    // Range aggregation consumes counters and events. Do not retain all
+    // canonical arrays and masks after extracting each day's chart data.
+    async function rangeContext(date, source, signal) {
+      signal?.throwIfAborted();
+      const available = reportDatesForAnalysisSource(source, $('analysisTypeSelect').value);
+      if (available.length && !available.includes(date)) {
+        // A calendar gap must split events and derivatives at both edges.
+        const tr = emptyFrequencySeries(), de = emptyFrequencySeries();
+        return { date, tr, de, rawSeries: { tr, de } };
+      }
+      return prepareDailyContext(date, $('analysisAlignment').value, { signal });
+    }
+
+    function qualityCounters(quality) {
+      const { masks, canonical, ...summary } = quality;
+      return summary;
+    }
+
+    async function computeStatsRangeResult(source, dateList, signal) {
       const dailyItems = dateList.map((date, index) => ({ date, index }));
       const dailyResults = (await mapWithConcurrency(dailyItems, MAX_ANALYSIS_DAY_CONCURRENCY, async ({ date, index }) => {
-        const current = await prepareDailyContext(date, $('analysisAlignment').value);
+        const current = await rangeContext(date, source, signal);
         const requestedBounds = analysisWindowBounds();
         const offsetSeconds = index * 86400;
         const trWindow = statsWindowForSeries(current.rawSeries.tr, requestedBounds);
@@ -11624,7 +12028,7 @@
         const ceQuality = analyzeStatsQuality(ceWindow.values, ceWindow.bounds);
         const quality = source === 'de' ? ceQuality : source === 'both' ? combinedDualQuality(trQuality, ceQuality) : trQuality;
         const good = buildStatsGoodSeries(source, trQuality, ceQuality, offsetSeconds);
-        return { date, index, current, quality, good };
+        return { date, index, current: index === dailyItems.length - 1 ? current : null, quality: qualityCounters(quality), good };
       })).filter(Boolean).sort((a, b) => a.index - b.index);
       if (!dailyResults.length) throw new Error(t('analysisNoSeries'));
       const expectedCount = dailyResults.reduce((sum, item) => sum + item.good.expectedCount, 0);
@@ -11643,6 +12047,7 @@
         endSecond: expectedCount
       };
       const quality = aggregateQualityResults(dailyResults.map(item => item.quality));
+      signal?.throwIfAborted();
       const lastCurrent = dailyResults.at(-1).current;
       state.current = lastCurrent;
       state.analysis.rawSeries = lastCurrent.rawSeries;
@@ -11956,10 +12361,10 @@
       return bandViolationResultFromSources(type, source, current, dateList, sourceItems, quality, quality.qualityEvents || []);
     }
 
-    async function computeBandViolationRangeResult(source, dateList) {
+    async function computeBandViolationRangeResult(source, dateList, signal) {
       const dailyItems = dateList.map((date, index) => ({ date, index }));
       const dailyResults = (await mapWithConcurrency(dailyItems, MAX_ANALYSIS_DAY_CONCURRENCY, async ({ date, index }) => {
-        const current = await prepareDailyContext(date, $('analysisAlignment').value);
+        const current = await rangeContext(date, source, signal);
         const requestedBounds = analysisWindowBounds();
         const offsetSeconds = index * 86400;
         const trWindow = statsWindowForSeries(current.rawSeries.tr, requestedBounds);
@@ -11974,12 +12379,13 @@
         return {
           date,
           index,
-          current,
-          quality,
+          current: index === dailyItems.length - 1 ? current : null,
+          quality: qualityCounters(quality),
           sourceItems: buildBandViolationSourceItems(source, trQuality, ceQuality, offsetSeconds)
         };
       })).filter(Boolean).sort((a, b) => a.index - b.index);
       if (!dailyResults.length) throw new Error(t('analysisNoSeries'));
+      signal?.throwIfAborted();
       const lastCurrent = dailyResults.at(-1).current;
       state.current = lastCurrent;
       state.analysis.rawSeries = lastCurrent.rawSeries;
@@ -12438,10 +12844,10 @@
       return rocofResultFromSources(type, source, current, dateList, sourceItems, quality, quality.qualityEvents || []);
     }
 
-    async function computeRocofRangeResult(source, dateList) {
+    async function computeRocofRangeResult(source, dateList, signal) {
       const dailyItems = dateList.map((date, index) => ({ date, index }));
       const dailyResults = (await mapWithConcurrency(dailyItems, MAX_ANALYSIS_DAY_CONCURRENCY, async ({ date, index }) => {
-        const current = await prepareDailyContext(date, $('analysisAlignment').value);
+        const current = await rangeContext(date, source, signal);
         const requestedBounds = analysisWindowBounds();
         const offsetSeconds = index * 86400;
         const trWindow = statsWindowForSeries(current.rawSeries.tr, requestedBounds);
@@ -12456,12 +12862,13 @@
         return {
           date,
           index,
-          current,
-          quality,
+          current: index === dailyItems.length - 1 ? current : null,
+          quality: qualityCounters(quality),
           sourceItems: buildBandViolationSourceItems(source, trQuality, ceQuality, offsetSeconds)
         };
       })).filter(Boolean).sort((a, b) => a.index - b.index);
       if (!dailyResults.length) throw new Error(t('analysisNoSeries'));
+      signal?.throwIfAborted();
       const lastCurrent = dailyResults.at(-1).current;
       state.current = lastCurrent;
       state.analysis.rawSeries = lastCurrent.rawSeries;
@@ -12471,10 +12878,10 @@
       return rocofResultFromSources('rocof', source, lastCurrent, dateList, dailyResults.flatMap(item => item.sourceItems), quality, quality.qualityEvents || []);
     }
 
-    async function computeQualityRangeResult(source, dateList) {
+    async function computeQualityRangeResult(source, dateList, signal) {
       const dailyItems = dateList.map((date, index) => ({ date, index }));
       const dailyResults = (await mapWithConcurrency(dailyItems, MAX_ANALYSIS_DAY_CONCURRENCY, async ({ date, index }) => {
-        const current = await prepareDailyContext(date, $('analysisAlignment').value);
+        const current = await rangeContext(date, source, signal);
         const bounds = analysisWindowBounds();
         const trQuality = analyzeRawQuality(analysisWindowSeries(current.rawSeries.tr), bounds);
         const ceQuality = analyzeRawQuality(analysisWindowSeries(current.rawSeries.de), bounds);
@@ -12484,10 +12891,10 @@
         return {
           index,
           date,
-          current,
-          trQuality,
-          ceQuality,
-          quality,
+          current: index === dailyItems.length - 1 ? current : null,
+          trQuality: qualityCounters(trQuality),
+          ceQuality: qualityCounters(ceQuality),
+          quality: qualityCounters(quality),
           heatmap: buildQualityHeatmap(heatmapBase, date, index, offsetSeconds),
           detailSources: qualityDetailSources(source, trQuality, ceQuality, offsetSeconds),
           frequencySummary: source === 'de'
@@ -12502,6 +12909,7 @@
       })).filter(Boolean).sort((a, b) => a.index - b.index);
 
       if (!dailyResults.length) throw new Error(t('analysisNoSeries'));
+      signal?.throwIfAborted();
       const lastCurrent = dailyResults.at(-1).current;
       state.current = lastCurrent;
       state.analysis.rawSeries = lastCurrent.rawSeries;
@@ -12568,7 +12976,6 @@
       const prepared = analysisInput || prepareAnalysisInput(type, source, current);
       const series = prepared.series;
       const sampleIntervalSeconds = prepared.sampling?.intervalSeconds || 1;
-      const timestamps = Array.from({ length: series.length }, (_, index) => index * sampleIntervalSeconds);
       const metadata = analysisMetadata(type, source, current, dateList, prepared.sampling);
       if (type === 'psd') {
         const dominant = workerResult || core.computeWelchPsd(series, workerAnalysisParameters('psd'));
@@ -12647,7 +13054,9 @@
         };
       }
       if (type === 'crossCorrelation') {
-        const corr = workerResult || core.computeCrossCorrelation(prepared.a, prepared.b, { maxLagSeconds: 30, sampleIntervalSeconds });
+        const corr = workerResult || core.computeCrossCorrelation(prepared.a, prepared.b, workerAnalysisParameters(type));
+        const classification = corr.classification === 'common-mode-indicator' ? t('classCommonModeIndicator') : t('corrWeak');
+        const bounds = analysisWindowBounds();
         return {
           type,
           title: t(analysisDefinition(type).titleKey),
@@ -12657,11 +13066,12 @@
             [t('bestLag'), secondsValue(corr.bestAbsoluteLagSeconds, 0)],
             [t('kpiCorrelation'), fmt(corr.bestAbsoluteCorrelation, 4)],
             [t('negativeCorrelation'), fmt(corr.bestNegativeCorrelation, 4)],
-            [t('classification'), t('classCommonModeIndicator')],
-            [t('qualityCoverage'), percent(current.overall.pairedCount / 86400)]
+            [t('classification'), classification],
+            [t('qualityCoverage'), percent(prepared.sampling.validSamples / Math.max(1, prepared.a.length))]
           ],
-          events: [{ start: 0, end: 86400, type: t('analysisCrossCorrelation'), value: corr.bestAbsoluteCorrelation, classification: t('classCommonModeIndicator') }],
+          events: corr.status === 'available' ? [{ ...bounds, type: t('analysisCrossCorrelation'), value: corr.bestAbsoluteCorrelation, classification }] : [],
           tableRows: [
+            { metric: t('pairedSampleSupport'), value: (corr.bestPairCount || 0) + ' / ' + corr.minimumPairCount },
             { metric: t('bestLag'), value: secondsValue(corr.bestAbsoluteLagSeconds, 0) },
             { metric: t('kpiCorrelation'), value: fmt(corr.bestAbsoluteCorrelation, 4) },
             { metric: t('negativeCorrelation'), value: fmt(corr.bestNegativeCorrelation, 4) }
@@ -12672,13 +13082,14 @@
         };
       }
       if (type === 'coherence') {
-        const targetHz = Number($('bandMin').value) || 0.12;
         const result = workerResult || {
           coherence: core.computeMagnitudeSquaredCoherence(prepared.a, prepared.b, workerAnalysisParameters('coherence')),
           crossPsd: core.computeCrossPowerSpectralDensity(prepared.a, prepared.b, workerAnalysisParameters('coherence'))
         };
         const coh = result.coherence;
-        const crossPsd = result.crossPsd;
+        const peak = coh.points.find(point => point.frequencyHz === coh.maxCoherenceFrequencyHz && Number.isFinite(point.coherence));
+        const phase = peak && Number.isFinite(peak.phaseDegrees) ? fmt(peak.phaseDegrees, 1) + '°' : '—';
+        const classification = coh.segmentCount >= 4 && peak?.coherence >= 0.7 ? t('classCoherentCandidate') : t('lowConfidence');
         return {
           type,
           title: t(analysisDefinition(type).titleKey),
@@ -12686,13 +13097,13 @@
           metadata,
           cards: [
             [t('coherence'), fmt(coh.maxCoherence, 3)],
-            [t('phaseDifference'), `${fmt(crossPsd.selectedPhaseDegrees, 1)}°`],
-            [t('dominantFrequency'), `${fmt(coh.maxCoherenceFrequencyHz || targetHz, 3)} Hz`],
-            [t('classification'), crossPsd.phaseConfidence === 'low' ? t('lowConfidence') : t('classCoherentCandidate')]
+            [t('phaseDifference'), phase],
+            [t('dominantFrequency'), peak ? fmt(peak.frequencyHz, 3) + ' Hz' : '—'],
+            [t('classification'), classification]
           ],
-          events: [{ start: 0, end: 86400, type: t('analysisCoherence'), value: coh.maxCoherence, classification: t('classCommonModeIndicator') }],
+          events: peak ? [{ ...analysisWindowBounds(), type: t('analysisCoherence'), value: coh.maxCoherence, classification }] : [],
           tableRows: [
-            { frequency: `${fmt(coh.maxCoherenceFrequencyHz || targetHz, 4)} Hz`, coherence: fmt(coh.maxCoherence, 3), phase: `${fmt(crossPsd.selectedPhaseDegrees, 1)}°` }
+            { frequency: peak ? fmt(peak.frequencyHz, 4) + ' Hz' : '—', coherence: fmt(coh.maxCoherence, 3), phase: phase }
           ],
           chart: { kind: 'line', xKind: 'frequency', series: [{ name: t('coherence'), data: coh.points.map(point => [point.frequencyHz, point.coherence]) }] },
           methodology: t('methodCoherence'),
@@ -13670,6 +14081,7 @@
     }
 
     function renderGenericAnalysisChart(result) {
+      setAnalysisPlaceholder(null);
       if (!state.oscillationChart) return;
       state.oscillationChart.off('click');
       const richAnalysisChart = result.chart.kind === 'quality' || result.chart.kind === 'stats' || result.chart.kind === 'bandViolation' || result.chart.kind === 'rocof';
@@ -16065,7 +16477,7 @@
       const buildTimeUtc = document.querySelector('meta[name="gridfreq-build-time"]')?.content || 'unknown';
       return {
         appVersion: '1.1.0',
-        analysisVersion: '2026.07.spectral-audit',
+        analysisVersion: '2026.12.astra-6.3',
         buildCommitSha,
         buildTimeUtc,
         dataSchemaVersion: String(state.auto.manifest?.schemaVersion || 1),
@@ -16076,6 +16488,13 @@
           dateMode: $('analysisDateMode')?.value || 'single',
           dateRange: dateList,
           timeWindowSeconds: [windowBounds.start, windowBounds.end],
+          nominalHz: state.settings.nominalFrequency,
+          validRangeHz: [state.settings.validMin, state.settings.validMax],
+          repeatedValueSeconds: Number($('repeatedValueSeconds').value),
+          maxGapSeconds: state.settings.maxGapSeconds,
+          manifestUpdatedAtUtc: current?.manifestUpdatedAtUtc || null,
+          dataMode: current?.dataMode || state.dataMode,
+          calculation: shouldUseAnalysisWorker(type) ? workerAnalysisParameters(type) : undefined,
           alignment: $('analysisAlignment')?.value || state.settings.alignmentMode,
           resolution: (type === 'quality' || type === 'stats' || type === 'events' || type === 'rocof' || isSpectralAnalysis(type)) ? '1s' : ($('analysisResolution')?.value || 'auto'),
           calculationResolution: isSpectralAnalysis(type) ? '1s' : undefined,
@@ -16206,6 +16625,7 @@
         ? `<div class="oscillation-damping-panel">
             <strong>${escapeHtml(t('oscillationDampingPanelTitle'))}</strong>
             <dl>
+              ${row(t('oscDampingLabel'), t(({ 'envelope-regression': 'dampEnvelope', 'log-decrement': 'dampLog', 'damped-sinusoid-fit': 'dampFit', 'matrix-pencil': 'dampPencil' })[damping.dampingMethod]))}
               ${row(t('oscThDampingRatio'), oscillationDampingText(damping))}
               ${row(t('oscillationTimeConstant'), secondsValue(damping.timeConstantSeconds, 1))}
               ${row(t('oscillationFitR2'), fmt(damping.fitR2, 3))}
@@ -16348,20 +16768,15 @@
     }
 
     function renderReportPreview() {
-      const root = $('reportPreview');
+      const root = $('analysisReportPreview');
+      $('analysisExport').hidden = !state.analysis.lastResult;
       if (!root) return;
       const result = state.analysis.lastResult;
-      const reportLang = $('reportLanguageSelect')?.value || lang;
-      const trt = (key, vars) => {
-        let val = i18n[reportLang]?.[key] ?? i18n.tr[key] ?? key;
-        if (vars) {
-          Object.entries(vars).forEach(([k, v]) => {
-            val = String(val).replace(new RegExp(`\\{${k}\\}`, 'g'), v);
-          });
-        }
-        return val;
-      };
-      const parts = new Set([...document.querySelectorAll('.report-part:checked')].map(input => input.value));
+      const reportLang = lang;
+      const trt = t;
+      const dates = result?.metadata?.parameters?.dateRange || [];
+      const range = [...new Set([dates[0], dates.at(-1)].filter(Boolean))].map(displayDate).join(' – ');
+      const parts = new Set(['summary', 'quality', 'methodology', 'limitations']);
       if (!result) {
         root.innerHTML = `<p>${trt('reportPreviewEmpty')}</p>`;
         return;
@@ -16372,8 +16787,8 @@
       root.innerHTML = `
         <section class="print-section">
           <h2>${text.title}</h2>
-          <p><strong>${result.title}</strong> • ${displayDate(state.current?.date)} • ${result.metadata.generatedAt}</p>
-          <p>${result.description || ''}</p>
+          <p><strong>${escapeHtml(result.title)}</strong> • ${escapeHtml(range)} • ${escapeHtml(result.metadata.generatedAt)}</p>
+          <p>${escapeHtml(result.description || '')}</p>
         </section>
         ${parts.has('summary') ? `<section class="print-section"><h3>${text.summary}</h3><ul>${(result.cards || []).map(normalizeAnalysisCard).map(card => `<li>${escapeHtml(card.label)}: ${escapeHtml(card.value)}</li>`).join('')}</ul>${reportTableHtml(result)}</section>` : ''}
         ${parts.has('quality') ? `<section class="print-section"><h3>${text.quality}</h3><p>${trt('qualityCoverage')}: ${percent(1 - (result.metadata?.sampling?.missingRatio || 0))}</p><p>${samplingReportText(result.metadata?.sampling)}</p></section>` : ''}
@@ -16601,13 +17016,13 @@
       preparePrintChartSnapshots();
       const cleanup = () => cleanupPrintArtifacts();
       window.addEventListener('afterprint', cleanup, { once: true });
-      const timer = setTimeout(cleanup, 250);
+      const timer = setTimeout(cleanup, 120000);
       document.body.dataset.printCleanupTimer = String(timer);
       window.print();
     }
 
     function preparePrintChartSnapshots() {
-      const preview = $('reportPreview');
+      const preview = $('analysisReportPreview');
       if (!preview || !state.oscillationChart || !state.analysis.lastResult) return [];
       let url = '';
       try {
@@ -16706,6 +17121,7 @@
       if ($('statsBandMinHz')) $('statsBandMinHz').value = s.statsBandMinHz ?? 49.90;
       if ($('statsBandMaxHz')) $('statsBandMaxHz').value = s.statsBandMaxHz ?? 50.10;
       $('oscThreshold').value = s.thresholdMhz;
+      $('oscDampingMethod').value = s.oscDampingMethod || oscillationDefaultParameters().dampingMethod;
       if ($('oscThresholdMode')) $('oscThresholdMode').value = s.oscillationThresholdMode || oscillationDefaultParameters().thresholdMode;
       $('windowSec').value = s.windowSec;
       $('stepSec').value = s.stepSec;
@@ -16770,6 +17186,7 @@
         statsBandMinHz: Number($('statsBandMinHz')?.value || 49.90),
         statsBandMaxHz: Number($('statsBandMaxHz')?.value || 50.10),
         thresholdMhz: Number($('oscThreshold').value),
+        oscDampingMethod: $('oscDampingMethod').value,
         oscillationThresholdMode: $('oscThresholdMode')?.value || oscillationDefaultParameters().thresholdMode,
         windowSec: Number($('windowSec').value),
         stepSec: Number($('stepSec').value),
@@ -17164,6 +17581,17 @@
         tabSettings: 'Ayarlar',
         dateSelectLabel: 'Tarih Seçimi',
         calToggleText: 'Tarih seçin',
+        appHome: 'GridFreq ana sayfa',
+        appTabs: 'Uygulama sekmeleri',
+        switchLanguage: 'TR | EN – İngilizceye geç',
+        chartSettings: 'Grafik ayarları',
+        chartLayers: 'Grafik katmanları',
+        deviationPeriod: 'Zaman sapması dönemi',
+        previousDay: 'Önceki gün',
+        nextDay: 'Sonraki gün',
+        previousMonth: 'Önceki ay',
+        nextMonth: 'Sonraki ay',
+        analysisStartHint: 'Tarih, kaynak ve analiz türünü seçip Çalıştır düğmesine basın. Sonuçlar burada gösterilecek.',
         alignmentLabel: 'Zaman eşleştirme',
         manualOffsetGraphLabel: 'Türkiye–Kıta Avrupası saat farkı',
         diffLabel: 'Grafikte fark',
@@ -17193,6 +17621,8 @@
         bandMinLabel: 'Alt bant (Hz)',
         bandMaxLabel: 'Üst bant (Hz)',
         oscThresholdLabel: 'Filtrelenmiş genlik olay eşiği (mHz)',
+        oscDampingLabel: 'Sönümleme yöntemi', dampEnvelope: 'Zarf regresyonu', dampLog: 'Logaritmik azalma',
+        dampFit: 'Sönümlü sinüs uyumu', dampPencil: 'Matrix Pencil (tek mod)',
         oscThresholdModeLabel: 'Eşik modu',
         oscThresholdModeFixed: 'Sabit eşik',
         oscThresholdModeAdaptive: 'MAD tabanlı adaptif eşik',
@@ -17495,6 +17925,17 @@
         tabSettings: 'Settings',
         dateSelectLabel: 'Date Selection',
         calToggleText: 'Select date',
+        appHome: 'GridFreq home',
+        appTabs: 'Application tabs',
+        switchLanguage: 'TR | EN – Switch to Turkish',
+        chartSettings: 'Chart settings',
+        chartLayers: 'Chart layers',
+        deviationPeriod: 'Time deviation period',
+        previousDay: 'Previous day',
+        nextDay: 'Next day',
+        previousMonth: 'Previous month',
+        nextMonth: 'Next month',
+        analysisStartHint: 'Select a date, source and analysis, then choose Run to see the results here.',
         alignmentLabel: 'Time Alignment',
         manualOffsetGraphLabel: 'Türkiye–Continental Europe hour offset',
         diffLabel: 'Show difference',
@@ -17524,6 +17965,8 @@
         bandMinLabel: 'Lower band (Hz)',
         bandMaxLabel: 'Upper band (Hz)',
         oscThresholdLabel: 'Filtered amplitude event threshold (mHz)',
+        oscDampingLabel: 'Damping method', dampEnvelope: 'Envelope regression', dampLog: 'Logarithmic decrement',
+        dampFit: 'Damped sinusoid fit', dampPencil: 'Matrix Pencil (single mode)',
         oscThresholdModeLabel: 'Threshold mode',
         oscThresholdModeFixed: 'Fixed threshold',
         oscThresholdModeAdaptive: 'MAD-based adaptive threshold',
@@ -18162,7 +18605,7 @@
         dataSourcesTimeBullet4: 'Eksik örnekler gerçek ölçüm gibi interpolasyonla oluşturulmaz; binary seride eksik değer olarak korunur ve kalite hesaplarına yansır.',
         dataSourcesQualityTitle: 'Veri işleme ve kalite',
         dataSourcesQualityBullet1: 'Tarih ve saat damgaları ayrıştırılır, geçersiz zaman kayıtları sayılır.',
-        dataSourcesQualityBullet2: '49–51 Hz dışındaki frekans değerleri geçersiz frekans örneği olarak işaretlenir.',
+        dataSourcesQualityBullet2: 'Arşiv 46,7233–53,2767 Hz değerlerini saklar. Analiz sınırları ayarlardan değiştirilebilir.',
         dataSourcesQualityBullet3: 'Yinelenen saniye kayıtları sayılır; son değer korunurken kalite puanı etkilenir.',
         dataSourcesQualityBullet4: 'Eksik örnek sayısı, beklenen yerel gün uzunluğu ve geçerli örnek sayısından hesaplanır.',
         dataSourcesQualityBullet5: 'Günlük .frequency.i16 dosyaları, meta.json, minute.json ve hourly.json özetleri üretilir.',
@@ -18348,6 +18791,10 @@
         statsGroupShape: 'Dağılım şekli',
         statsMean: 'Ortalama',
         statsMedian: 'Medyan',
+        nadirRecovery: 'Minimumdan banda dönüş', zenithRecovery: 'Maksimumdan banda dönüş',
+        recoveryHelp: 'Bant dışı uç değerden ilk bant içi örneğe kadar geçen süre. Arada kesinti varsa veya dönüş gözlenmediyse değer verilmez.',
+        statsTimeHelp: 'Seçili nominal frekansa göre yalnız iyi kaliteli örneklerde biriken sapma.',
+        pairedSampleSupport: 'Eşleşen örnek / gerekli', corrWeak: 'Ortak hareket belirsiz',
         statsVariance: 'Varyans',
         statsStdDev: 'Standart Sapma',
         statsMeanAbsDeviation50: 'Ortalama Mutlak Sapma (50 Hz)',
@@ -18535,7 +18982,7 @@
         methodPsd: 'Welch PSD, gün içindeki baskın düşük frekanslı bileşeni ve gürültü tabanını özetler.',
         methodSpectrogram: 'Spektrogram, 10 dakikalık pencerelerde baskın frekansın zamanla değişimini gösterir.',
         methodCrossCorrelation: 'Çapraz korelasyon, Türkiye ve Kıta Avrupası serileri arasındaki en güçlü gecikmeli benzerliği arar.',
-        methodCoherence: 'Koherens ve faz, seçilen frekansta ortak hareketin tutarlılığını tahmin eder.',
+        methodCoherence: 'Faz, en yüksek koherensle aynı frekansta hesaplanır. Faz işareti Kıta Avrupası eksi Türkiye olarak tanımlıdır.',
         methodEvents: 'Bant ihlali analizi, 1 saniyelik canonical Good Quality veride alt/üst frekans bandı dışındaki ardışık saniyeleri olay olarak gruplar.',
         methodTrend: 'Trend görünümü saatlik/günlük hata ölçülerini özetler.',
         methodStats: 'Temel istatistikler, Missing/Invalid/Duplicate Timestamp/YD olayları elendikten sonra kalan saniyelik good-quality canonical örneklerin dağılımını hesaplar.',
@@ -18590,6 +19037,7 @@
         oscillationDampingStatus: 'Damping durumu',
         reportLimitations: 'Sonuçlar veri kalitesi, hizalama seçimi, eksik saniyeler ve kaynak revizyonlarından etkilenebilir.',
         reportsTitle: 'Raporlar',
+        analysisExportLabel: 'Analiz raporu ve dışa aktarma', analysisPrintLabel: 'Yazdır / PDF',
         reportJsonBtn: 'JSON',
         reportCsvBtn: 'CSV',
         reportPrintBtn: 'PDF',
@@ -18971,7 +19419,7 @@
         dataSourcesTimeBullet4: 'Missing samples are not invented as real measurements by interpolation; they are preserved as missing values in the binary series and reflected in quality metrics.',
         dataSourcesQualityTitle: 'Data processing and quality',
         dataSourcesQualityBullet1: 'Date and timestamp fields are parsed, and invalid time records are counted.',
-        dataSourcesQualityBullet2: 'Frequency values outside 49–51 Hz are marked as invalid frequency samples.',
+        dataSourcesQualityBullet2: 'The archive stores 46.7233–53.2767 Hz. Analysis limits are configurable in Settings.',
         dataSourcesQualityBullet3: 'Duplicate second records are counted; the latest value is kept and the quality score is affected.',
         dataSourcesQualityBullet4: 'Missing samples are calculated from expected local day length and valid sample count.',
         dataSourcesQualityBullet5: 'Daily .frequency.i16 files, meta.json, minute.json, and hourly.json summaries are generated.',
@@ -19157,6 +19605,10 @@
         statsGroupShape: 'Distribution shape',
         statsMean: 'Mean',
         statsMedian: 'Median',
+        nadirRecovery: 'Return to band from minimum', zenithRecovery: 'Return to band from maximum',
+        recoveryHelp: 'Elapsed time from the out-of-band extreme to the first in-band sample. Unavailable across gaps or without an observed return.',
+        statsTimeHelp: 'Deviation accumulated across good samples using the selected nominal frequency.',
+        pairedSampleSupport: 'Paired samples / required', corrWeak: 'Uncertain shared motion',
         statsVariance: 'Variance',
         statsStdDev: 'Standard Deviation',
         statsMeanAbsDeviation50: 'Mean Absolute Deviation (50 Hz)',
@@ -19344,7 +19796,7 @@
         methodPsd: 'Welch PSD summarizes the dominant low-frequency component and noise floor within the day.',
         methodSpectrogram: 'The spectrogram tracks dominant frequency changes across 10-minute windows.',
         methodCrossCorrelation: 'Cross-correlation searches for the strongest delayed similarity between Türkiye and Continental Europe.',
-        methodCoherence: 'Coherence and phase estimate shared motion at the selected frequency.',
+        methodCoherence: 'Phase is reported at peak coherence, using the Continental Europe phase minus the Türkiye phase.',
         methodEvents: 'Band violation analysis groups consecutive one-second canonical Good Quality samples outside the lower/upper frequency band.',
         methodTrend: 'The trend view summarizes hourly and daily error metrics.',
         methodStats: 'Basic statistics describe the distribution of one-second good-quality canonical samples after excluding Missing, Invalid, Duplicate Timestamp, and RV events.',
@@ -19399,6 +19851,7 @@
         oscillationDampingStatus: 'Damping status',
         reportLimitations: 'Results may be affected by data quality, alignment mode, missing seconds, and source revisions.',
         reportsTitle: 'Reports',
+        analysisExportLabel: 'Analysis report and export', analysisPrintLabel: 'Print / PDF',
         reportJsonBtn: 'JSON',
         reportCsvBtn: 'CSV',
         reportPrintBtn: 'PDF',
@@ -19601,7 +20054,10 @@
       regionsTimeDeviationTitle: 'Elektriksel zaman sapması',
       regionsTimeDeviationDesc: 'Sapma, ∫(f − 50 Hz) / 50 Hz dt yaklaşımıyla hesaplanır; eksik örnekler gerçek veri gibi doldurulmaz.',
       regionsPeriodLatest: 'Son gün',
-      regionsPeriodMonth: 'Son ay',
+      regionsPeriodMonth: 'Ay başından beri',
+      regionsDailySummary: 'Günlük kapsama ve sapma',
+      regionsDateLabel: 'Tarih',
+      regionsValidLabel: 'Geçerli / beklenen (s)',
       regionsPeriodCustom: 'Özel dönem',
       regionsControlTitle: 'Kontrol katmanları',
       regionsControlDesc: 'PFK, SFK ve Tersiyer terimleri bölgesel frekans kontrolünü yorumlamak için kısa bağlam sağlar.',
@@ -19649,7 +20105,10 @@
       regionsTimeDeviationTitle: 'Electrical time deviation',
       regionsTimeDeviationDesc: 'Deviation is calculated with the ∫(f − 50 Hz) / 50 Hz dt approximation; missing samples are not invented as real data.',
       regionsPeriodLatest: 'Latest day',
-      regionsPeriodMonth: 'Latest month',
+      regionsPeriodMonth: 'Month to date',
+      regionsDailySummary: 'Daily coverage and deviation',
+      regionsDateLabel: 'Date',
+      regionsValidLabel: 'Valid / expected (s)',
       regionsPeriodCustom: 'Custom period',
       regionsControlTitle: 'Control layers',
       regionsControlDesc: 'FCR, aFRR, and mFRR provide short context for regional frequency control.',
@@ -19691,6 +20150,10 @@
     }
 
     function applyTranslations() {
+      if (document.documentElement.lang !== lang) document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+        el.setAttribute('aria-label', t(el.dataset.i18nAria));
+      });
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         el.textContent = t(key);

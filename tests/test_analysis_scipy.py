@@ -169,4 +169,3 @@ def test_damping_methods_against_independent_fits(sigma, amplitude):
     reduced = left[:, :2].T @ hankel[1:] @ right[:2].T @ np.diag(1/singular[:2])
     pole = np.log(np.linalg.eigvals(reduced)[0])
     check("Matrix pencil via SVD", [pencil["dampingConstantPerSecond"], pencil["dampedFrequencyHz"]], [pole.real, abs(pole.imag)/(2*np.pi)])
-

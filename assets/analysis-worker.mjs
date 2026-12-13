@@ -63,6 +63,7 @@ function runAnalysis(type, payload, parameters) {
 
 export function typed(value) {
   if (!value) return new Float64Array();
+  if (value instanceof Float64Array) return value;
   if (ArrayBuffer.isView(value)) return Float64Array.from(value);
   if (value instanceof ArrayBuffer) return new Float64Array(value);
   return Float64Array.from(value, numericSample);

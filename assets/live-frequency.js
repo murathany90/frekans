@@ -615,7 +615,7 @@
         }
       },
       legend: { top: 0 },
-      grid: { left: 52, right: 20, top: 54, bottom: 54 },
+      grid: { left: 52, right: 24, top: 54, bottom: 80 },
       xAxis: { type: "time", boundaryGap: false },
       yAxis: { type: "value", scale: true, axisLabel: { formatter: (value) => Number(value).toFixed(3) } },
       dataZoom: [
@@ -631,7 +631,7 @@
       silent: true,
       symbol: "none",
       data: [
-        { yAxis: NOMINAL_HZ, lineStyle: { color: "#17212b", width: 1 }, label: { formatter: "50.000 Hz" } }
+        { yAxis: NOMINAL_HZ, lineStyle: { color: "#17212b", width: 1 }, label: { formatter: "50.000 Hz", position: "insideEndTop", backgroundColor: "rgba(255,255,255,.9)", padding: [2, 4] } }
       ]
     };
   }

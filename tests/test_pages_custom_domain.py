@@ -17,7 +17,6 @@ def test_build_site_requires_custom_domain_files(monkeypatch, tmp_path):
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr(build_site_module, "build_manifest", lambda _data_root: None)
     monkeypatch.setattr(build_site_module, "validate_data_root", lambda _data_root: {"issues": []})
-    monkeypatch.setattr(build_site_module, "write_storage_report", lambda _validation: None)
 
     with pytest.raises(FileNotFoundError, match="CNAME"):
         build_site_module.build_site(tmp_path / "data", tmp_path / "dist")
@@ -36,7 +35,6 @@ def test_build_site_copies_domain_seo_files(monkeypatch, tmp_path):
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr(build_site_module, "build_manifest", lambda _data_root: None)
     monkeypatch.setattr(build_site_module, "validate_data_root", lambda _data_root: {"issues": []})
-    monkeypatch.setattr(build_site_module, "write_storage_report", lambda _validation: None)
 
     build_site_module.build_site(tmp_path / "data", tmp_path / "dist")
 
@@ -45,3 +43,25 @@ def test_build_site_copies_domain_seo_files(monkeypatch, tmp_path):
     assert (tmp_path / "dist" / "sitemap.xml").exists()
     assert (tmp_path / "dist" / "site.webmanifest").exists()
     assert (tmp_path / "dist" / "404.html").exists()
+
+
+def test_site_build_generates_only_inside_dist(tmp_path, monkeypatch):
+    write_minimal_site(tmp_path)
+    monkeypatch.chdir(tmp_path)
+    package = tmp_path / build_site_module.REPORTS_PACKAGE
+    package.mkdir(parents=True)
+    (package / "manifest.json").write_text("{}")
+    data = tmp_path / "data"
+    (data / "manifest.json").write_text("original")
+    def generate(root):
+        (root / "generated.txt").write_text("generated")
+
+    monkeypatch.setattr(build_site_module, "generate_reports_pdfs", generate)
+    monkeypatch.setattr(build_site_module, "build_manifest", lambda root: (root / "manifest.json").write_text("new"))
+    monkeypatch.setattr(build_site_module, "validate_data_root", lambda root: {"issues": []})
+    dist = tmp_path / "dist"
+    build_site_module.build_site(data, dist, require_domain_files=False)
+    assert (data / "manifest.json").read_text() == "original"
+    assert not (package / "generated.txt").exists()
+    assert (dist / "data/manifest.json").read_text() == "new"
+    assert (dist / build_site_module.REPORTS_PACKAGE / "generated.txt").exists()
