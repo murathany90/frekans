@@ -115,6 +115,14 @@ jobs:
             args+=(--check-inventory)
           fi
           python scripts/fetch_netztransparenz.py "${args[@]}" --source "${SOURCE_INPUT:-auto}"
+          if [ "$DRY_RUN" != "true" ]; then
+            python -c 'import json; print("partial=" + str(json.load(open("data/status.json"))["netztransparenz"]["status"] == "partial").lower())' >> "$GITHUB_OUTPUT"
+            if [ "$GITHUB_REF" = "refs/heads/main" ]; then
+              python scripts/retention_manager.py --apply
+            else
+              python scripts/retention_manager.py
+            fi
+          fi
           if [ -n "$(git status --porcelain -- data ':!data/status.json')" ]; then
             echo "archive_changed=true" >> "$GITHUB_OUTPUT"
           fi
@@ -127,7 +135,9 @@ jobs:
       - name: Build site
         id: build
         if: steps.fetch.outputs.archive_changed == 'true'
-        run: python scripts/build_site.py
+        run: |
+          python scripts/build_site.py
+          python scripts/pages_capacity.py
 
       - name: Run tests
         id: tests
@@ -209,7 +219,7 @@ jobs:
           fi
 
       - name: Comment or open issue on failure
-        if: failure() && github.event.inputs.dry_run != 'true'
+        if: (failure() || steps.fetch.outputs.partial == 'true') && github.event.inputs.dry_run != 'true'
         env:
           ISSUE_LABEL: automation/netztransparenz-update
           ISSUE_TITLE: Netztransparenz frekans veri güncelleme sorunu
@@ -263,7 +273,7 @@ jobs:
             }
 
       - name: Close issue on recovery
-        if: success() && github.event.inputs.dry_run != 'true'
+        if: success() && steps.fetch.outputs.partial != 'true' && github.event.inputs.dry_run != 'true'
         env:
           ISSUE_LABEL: automation/netztransparenz-update
           ISSUE_TITLE: Netztransparenz frekans veri güncelleme sorunu
@@ -293,6 +303,7 @@ jobs:
             const existing = issues.find(issue => issue.title === title);
             if (!existing) return;
             const netz = status.netztransparenz || {};
+            if (netz.status !== "success" || netz.lastError || (netz.incompleteDates || []).length || (netz.missingDates || []).length) return;
             await github.rest.issues.createComment({
               owner: context.repo.owner,
               repo: context.repo.repo,

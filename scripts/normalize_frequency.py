@@ -490,6 +490,9 @@ def day_output_paths(package: DayPackage, data_root: Path) -> dict[str, Path]:
 
 def write_day_outputs(package: DayPackage, data_root: str | Path = "data") -> dict[str, Path]:
     root = Path(data_root)
+    from scripts.retention_manager import is_expired
+    if is_expired(root, package.local_date):
+        raise ValueError(f"Date {package.local_date} is outside the retained archive")
     paths = day_output_paths(package, root)
     write_frequency_i16(paths["frequency"], package.encoded)
     write_json(paths["minute"], package.minute)

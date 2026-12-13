@@ -24,6 +24,7 @@ import requests
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from scripts.retention_manager import is_expired
 from scripts.import_netztransparenz import infer_repeated_hour, local_day_info, local_second_to_day_index
 from scripts.netztransparenz_client import NetztransparenzApiError, authorized_request
 from scripts.normalize_frequency import (
@@ -160,10 +161,17 @@ def find_missing_dates(
 
     for day in date_range(start, min(end, current_day)):
         local_date = day.isoformat()
+        if is_expired(root, local_date):
+            continue
         meta = read_existing_meta(root, local_date)
         if is_existing_valid(root, local_date):
             existing_valid.append(local_date)
-            continue
+            # Critical or incomplete automatic days remain usable for display,
+            # but must be eligible for another fetch.
+            if meta.get("sourceMethod") not in ("api", "official_zip") or (
+                meta.get("status") == "complete" and meta.get("forwardFilledSeconds", 0) == 0
+            ):
+                continue
         if day > latest_published:
             not_yet_published.append(local_date)
             continue
@@ -632,7 +640,10 @@ def write_daily_data(
     for local_date, samples in sorted(normalized.samples_by_day.items()):
         previous_meta = read_existing_meta(root, local_date)
         previous_valid = previous_meta and is_existing_valid(root, local_date)
-        if previous_valid and not force and (not refresh or previous_meta.get("sourceMethod") not in ("api", "official_zip")):
+        if is_expired(root, local_date):
+            continue
+        if previous_valid and not force and (previous_meta.get("sourceMethod") not in ("api", "official_zip") or (
+                not refresh and previous_meta.get("status") == "complete" and not previous_meta.get("forwardFilledSeconds", 0))):
             written.append({"date": local_date, "status": "unchanged", "reason": "existing_valid", "sourceMethod": previous_meta.get("sourceMethod", "manual")})
             continue
         local_day = parse_iso_date(local_date)
@@ -902,6 +913,7 @@ def update_status(data_root: str | Path, summary: dict[str, Any]) -> None:
         "missingDates": summary.get("missingDates", []),
         "notYetPublishedDates": summary.get("notYetPublishedDates", []),
         "invalidDates": summary.get("invalidDates", []),
+        "incompleteDates": summary.get("incompleteDates", []),
         "lastError": last_error,
     }
     updated = {
@@ -964,7 +976,8 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         summary["status"] = "success"
         return summary
 
-    dates_to_attempt = [day.isoformat() for day in date_range(requested_start, requested_end)]
+    dates_to_attempt = [day.isoformat() for day in date_range(requested_start, requested_end)
+                        if not is_expired(data_root, day.isoformat())]
     candidate_dates = dates_to_attempt
     if args.fill_missing and not args.force:
         candidate_dates = list(summary["missingDates"])
@@ -1055,6 +1068,9 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
             update_manifest(data_root)
         published_through = max(lag_cutoff, summary["latestPublishedDate"] or "")
         absent = [day for day in dates_to_attempt if not is_existing_valid(data_root, day)]
+        summary["incompleteDates"] = [day for day in dates_to_attempt if is_existing_valid(data_root, day)
+                                      and (read_existing_meta(data_root, day).get("status") != "complete"
+                                           or read_existing_meta(data_root, day).get("forwardFilledSeconds", 0))]
         summary["notYetPublishedDates"] = [day for day in absent if day > published_through]
         summary["missingDates"] = [day for day in absent if day <= published_through]
         summary["invalidDates"] = [day for day in summary["invalidDates"] if day in absent]

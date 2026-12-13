@@ -30,3 +30,10 @@ No application, workflow, data archive or analysis algorithm changes are include
 Reference: [e7185936](https://github.com/murathany90/frekans/commit/e71859363e84ffc968b8aec1b9dd71218be62ecd).
 
 Existing capabilities documented at this baseline: browser-based daily frequency comparison and analysis, regional views, data quality and reports, automated historical updates, and a delayed GridRadar view. See the [commit history](https://github.com/murathany90/frekans/commits/main/) for individual changes. This entry records the observed baseline rather than inventing a retrospective release.
+
+### Retention and update safety (unreleased)
+
+- Preserve validated TEİAŞ days on mixed-success runs; keep partial source alerts open.
+- Retry incomplete automatic Netztransparenz days and report their coverage separately.
+- Add guarded, calendar-based retention plans, persisted cutoff and Pages capacity forecasts without external storage.
+- Skip heartbeat-only Pages builds when the deployed commit can be verified.

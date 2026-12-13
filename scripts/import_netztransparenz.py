@@ -221,6 +221,11 @@ def main() -> int:
         root = root.parent.parent
     if not packages:
         raise ValueError("No valid Netztransparenz samples found")
+    from scripts.retention_manager import is_expired
+    packages = {day: package for day, package in packages.items() if not is_expired(root, package.local_date)}
+    if not packages:
+        print("All imported dates are outside the retained archive; no changes.")
+        return 0
     for package in packages.values():
         write_day_outputs(package, root)
     manifest = build_manifest(root)

@@ -10,6 +10,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts.discover_teias import discover_teias_entries
+from scripts.retention_manager import is_expired
 from scripts.fetch_teias import process_entry, write_status
 from scripts.normalize_frequency import build_manifest, utc_now_iso
 
@@ -38,6 +39,8 @@ def run_teias_backfill(output_root: Path, request_delay: float = 0.25) -> dict:
     }
     for index, day in enumerate(date_range(date(2026, 1, 1), end)):
         iso = day.isoformat()
+        if is_expired(output_root, iso):
+            continue
         entry = by_date.get(iso)
         if not entry:
             report["notPublished"].append(iso)

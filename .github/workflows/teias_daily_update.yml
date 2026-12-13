@@ -34,7 +34,18 @@ jobs:
 
       - name: Fetch last 14 TEIAS days
         id: fetch
-        run: python scripts/fetch_teias.py --lookback-days 14 --discovery-retries 5 --discovery-timeout 90 --discovery-delay 3 --download-retries 5 --download-timeout 180
+        run: |
+          python scripts/fetch_teias.py --lookback-days 14 --discovery-retries 5 --discovery-timeout 90 --discovery-delay 3 --download-retries 5 --download-timeout 180
+          python -c 'import json; print("partial=" + str(json.load(open("data/status.json"))["status"] == "partial").lower())' >> "$GITHUB_OUTPUT"
+
+      - name: Apply validated retention on main only
+        id: retention
+        run: |
+          if [ "$GITHUB_REF" = "refs/heads/main" ]; then
+            python scripts/retention_manager.py --apply
+          else
+            python scripts/retention_manager.py
+          fi
 
       - name: Rebuild manifest
         id: manifest
@@ -83,6 +94,7 @@ jobs:
           FAILED_STEP="TEIAS daily update"
           if [ "${{ steps.deps.outcome }}" = "failure" ]; then FAILED_STEP="Install Python dependencies"; fi
           if [ "${{ steps.fetch.outcome }}" = "failure" ]; then FAILED_STEP="Fetch last 14 TEIAS days"; fi
+          if [ "${{ steps.retention.outcome }}" = "failure" ]; then FAILED_STEP="Retention validation"; fi
           if [ "${{ steps.manifest.outcome }}" = "failure" ]; then FAILED_STEP="Rebuild manifest"; fi
           if [ "${{ steps.validate.outcome }}" = "failure" ]; then FAILED_STEP="Validate data"; fi
           if [ "${{ steps.tests.outcome }}" = "failure" ]; then FAILED_STEP="Run tests"; fi
@@ -108,7 +120,7 @@ jobs:
           fi
 
       - name: Comment or open issue on failure
-        if: failure()
+        if: failure() || steps.fetch.outputs.partial == 'true'
         env:
           ISSUE_LABEL: automation/teias-update
           ISSUE_TITLE: TEİAŞ veri güncelleme sorunu
@@ -185,7 +197,7 @@ jobs:
             }
 
       - name: Close issue on recovery
-        if: success()
+        if: success() && steps.fetch.outputs.partial != 'true'
         env:
           ISSUE_LABEL: automation/teias-update
           ISSUE_TITLE: TEİAŞ veri güncelleme sorunu

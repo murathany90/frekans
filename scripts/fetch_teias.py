@@ -16,6 +16,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts.discover_teias import TeiasEntry, discover_teias_entries
+from scripts.retention_manager import is_expired
 from scripts.normalize_frequency import (
     ACTIVE_STATUSES, TEIAS_TIMEZONE, build_manifest, day_output_paths, latest_active_date,
     parse_teias_csv, read_frequency_i16, write_day_outputs, write_json,
@@ -110,6 +111,8 @@ def process_entry(
     download_timeout: int = 60,
     download_retries: int = 3,
 ) -> dict:
+    if is_expired(data_root, entry.local_date):
+        return {"date": entry.local_date, "status": "retired"}
     if dry_run:
         return {"date": entry.local_date, "status": "dry_run", "url": entry.file_url}
     raw_data, status = download_entry(entry, timeout=download_timeout, retries=download_retries)
@@ -238,6 +241,8 @@ def run(args: argparse.Namespace) -> dict:
     if not entries:
         raise ValueError("TEIAS gallery contained no dated frequency files")
     selected, missing = select_entries(args, entries)
+    selected = [entry for entry in selected if not is_expired(data_root, entry.local_date)]
+    missing = [day for day in missing if not is_expired(data_root, day)]
     attempted_dates = [entry.local_date for entry in selected] + missing
     summary = {
         "processed": [],
@@ -292,7 +297,10 @@ def main() -> int:
     args = build_parser().parse_args()
     summary = run(args)
     print(json.dumps(summary, ensure_ascii=False, indent=2))
-    return 1 if summary.get("failed") else 0
+    # A good day must not be discarded because another day failed. The workflow
+    # still validates all outputs; status records partial failures for alerts.
+    usable = any(item.get("status") in ACTIVE_STATUSES | {"unchanged"} for item in summary["processed"])
+    return 1 if summary.get("failed") and not usable else 0
 
 
 if __name__ == "__main__":
