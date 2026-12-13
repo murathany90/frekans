@@ -5,6 +5,9 @@ This log begins with a documented baseline; it does not imply earlier version ta
 ## Unreleased — repository documentation
 
 - English-first README and preserved Turkish technical reference.
+- Added optimized desktop regional and mobile daily interface captures to both language guides.
+- Documented the implemented damping choices, multi-day spectral gap handling, UTC/DST alignment, coverage-aware monthly electrical time deviation, year-indexed data pipeline, delayed live-feed behavior, accessibility support and browser report exports.
+- Reworked the README static contract to check the English guide and Turkish reference against documented capabilities and tracked screenshot assets.
 - Contribution and vulnerability-reporting guidance.
 - Clear source attribution, data-rights boundaries, architecture and test entry points.
 

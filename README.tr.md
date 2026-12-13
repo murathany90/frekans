@@ -4,6 +4,10 @@
 
 Türkiye ve Kıta Avrupası Şebeke Frekansı Analiz Platformu
 
+![GridFreq Frekans Bölgeleri masaüstü görünümü](docs/screenshots/gridfreq-regional-comparison.webp)
+
+![GridFreq Günlük sekmesi mobil görünümü](docs/screenshots/gridfreq-daily-mobile.webp)
+
 GridFreq, TEİAŞ Türkiye günlük şebeke frekansı verileri ile Kıta Avrupası · Netztransparenz frekans verilerini aynı statik web uygulamasında inceleyen, karşılaştıran ve analiz eden bir frekans kalite platformudur. GitHub Pages üzerinde çalışır ve ana canlı uygulama adresi `https://gridfreq.com/` olarak yapılandırılmıştır. Tarayıcı doğrudan TEİAŞ veya Netztransparenz sistemlerine bağlanmaz. Otomatik indirme, normalizasyon, kalite kontrolü ve yayınlama işleri GitHub Actions ve yerel Python betikleriyle yapılır.
 
 ## Kısa Durum
@@ -244,6 +248,22 @@ Koherens ve faz analizi iki seri arasındaki frekans alanı ilişkisini inceler.
 ### Günlük trend
 
 Günlük trend analizi seçilen tarih aralığında günlük istatistikleri tekrarlar ve RMS sapma gibi metriklerin zamana göre değişimini gösterir.
+
+### Örnekleme, çok günlük spektrum ve sönümleme
+
+Arşiv serileri saniye başına bir örnek olacak biçimde tutulur; normal gün 86.400 saniye yuvasıdır. Eksik veya geçersiz saniyeler eksik olarak kalır. Netztransparenz günleri Europe/Berlin yerel takvimine göre indekslenir; yaz saati geçişlerinde gün 23 veya 25 saat olabilir. Karşılaştırmada `UTC - otomatik`, `Aynı yerel saat` veya manuel saat farkı kullanılabilir. Yeniden örnekleme görünümü gerçek ölçüm çözünürlüğünü artırmaz.
+
+Welch PSD ve kısa zamanlı Fourier dönüşümü (STFT) spektrogramı seçili tarih aralığındaki günlük veri bloklarını analiz eder. Takvimde bulunmayan günler ile seri içindeki eksik saniyeler kapsam ve geçerli segment kontrollerinde eksik kalır; ayrı günler kesintisizmiş gibi birleştirilmez. Sonuçlar örnekleme aralığı, Nyquist sınırı, geçerli segment kapsamı ve kaynak kalitesiyle birlikte yorumlanmalıdır.
+
+Osilasyon sönümlemesi dört yöntemden biriyle kestirilir: zarf regresyonu, logaritmik azalma, sönümlü sinüs uyumu veya Matrix Pencil (tek mod). Kestirim seçilen olay penceresi, boşluklar ve sinyal kalitesinden etkilenir.
+
+Elektriksel zaman sapması, gözlenen örneklerden 50 Hz nominal değere göre hesaplanır. Son ay görünümü seçili son tarihe kadar ayın takvim günlerini kapsar ve gerçek örnek kapsamını beklenen günlük saniyelere göre raporlar. Eksik dosya veya örnek nominal 50 Hz olarak varsayılmaz; uzun boşluklar kapsam ve güven düzeyini düşürür.
+
+### Veri hattı ve arayüz notları
+
+Günlük veri hattı kaynak zaman damgalarını normalize eder, gün başına binary ve özet dosyaları yazar, ardından kaynak-yıl indekslerini, yıllık manifest parçalarını ve özet manifesti yeniden üretir. Ay ve yıl sınırları ayrı takvim bölümleri olarak ele alınır; henüz yayımlanmamış dönemler otomatik olarak kaynak hatası sayılmaz. Canlı GridRadar görünümü gecikmeli ve sınırlı bir akıştır: Worker geç ulaşan örnekleri saklanan geçmişle birleştirir, arayüz ölçüm yaşını gösterir.
+
+Arayüz Türkçe/İngilizce metinleri, klavyeyle kullanılabilen sekme ve takvim kontrollerini, mobil düğmeler için erişilebilir adları ve iletişim kutularında odak yönetimini destekler. Raporlar sekmesi tarayıcıda analiz ön izlemesi oluşturur; JSON raporu, olay CSV'si ve yazdırma üzerinden PDF çıktısı sağlar.
 
 ## Otomatik İndirme Süreçleri
 

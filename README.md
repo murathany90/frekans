@@ -20,6 +20,14 @@ Explore real-world, one-second historical frequency measurements, compare aligne
 
 *Project social preview from the existing brand assets, not a captured application screenshot. Explore the live interfaces: [Regions](https://gridfreq.com/#/regions?country=TR) or [open the application](https://gridfreq.com/).*
 
+### Interface examples
+
+These are Chromium browser captures of the Turkish interface at desktop and mobile widths.
+
+| Regional comparison | Daily view on mobile |
+| --- | --- |
+| ![GridFreq regional comparison view at desktop width](docs/screenshots/gridfreq-regional-comparison.webp) | ![GridFreq daily frequency view at mobile width](docs/screenshots/gridfreq-daily-mobile.webp) |
+
 ## Why GridFreq?
 
 Power-system frequency reflects the balance between generation and demand. Accessing historical measurements, aligning source time zones and reproducing scientific analyses can require substantial preparation. GridFreq brings these tasks together in a publicly accessible tool, with inspectable source code, explicit data provenance and browser-based analysis. Türkiye and Continental Europe normally participate in the same synchronous area; comparisons are between measurement series, not necessarily independent grids.
@@ -58,6 +66,22 @@ The static archive is distinct from the live GridRadar feed. Raw third-party CSV
 - Welch PSD and spectrograms explore spectral content; cross-correlation and coherence require paired, aligned series.
 - At 1-second sampling, the theoretical Nyquist frequency is 0.5 Hz. Sub-second RoCoF, exact disturbance location, generation loss and system inertia cannot be established from these measurements alone.
 - Missing measurements, source delay, timestamp differences, measurement resolution and historical parsing limitations must be considered before interpreting extremes or oscillations. Do not treat the current implementation as independently certified.
+
+### Sampling, alignment and multi-day spectra
+
+The archived daily arrays represent elapsed one-second samples: normally 86,400 slots per day, with missing or invalid seconds kept as missing values. Netztransparenz source days are indexed in Europe/Berlin local time, including the 23-hour and 25-hour daylight-saving transitions; comparisons can use UTC alignment, same-local-time alignment or a manual offset. A display or resampling choice does not create additional measurement resolution.
+
+Welch PSD and short-time Fourier transform (STFT) spectrogram analyses process available day blocks over a selected date range. Calendar gaps and missing samples remain visible to coverage and segment-validity checks; separate days are not joined across an absent day to invent continuous observations. Interpret spectral results with the selected sample interval, Nyquist limit, valid-segment coverage and source quality in view.
+
+Oscillation damping estimates provide four selectable methods: envelope regression, logarithmic decrement, damped-sinusoid fit and Matrix Pencil (single mode). Each is an estimate from the selected data and is subject to the event window, gaps and signal quality.
+
+Electrical time deviation is calculated from observed frequency samples relative to 50 Hz. The latest-month view enumerates the calendar month through the selected latest date, reports coverage against expected daily seconds, and does not treat a missing day or sample as a nominal 50 Hz observation. Large gaps lower coverage and confidence.
+
+### Data handling and interface
+
+The daily pipeline normalizes source timestamps, writes per-day binary and summary files, then rebuilds source-year indexes, yearly manifest shards and the summary manifest. Month and year boundaries are handled as separate calendar segments; unpublished periods are not assumed to be source failures. The live GridRadar view is a delayed, bounded feed: the worker merges late-arriving samples into retained history and the interface labels measurement age rather than presenting the feed as instantaneous.
+
+The interface provides Turkish and English labels, keyboard-operable tab and calendar controls, accessible names for compact mobile buttons, focus handling for dialogs, and responsive daily controls. The Reports workspace creates an analysis preview in the browser, with JSON report export, event CSV export and a print-to-PDF workflow.
 
 ## Architecture
 
