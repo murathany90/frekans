@@ -24,11 +24,12 @@ def main() -> int:
 
     run_at = datetime.now(UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     failed = []
-    if args.result == "failed":
+    if args.result != "success":
         failed.append(args.message or "TEIAS workflow failed")
     write_status(
         Path(args.data_root),
         {
+            "result": args.result,
             "processed": [],
             "missing": [args.attempted_date] if args.attempted_date else [],
             "failed": failed,

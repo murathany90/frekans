@@ -10,12 +10,16 @@ from pathlib import Path
 import sys
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts.discover_teias import TeiasEntry, discover_teias_entries
-from scripts.normalize_frequency import build_manifest, parse_teias_csv, write_day_outputs
+from scripts.normalize_frequency import (
+    ACTIVE_STATUSES, TEIAS_TIMEZONE, build_manifest, day_output_paths, latest_active_date,
+    parse_teias_csv, read_frequency_i16, write_day_outputs, write_json,
+)
 
 
 def parse_iso_date(value: str) -> date:
@@ -29,6 +33,7 @@ def date_range(start: date, end: date) -> list[date]:
 
 
 def select_entries(args: argparse.Namespace, entries: list[TeiasEntry]) -> tuple[list[TeiasEntry], list[str]]:
+    today = datetime.now(ZoneInfo(TEIAS_TIMEZONE)).date()
     by_date = {entry.local_date: entry for entry in entries}
     missing: list[str] = []
     if args.latest:
@@ -37,13 +42,13 @@ def select_entries(args: argparse.Namespace, entries: list[TeiasEntry]) -> tuple
         selected_date = parse_iso_date(args.date).isoformat()
         return ([by_date[selected_date]] if selected_date in by_date else []), ([] if selected_date in by_date else [selected_date])
     if args.lookback_days:
-        end = date.today()
+        end = today
         start = end - timedelta(days=max(0, int(args.lookback_days) - 1))
     else:
-        start = parse_iso_date(args.start) if args.start else date(2026, 1, 1)
-        end = parse_iso_date(args.end) if args.end else date.today()
+        end = parse_iso_date(args.end) if args.end else today
+        start = parse_iso_date(args.start) if args.start else end.replace(month=1, day=1)
     selected: list[TeiasEntry] = []
-    for day in date_range(start, min(end, date.today())):
+    for day in date_range(start, min(end, today)):
         iso = day.isoformat()
         if iso in by_date:
             selected.append(by_date[iso])
@@ -64,7 +69,7 @@ def download_entry(entry: TeiasEntry, timeout: int = 60, retries: int = 3) -> tu
             last_error = error
             if error.code not in (429, 500, 502, 503, 504):
                 raise
-        except URLError as error:
+        except (URLError, TimeoutError) as error:
             last_error = error
         time.sleep(min(10, 2**attempt))
     raise RuntimeError(f"TEIAS download failed for {entry.local_date}: {last_error}")
@@ -103,10 +108,25 @@ def process_entry(
     raw_data, status = download_entry(entry, timeout=download_timeout, retries=download_retries)
     parse_data = unpack_if_zip(raw_data)
     package = parse_teias_csv(parse_data, source_url=entry.file_url, http_status=status, fallback_date=entry.local_date)
+    if package.local_date != entry.local_date:
+        raise ValueError(f"TEIAS file date {package.local_date} differs from gallery date {entry.local_date}")
+    if package.status not in ACTIVE_STATUSES:
+        raise ValueError(f"No valid samples for {entry.local_date}")
     previous_hash = existing_meta_hash(data_root, entry)
-    if previous_hash == package.sha256:
-        return {"date": entry.local_date, "status": "unchanged", "sha256": package.sha256}
+    paths = day_output_paths(package, data_root)
     if previous_hash:
+        previous = json.loads(paths["meta"].read_text(encoding="utf-8"))
+        if package.status == "critical" and previous.get("status") in {"complete", "partial"}:
+            raise ValueError(f"Refusing to replace {entry.local_date} with a critical-quality download")
+    if previous_hash == package.sha256:
+        # A parser repair can change samples even when the raw CSV is identical.
+        if (all(p.is_file() for p in paths.values())
+                and paths["frequency"].stat().st_size == package.expected_samples * 2
+                and read_frequency_i16(paths["frequency"]) == package.encoded
+                and all(previous.get(k) == package.meta[k] for k in ("status", "qualityScore", "validSamples"))):
+            return {"date": entry.local_date, "status": "unchanged", "sha256": package.sha256,
+                    "validSamples": package.valid_samples, "qualityScore": package.quality_score}
+    elif previous_hash:
         package.meta["previousSha256"] = previous_hash
         package.meta["revisionDetected"] = True
     write_day_outputs(package, data_root)
@@ -130,29 +150,27 @@ def write_status(data_root: Path, summary: dict) -> None:
             previous = {}
     now_utc = datetime.now(UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     run_at = summary.get("workflowRunAt") or now_utc
-    successful_dates = [item["date"] for item in summary["processed"] if item["status"] not in ("dry_run", "error")]
+    successful_dates = [item["date"] for item in summary["processed"] if item["status"] in ACTIVE_STATUSES | {"unchanged"}]
+    has_success_this_run = bool(successful_dates)
     if previous.get("lastSuccessfulTeiasDataDate"):
         successful_dates.append(previous["lastSuccessfulTeiasDataDate"])
     if previous.get("lastSuccessfulDataDate"):
         successful_dates.append(previous["lastSuccessfulDataDate"])
-    latest_success = max(successful_dates, default=None)
+    latest_success = latest_active_date(data_root, "teias", max(successful_dates, default=None))
     attempted_dates = [item["date"] for item in summary.get("processed", []) if item.get("date")]
     attempted_dates.extend(summary.get("missing", []))
     attempted_date = summary.get("attemptedDate") or max(attempted_dates, default=previous.get("lastAttemptedDataDate"))
-    netz_index = data_root / "netztransparenz" / "2026" / "index.json"
-    latest_netz = previous.get("lastSuccessfulNetztransparenzDataDate")
-    if netz_index.exists():
-        try:
-            latest_netz = json.loads(netz_index.read_text(encoding="utf-8")).get("availableDates", [])[-1]
-        except (IndexError, json.JSONDecodeError):
-            pass
+    latest_netz = latest_active_date(
+        data_root, "netztransparenz",
+        previous.get("lastSuccessfulNetztransparenzDataDate") or previous.get("netztransparenz", {}).get("lastSuccessfulDataDate"),
+    )
     data_delay_days = None
     if latest_success:
-        data_delay_days = (datetime.now(UTC).date() - parse_iso_date(latest_success)).days
+        run_day = datetime.fromisoformat(run_at).astimezone(ZoneInfo(TEIAS_TIMEZONE)).date()
+        data_delay_days = (run_day - parse_iso_date(latest_success)).days
     failed_messages = summary.get("failed", [])
     has_failed = bool(failed_messages)
-    has_success_this_run = bool([item for item in summary.get("processed", []) if item.get("status") not in ("dry_run", "error")])
-    prompt2_status = "partial" if has_failed and has_success_this_run else "failed" if has_failed else "success"
+    prompt2_status = summary.get("result") or ("partial" if has_failed and has_success_this_run else "failed" if has_failed else "success")
     error_message = "; ".join(failed_messages)
     last_error = (
         {
@@ -187,7 +205,9 @@ def write_status(data_root: Path, summary: dict) -> None:
         "lastErrorMessage": error_message if has_failed else None,
         "lastErrorAtUtc": run_at if has_failed else None,
     }
-    path.write_text(json.dumps(status, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if "netztransparenz" in status:
+        status["netztransparenz"]["lastSuccessfulDataDate"] = latest_netz
+    write_json(path, status)
 
 
 def run(args: argparse.Namespace) -> dict:
@@ -197,6 +217,8 @@ def run(args: argparse.Namespace) -> dict:
         retries=int(args.discovery_retries),
         retry_delay=float(args.discovery_delay),
     )
+    if not entries:
+        raise ValueError("TEIAS gallery contained no dated frequency files")
     selected, missing = select_entries(args, entries)
     attempted_dates = [entry.local_date for entry in selected] + missing
     summary = {

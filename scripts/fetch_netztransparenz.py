@@ -12,18 +12,19 @@ import sys
 import time
 import zipfile
 from dataclasses import dataclass, field
-from datetime import UTC, date, datetime, time as dt_time, timedelta
+from datetime import UTC, date, datetime, timedelta
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any, Iterable
 from urllib.parse import quote
+from zoneinfo import ZoneInfo
 
 import requests
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from scripts.import_netztransparenz import local_second_to_day_index
+from scripts.import_netztransparenz import infer_repeated_hour, local_day_info, local_second_to_day_index
 from scripts.netztransparenz_client import NetztransparenzApiError, authorized_request
 from scripts.normalize_frequency import (
     ACTIVE_STATUSES,
@@ -33,7 +34,10 @@ from scripts.normalize_frequency import (
     build_manifest,
     build_minute_rows,
     expected_seconds_for_local_day,
+    is_encodable_frequency,
+    latest_active_date,
     parse_frequency,
+    read_frequency_i16,
     sha256_bytes,
     time_to_second,
     utc_now_iso,
@@ -126,8 +130,15 @@ def read_existing_meta(data_root: Path, local_date: str) -> dict[str, Any] | Non
 def is_existing_valid(data_root: Path, local_date: str) -> bool:
     paths = source_day_paths(data_root, local_date)
     meta = read_existing_meta(data_root, local_date)
-    if not meta or not paths["frequency"].exists():
+    if not meta or meta.get("localDate") != local_date or not paths["frequency"].is_file():
         return False
+    if "expectedSamples" in meta:
+        expected = expected_seconds_for_local_day(parse_iso_date(local_date), NETZTRANSPARENZ_TIMEZONE)
+        if meta["expectedSamples"] != expected or paths["frequency"].stat().st_size != expected * 2:
+            return False
+        stem = local_date.replace("-", "")
+        if not all(paths["meta"].with_name(f"{stem}.{part}.json").is_file() for part in ("minute", "hourly")):
+            return False
     return meta.get("status") in ACTIVE_STATUSES and bool(meta.get("sha256"))
 
 
@@ -140,7 +151,7 @@ def find_missing_dates(
     today: date | None = None,
 ) -> dict[str, list[str] | str | None]:
     root = Path(data_root)
-    current_day = today or datetime.now(UTC).date()
+    current_day = today or datetime.now(ZoneInfo(NETZTRANSPARENZ_TIMEZONE)).date()
     latest_published = current_day - timedelta(days=max(0, publication_lag_days))
     missing: list[str] = []
     existing_valid: list[str] = []
@@ -149,12 +160,12 @@ def find_missing_dates(
 
     for day in date_range(start, min(end, current_day)):
         local_date = day.isoformat()
-        if day > latest_published:
-            not_yet_published.append(local_date)
-            continue
         meta = read_existing_meta(root, local_date)
         if is_existing_valid(root, local_date):
             existing_valid.append(local_date)
+            continue
+        if day > latest_published:
+            not_yet_published.append(local_date)
             continue
         if meta:
             invalid.append(local_date)
@@ -313,16 +324,19 @@ def parse_json_payload(data: bytes, *, requested_from: str, requested_to: str) -
         frequency_key = next((keys[key] for key in keys if "frequency" in key or "frequenz" in key or "hz" in key), None)
         if not timestamp_key or not frequency_key:
             continue
-        timestamp = str(row[timestamp_key])
-        if "T" in timestamp:
-            local_date, local_time = timestamp.split("T", 1)
-            local_time = local_time[:8]
-        else:
-            parts = timestamp.split()
-            if len(parts) < 2:
-                continue
-            local_date, local_time = parts[0], parts[1][:8]
-        parsed.append({"local_date": local_date, "local_time": local_time, "frequency_hz": parse_frequency(row[frequency_key])})
+        raw_timestamp = str(row[timestamp_key])
+        if ":" not in raw_timestamp:
+            continue
+        try:
+            timestamp = datetime.fromisoformat(raw_timestamp)
+        except ValueError:
+            continue
+        record = {"frequency_hz": parse_frequency(row[frequency_key])}
+        if timestamp.tzinfo is not None:
+            timestamp = timestamp.astimezone(ZoneInfo(NETZTRANSPARENZ_TIMEZONE))
+            record["fold"] = timestamp.fold
+        record.update(local_date=timestamp.date().isoformat(), local_time=timestamp.strftime("%H:%M:%S"))
+        parsed.append(record)
     return validate_frequency_records(parsed, requested_from=requested_from, requested_to=requested_to)["records"]
 
 
@@ -363,22 +377,11 @@ def normalize_csv_date(raw: Any) -> str:
 
 
 def normalize_csv_time(raw: Any) -> str:
-    text = str(raw or "").strip()
-    if not text:
+    elapsed = time_to_second(raw)
+    if elapsed < 0:
         return ""
-    if "." in text and ":" in text:
-        text = text.split(".", 1)[0]
-    parts = text.split(":")
-    if len(parts) < 3:
-        return ""
-    try:
-        hour = int(parts[0])
-        minute = int(parts[1])
-        second = int(float(parts[2]))
-    except ValueError:
-        return ""
-    if not (0 <= hour <= 23 and 0 <= minute <= 59 and 0 <= second <= 59):
-        return ""
+    hour, rest = divmod(elapsed, 3600)
+    minute, second = divmod(rest, 60)
     return f"{hour:02d}:{minute:02d}:{second:02d}"
 
 
@@ -411,8 +414,8 @@ def parse_frequency_payload(data: bytes, *, requested_from: str, requested_to: s
 def validate_frequency_records(records: list[dict[str, Any]], *, requested_from: str, requested_to: str) -> dict[str, Any]:
     if not records:
         raise ValueError("No frequency records found")
-    request_start = parse_iso_date(requested_from)
-    request_end = parse_iso_date(requested_to)
+    request_start = parse_iso_date(requested_from).isoformat()
+    request_end = parse_iso_date(requested_to).isoformat()
     values = [float(record["frequency_hz"]) for record in records if math.isfinite(float(record.get("frequency_hz", math.nan)))]
     if not values:
         raise ValueError("No numeric frequency values found")
@@ -422,42 +425,35 @@ def validate_frequency_records(records: list[dict[str, Any]], *, requested_from:
     median = statistics.median(values)
     if not (49 <= median <= 51):
         raise ValueError("Median is not near 50 Hz; wrong product suspected")
-    seen: set[tuple[str, str]] = set()
+    seen: dict[str, set[int]] = {}
     duplicates = 0
-    dates: list[date] = []
     clean: list[dict[str, Any]] = []
     for record in records:
         local_date = str(record.get("local_date", ""))
         local_time = str(record.get("local_time", ""))
-        frequency = float(record.get("frequency_hz", math.nan))
-        if not local_date or not local_time:
+        if not request_start <= local_date <= request_end or not local_time:
             continue
-        if not (45 <= frequency <= 55):
-            continue
-        key = (local_date, local_time)
-        if key in seen:
-            duplicates += 1
-        seen.add(key)
         try:
-            dates.append(parse_iso_date(local_date))
+            used = seen.setdefault(local_date, set())
+            index, duplicate = local_second_to_day_index(
+                local_date, time_to_second(local_time), NETZTRANSPARENZ_TIMEZONE, used, record.get("fold")
+            )
         except ValueError:
             continue
-        clean.append({"local_date": local_date, "local_time": local_time, "frequency_hz": frequency})
+        if index is not None:
+            duplicates += int(duplicate)
+            used.add(index)
+        # Keep individual bad values for the per-day quality counters.
+        clean.append(record)
     if not clean:
-        raise ValueError("No valid frequency records remained after validation")
+        raise ValueError("Frequency records do not overlap requested date range")
     if duplicates and duplicates / max(1, len(clean)) > 0.2:
         raise ValueError("duplicate timestamp ratio is too high")
-    if not any(request_start <= day <= request_end for day in dates):
-        raise ValueError("Frequency records do not overlap requested date range")
     return {"records": clean, "duplicateCount": duplicates, "confidence": "high"}
 
 
 def utc_iso_for_day_index(local_date: str, index: int, timezone_name: str) -> str:
-    timezone_start = datetime.combine(parse_iso_date(local_date), dt_time.min, tzinfo=UTC)
-    local_day = parse_iso_date(local_date)
-    from zoneinfo import ZoneInfo
-
-    start_utc = datetime.combine(local_day, dt_time.min, tzinfo=ZoneInfo(timezone_name)).astimezone(UTC)
+    start_utc = local_day_info(local_date, timezone_name)[0].astimezone(UTC)
     return (start_utc + timedelta(seconds=index)).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
@@ -477,30 +473,38 @@ def normalize_local_timestamps(
     invalid_frequency = 0
     duplicates = 0
 
-    for record in sorted(records, key=lambda item: (str(item.get("local_date", "")), str(item.get("local_time", "")))):
+    rejected: dict[str, set[int]] = {}
+    clocks: dict[str, tuple[int, bool]] = {}
+    for record in records:
         local_date = str(record.get("local_date", ""))
         local_time = str(record.get("local_time", ""))
         frequency = float(record.get("frequency_hz", math.nan))
-        if not local_date or not local_time or time_to_second(local_time) < 0:
+        raw_counts[local_date] = raw_counts.get(local_date, 0) + 1
+        second = time_to_second(local_time)
+        if not local_date or second < 0:
             invalid_rows += 1
             invalid_rows_by_day[local_date] = invalid_rows_by_day.get(local_date, 0) + 1
             continue
-        if not math.isfinite(frequency) or not (45 <= frequency <= 55):
-            invalid_frequency += 1
-            invalid_frequency_by_day[local_date] = invalid_frequency_by_day.get(local_date, 0) + 1
-            continue
-        day_samples = samples_by_day.setdefault(local_date, {})
-        index, duplicate = local_second_to_day_index(local_date, time_to_second(local_time), source_timezone, day_samples)
+        day_samples = samples_by_day.get(local_date, {})
+        fold = record.get("fold")
+        if fold is None:
+            fold = infer_repeated_hour(local_date, second, source_timezone, clocks)
+        index, duplicate = local_second_to_day_index(local_date, second, source_timezone, day_samples, fold)
         if index is None:
             invalid_rows += 1
             invalid_rows_by_day[local_date] = invalid_rows_by_day.get(local_date, 0) + 1
+            continue
+        if not is_encodable_frequency(frequency):
+            invalid_frequency += 1
+            invalid_frequency_by_day[local_date] = invalid_frequency_by_day.get(local_date, 0) + 1
+            rejected.setdefault(local_date, set()).add(index)
             continue
         if duplicate:
             duplicates += 1
             duplicate_by_day[local_date] = duplicate_by_day.get(local_date, 0) + 1
             continue
         day_samples[index] = frequency
-        raw_counts[local_date] = raw_counts.get(local_date, 0) + 1
+        samples_by_day[local_date] = day_samples
 
     expected_by_day = {
         local_date: expected_seconds_for_local_day(parse_iso_date(local_date), source_timezone)
@@ -527,6 +531,8 @@ def normalize_local_timestamps(
             largest_gap_by_day[local_date] = max(largest_gap_by_day.get(local_date, 0), gap)
             if 1 < gap <= 4:
                 for missing_index in range(previous + 1, current):
+                    if missing_index in rejected.get(local_date, ()):
+                        continue
                     samples[missing_index] = samples[previous]
                     forward_filled += 1
                     forward_by_day[local_date] = forward_by_day.get(local_date, 0) + 1
@@ -615,12 +621,14 @@ def write_daily_data(
     requested_from: str,
     requested_to: str,
     force: bool = False,
+    refresh: bool = False,
 ) -> list[dict[str, Any]]:
     root = Path(data_root)
     written: list[dict[str, Any]] = []
     for local_date, samples in sorted(normalized.samples_by_day.items()):
         previous_meta = read_existing_meta(root, local_date)
-        if previous_meta and previous_meta.get("status") in ACTIVE_STATUSES and not force:
+        previous_valid = previous_meta and is_existing_valid(root, local_date)
+        if previous_valid and not force and (not refresh or previous_meta.get("sourceMethod") not in ("api", "official_zip")):
             written.append({"date": local_date, "status": "unchanged", "reason": "existing_valid", "sourceMethod": previous_meta.get("sourceMethod", "manual")})
             continue
         local_day = parse_iso_date(local_date)
@@ -660,6 +668,23 @@ def write_daily_data(
                 "forwardFilledSeconds": normalized.forward_filled_by_day.get(local_date, 0),
             }
         )
+        if not package.valid_samples:
+            raise ValueError(f"No encodable samples for {local_date}")
+        if previous_valid:
+            # A growing monthly ZIP has a new hash even if every earlier day is identical.
+            if not force:
+                if previous_meta.get("validSamples", 0) > package.valid_samples:
+                    raise ValueError(f"Refusing to replace {local_date} with a less complete download")
+                if (read_frequency_i16(source_day_paths(root, local_date)["frequency"]) == package.encoded
+                        and all(previous_meta.get(k) == package.meta[k] for k in (
+                            "validSamples", "qualityScore", "forwardFilledSeconds", "invalidFrequencySamples",
+                            "invalidRows", "duplicateSamples", "largestGapSeconds", "gapsOverFourSeconds"
+                        ))):
+                    written.append({"date": local_date, "status": "unchanged", "reason": "same_samples",
+                                    "sourceMethod": previous_meta["sourceMethod"]})
+                    continue
+            if previous_meta.get("sha256") != source_sha256:
+                package.meta.update(previousSha256=previous_meta["sha256"], revisionDetected=True)
         write_day_outputs(package, root)
         written.append(
             {
@@ -789,7 +814,7 @@ def download_official_zip(
     http = session or requests.Session()
     http.headers.update({"User-Agent": USER_AGENT})
     discovery = discover_official_frequency_files(local_from, local_to, config=resolved, session=http)
-    file_info = sorted(discovery["files"], key=lambda item: (item["start"], item["end"]))[0]
+    file_info = max(discovery["files"], key=lambda item: (item["end"], -item["start"].toordinal()))
     data = postback_download_file(file_info, config=resolved, session=http)
     return {
         "data": data,
@@ -839,12 +864,12 @@ def update_status(data_root: str | Path, summary: dict[str, Any]) -> None:
             previous = {}
     now = summary.get("workflowRunAt") or utc_now_iso()
     processed = summary.get("processed", [])
-    successful_dates = [item["date"] for item in processed if item.get("status") not in {"dry_run", "error", "unchanged"}]
+    successful_dates = [item["date"] for item in processed if item.get("status") in ACTIVE_STATUSES]
     unchanged_dates = [item["date"] for item in processed if item.get("status") == "unchanged"]
     previous_success = previous.get("netztransparenz", {}).get("lastSuccessfulDataDate") or previous.get("lastSuccessfulNetztransparenzDataDate")
     if previous_success:
         successful_dates.append(previous_success)
-    latest_success = max(successful_dates + unchanged_dates, default=previous_success)
+    latest_success = latest_active_date(root, SOURCE, max(successful_dates + unchanged_dates, default=previous_success))
     status_value = summary.get("status", "success")
     last_error = summary.get("lastError")
     netz = {
@@ -880,13 +905,15 @@ def group_dates_by_month(dates: Iterable[str]) -> list[tuple[date, date]]:
 
 
 def determine_requested_range(args: argparse.Namespace) -> tuple[date, date]:
-    today = datetime.now(UTC).date()
+    today = datetime.now(ZoneInfo(NETZTRANSPARENZ_TIMEZONE)).date()
+    end = min(parse_iso_date(args.end), today) if args.end else today
     if args.start:
         start = parse_iso_date(args.start)
     else:
-        start = today - timedelta(days=max(0, int(args.max_lookback_days) - 1))
-    end = parse_iso_date(args.end) if args.end else today
-    return start, min(end, today)
+        start = end - timedelta(days=max(0, int(args.max_lookback_days) - 1))
+    if start > end:
+        raise ValueError("Invalid requested date range")
+    return start, end
 
 
 def run(args: argparse.Namespace) -> dict[str, Any]:
@@ -909,7 +936,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         "notYetPublishedDates": list(initial_missing["notYetPublishedDates"]),
         "requestedFrom": requested_start.isoformat(),
         "requestedTo": requested_end.isoformat(),
-        "latestPublishedDate": initial_missing.get("latestPublishedDate"),
+        "latestPublishedDate": max(initial_missing["existingValidDates"], default=None),
         "workflowRunAt": utc_now_iso(),
         "rawRecordCount": 0,
         "normalizedRecordCount": 0,
@@ -921,28 +948,28 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         return summary
 
     dates_to_attempt = [day.isoformat() for day in date_range(requested_start, requested_end)]
-    if args.fill_missing:
-        candidate_dates = set(summary["missingDates"])
-    else:
-        candidate_dates = set(dates_to_attempt)
+    candidate_dates = dates_to_attempt
+    if args.fill_missing and not args.force:
+        candidate_dates = sorted(set(dates_to_attempt) - set(summary["existingValidDates"]))
+    lag_cutoff = initial_missing["latestPublishedDate"]
 
     try:
-        for segment_start, segment_end in group_dates_by_month(dates_to_attempt):
+        for segment_start, segment_end in group_dates_by_month(candidate_dates):
             if args.source == "api":
                 source = download_api_range(segment_start, segment_end, config=config)
                 source_method = "api"
+            elif args.source == "auto" and discover_frequency_endpoint(config).get("endpointFound"):
+                source = download_api_range(segment_start, segment_end, config=config)
+                source_method = "api"
             else:
-                if args.source == "auto":
-                    discovery = discover_frequency_endpoint(config)
-                    if discovery.get("endpointFound"):
-                        source = download_api_range(segment_start, segment_end, config=config)
-                        source_method = "api"
-                    else:
-                        source = download_official_zip(segment_start, segment_end, config=config)
-                        source_method = "official_zip"
-                else:
+                try:
                     source = download_official_zip(segment_start, segment_end, config=config)
                     source_method = "official_zip"
+                except FileNotFoundError:
+                    # On month/year rollover the new ZIP need not exist yet.
+                    if segment_start.isoformat() > lag_cutoff:
+                        continue
+                    raise
 
             records = parse_frequency_payload(
                 source["data"],
@@ -957,14 +984,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
                 for day in normalized.samples_by_day
                 if requested_start <= parse_iso_date(day) <= min(requested_end, latest_source_date)
             }
-            if args.fill_missing and candidate_dates:
-                source_available_dates = {
-                    day
-                    for day in source_available_dates
-                    if day in candidate_dates or not is_existing_valid(data_root, day) or args.force
-                }
-            if not args.force:
-                source_available_dates = {day for day in source_available_dates if not is_existing_valid(data_root, day)}
+            source_available_dates.intersection_update(candidate_dates)
             filtered = filter_normalized_days(normalized, source_available_dates)
             written = write_daily_data(
                 filtered,
@@ -978,10 +998,11 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
                 requested_from=segment_start.isoformat(),
                 requested_to=segment_end.isoformat(),
                 force=args.force,
+                refresh=not args.fill_missing,
             )
             summary["processed"].extend(written)
             summary["sourceMethod"] = source_method
-            summary["latestPublishedDate"] = max(str(summary.get("latestPublishedDate") or ""), source.get("latestPublishedDate", ""))
+            summary["latestPublishedDate"] = max(str(summary.get("latestPublishedDate") or ""), latest_source_date.isoformat())
             summary["rawRecordCount"] += filtered.raw_record_count
             summary["normalizedRecordCount"] += filtered.normalized_record_count
             summary["largestGapSeconds"] = max(summary["largestGapSeconds"], filtered.largest_gap_seconds)
@@ -989,22 +1010,17 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
                 time.sleep(float(args.request_delay))
 
         update_manifest(data_root)
-        processed_dates = {item["date"] for item in summary["processed"] if item.get("status") != "unchanged"}
-        latest_published = parse_iso_date(summary["latestPublishedDate"]) if summary.get("latestPublishedDate") else requested_end
-        summary["notYetPublishedDates"] = [
-            day.isoformat()
-            for day in date_range(min(requested_end, latest_published) + timedelta(days=1), requested_end)
-        ]
-        summary["missingDates"] = [
-            day
-            for day in dates_to_attempt
-            if day not in processed_dates and not is_existing_valid(data_root, day) and parse_iso_date(day) <= latest_published
-        ]
-        if summary["missingDates"] and summary["processed"]:
+        published_through = max(lag_cutoff, summary["latestPublishedDate"] or "")
+        absent = [day for day in dates_to_attempt if not is_existing_valid(data_root, day)]
+        summary["notYetPublishedDates"] = [day for day in absent if day > published_through]
+        summary["missingDates"] = [day for day in absent if day <= published_through]
+        summary["invalidDates"] = [day for day in summary["invalidDates"] if day in absent]
+        changed = any(item["status"] in ACTIVE_STATUSES for item in summary["processed"])
+        if summary["missingDates"] and changed:
             summary["status"] = "partial"
         elif summary["missingDates"]:
             summary["status"] = "failed"
-        elif summary["notYetPublishedDates"] and not summary["processed"]:
+        elif summary["notYetPublishedDates"] and not changed:
             summary["status"] = "not_yet_published"
         else:
             summary["status"] = "success"
@@ -1038,7 +1054,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--from", dest="start")
     parser.add_argument("--to", dest="end")
     parser.add_argument("--fill-missing", dest="fill_missing", action="store_true", default=True)
-    parser.add_argument("--no-fill-missing", dest="fill_missing", action="store_false")
+    parser.add_argument("--no-fill-missing", "--refresh", dest="fill_missing", action="store_false",
+                        help="Also check existing automatic days for source revisions")
     parser.add_argument("--source", choices=("auto", "api", "zip"), default="auto")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--force", action="store_true")
@@ -1055,7 +1072,7 @@ def main() -> int:
     args = build_parser().parse_args()
     summary = run(args)
     print(json.dumps(summary, ensure_ascii=False, indent=2, allow_nan=False))
-    return 0
+    return 0 if summary["status"] in {"success", "partial", "not_yet_published"} else 1
 
 
 if __name__ == "__main__":

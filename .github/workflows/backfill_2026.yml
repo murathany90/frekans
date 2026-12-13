@@ -9,7 +9,8 @@ on:
         required: true
 
 concurrency:
-  group: teias-frequency-backfill-2026
+  # All writers share data/status.json, manifests and reports.
+  group: netztransparenz-frequency-update-${{ github.ref }}
   cancel-in-progress: false
 
 permissions:
@@ -21,6 +22,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # Resolve the branch after taking the lock, including queued runs.
+          ref: ${{ github.ref }}
           fetch-depth: 0
 
       - uses: actions/setup-python@v5
@@ -31,7 +34,9 @@ jobs:
         run: python -m pip install -r scripts/requirements.txt
 
       - name: Run 2026 backfill
-        run: python scripts/backfill_2026.py --source teias --request-delay "${{ inputs.request_delay }}"
+        env:
+          REQUEST_DELAY: ${{ inputs.request_delay }}
+        run: python scripts/backfill_2026.py --source teias --request-delay "$REQUEST_DELAY"
 
       - name: Validate
         run: |
@@ -49,5 +54,6 @@ jobs:
             echo "No backfill changes to commit."
           else
             git commit -m "chore(data): backfill TEIAS 2026 frequency data"
-            git push
+            git pull --rebase --autostash origin "$GITHUB_REF_NAME"
+            git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
           fi

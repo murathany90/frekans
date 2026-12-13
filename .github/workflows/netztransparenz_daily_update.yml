@@ -29,7 +29,8 @@ on:
         type: boolean
 
 concurrency:
-  group: netztransparenz-frequency-update
+  # All writers share data/status.json, manifests and reports.
+  group: netztransparenz-frequency-update-${{ github.ref }}
   cancel-in-progress: false
 
 permissions:
@@ -37,16 +38,14 @@ permissions:
   issues: write
   actions: read
 
-env:
-  NETZTRANSPARENZ_CLIENT_ID: ${{ secrets.NETZTRANSPARENZ_CLIENT_ID }}
-  NETZTRANSPARENZ_CLIENT_SECRET: ${{ secrets.NETZTRANSPARENZ_CLIENT_SECRET }}
-
 jobs:
   update:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
+          # Resolve the branch after taking the lock, including queued runs.
+          ref: ${{ github.ref }}
           fetch-depth: 0
 
       - uses: actions/setup-python@v5
@@ -59,8 +58,11 @@ jobs:
 
       - name: Verify secret names and environment
         id: secrets
+        if: github.event.inputs.source != 'zip' && github.event.inputs.dry_run != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
+          NETZTRANSPARENZ_CLIENT_ID: ${{ secrets.NETZTRANSPARENZ_CLIENT_ID }}
+          NETZTRANSPARENZ_CLIENT_SECRET: ${{ secrets.NETZTRANSPARENZ_CLIENT_SECRET }}
         run: |
           set -euo pipefail
           secret_names="$(gh secret list --repo "$GITHUB_REPOSITORY" 2>/dev/null | awk '{print $1}' || true)"
@@ -83,21 +85,28 @@ jobs:
 
       - name: OAuth token check
         id: oauth
+        if: github.event.inputs.source != 'zip' && github.event.inputs.dry_run != 'true'
+        env:
+          NETZTRANSPARENZ_CLIENT_ID: ${{ secrets.NETZTRANSPARENZ_CLIENT_ID }}
+          NETZTRANSPARENZ_CLIENT_SECRET: ${{ secrets.NETZTRANSPARENZ_CLIENT_SECRET }}
         run: python scripts/netztransparenz_client.py --check
 
       - name: Fetch and normalize Netztransparenz data
         id: fetch
+        env:
+          NETZTRANSPARENZ_CLIENT_ID: ${{ secrets.NETZTRANSPARENZ_CLIENT_ID }}
+          NETZTRANSPARENZ_CLIENT_SECRET: ${{ secrets.NETZTRANSPARENZ_CLIENT_SECRET }}
+          DATE_FROM: ${{ github.event.inputs.date_from }}
+          DATE_TO: ${{ github.event.inputs.date_to }}
+          SOURCE_INPUT: ${{ github.event.inputs.source }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
         run: |
           set -euo pipefail
           args=()
-          if [ -n "${{ github.event.inputs.date_from }}" ]; then args+=(--from "${{ github.event.inputs.date_from }}"); fi
-          if [ -n "${{ github.event.inputs.date_to }}" ]; then args+=(--to "${{ github.event.inputs.date_to }}"); fi
-          source_input="${{ github.event.inputs.source }}"
-          source_input="${source_input:-auto}"
-          dry_run="${{ github.event.inputs.dry_run }}"
-          dry_run="${dry_run:-false}"
-          if [ "$dry_run" = "true" ]; then args+=(--dry-run); fi
-          python scripts/fetch_netztransparenz.py "${args[@]}" --source "$source_input" --fill-missing
+          if [ -n "$DATE_FROM" ]; then args+=(--from "$DATE_FROM"); fi
+          if [ -n "$DATE_TO" ]; then args+=(--to "$DATE_TO"); fi
+          if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
+          python scripts/fetch_netztransparenz.py "${args[@]}" --source "${SOURCE_INPUT:-auto}" --refresh
 
       - name: Validate data
         id: validate
@@ -179,11 +188,12 @@ jobs:
           PY
           )"
             git commit -m "data: update Netztransparenz frequency through ${last_date}"
-            git push
+            git pull --rebase --autostash origin "$GITHUB_REF_NAME"
+            git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
           fi
 
       - name: Comment or open issue on failure
-        if: failure()
+        if: failure() && github.event.inputs.dry_run != 'true'
         env:
           ISSUE_LABEL: automation/netztransparenz-update
           ISSUE_TITLE: Netztransparenz frekans veri güncelleme sorunu
@@ -211,7 +221,7 @@ jobs:
               status = JSON.parse(fs.readFileSync("data/status.json", "utf8"));
             } catch {}
             const netz = status.netztransparenz || {};
-            if (netz.status === "not_yet_published" || netz.lastError?.category === "not_yet_published") return;
+            // Publication lag ("not_yet_published") is successful. Failures here still need attention.
             const error = netz.lastError || {};
             const body = [
               `Run time: ${netz.lastRunAt || new Date().toISOString()}`,
@@ -237,7 +247,7 @@ jobs:
             }
 
       - name: Close issue on recovery
-        if: success()
+        if: success() && github.event.inputs.dry_run != 'true'
         env:
           ISSUE_LABEL: automation/netztransparenz-update
           ISSUE_TITLE: Netztransparenz frekans veri güncelleme sorunu

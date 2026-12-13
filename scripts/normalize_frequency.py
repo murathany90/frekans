@@ -4,6 +4,8 @@ import csv
 import hashlib
 import json
 import math
+import struct
+import sys
 from array import array
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, time, timedelta
@@ -22,6 +24,18 @@ SOURCE_LABELS = {
     "netztransparenz": "Netztransparenz",
 }
 ACTIVE_STATUSES = {"complete", "partial", "critical"}
+ENCODING = {
+    "type": "int16-le",
+    "baseHz": ENCODING_BASE_HZ,
+    "scale": ENCODING_SCALE,
+    "missingValue": MISSING_SENTINEL,
+}
+LEGACY_ORDINAL_SIGNATURE = struct.pack("<9h", *([MISSING_SENTINEL] * 3 + [-10000, 0, 10000] + [MISSING_SENTINEL] * 3))
+
+
+def legacy_ordinal_start(prefix: bytes) -> int | None:
+    """Old TEIAS ordinals 46–54 appeared at second 45 or 46, depending on the counter origin."""
+    return next((i for i in (45, 46) if prefix.startswith(LEGACY_ORDINAL_SIGNATURE, i * 2)), None)
 
 
 @dataclass
@@ -88,10 +102,10 @@ def time_to_second(raw: object) -> int:
     text = str(raw or "").strip()
     try:
         parts = text.split(":")
-        if len(parts) < 3:
+        if len(parts) != 3:
             return -1
-        hour, minute, second = (int(parts[0]), int(parts[1]), int(float(parts[2])))
-    except ValueError:
+        hour, minute, second = (int(parts[0]), int(parts[1]), math.floor(float(parts[2])))
+    except (ValueError, OverflowError):
         return -1
     if not (0 <= hour <= 23 and 0 <= minute <= 59 and 0 <= second <= 59):
         return -1
@@ -111,14 +125,22 @@ def local_day_start_utc(local_day: date, timezone_name: str) -> str:
     return start.astimezone(UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
-def local_to_utc_iso(local_date: str, local_time: str, timezone_name: str) -> str:
+def local_to_utc_iso(local_date: str, local_time: str, timezone_name: str, *, fold: int = 0) -> str:
     day = datetime.strptime(local_date, "%Y-%m-%d").date()
     second = time_to_second(local_time)
     if second < 0:
         raise ValueError(f"Invalid local time: {local_time}")
     tz = ZoneInfo(timezone_name)
-    local_dt = datetime.combine(day, time.min, tzinfo=tz) + timedelta(seconds=second)
-    return local_dt.astimezone(UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    local_dt = (datetime.combine(day, time.min, tzinfo=tz) + timedelta(seconds=second)).replace(fold=fold)
+    instant = local_dt.astimezone(UTC)
+    if instant.astimezone(tz) != local_dt:
+        raise ValueError(f"Nonexistent local time: {local_date} {local_time} in {timezone_name}")
+    return instant.isoformat().replace("+00:00", "Z")
+
+
+def is_encodable_frequency(value: float) -> bool:
+    """The most negative int16 code is reserved exclusively for missing data."""
+    return math.isfinite(value) and abs(value - ENCODING_BASE_HZ) * ENCODING_SCALE < 32767.5
 
 
 def encode_frequency_array(values: Iterable[float | None]) -> array:
@@ -127,9 +149,9 @@ def encode_frequency_array(values: Iterable[float | None]) -> array:
         if value is None or not math.isfinite(float(value)):
             encoded.append(MISSING_SENTINEL)
             continue
-        raw = int(round((float(value) - ENCODING_BASE_HZ) * ENCODING_SCALE))
-        if raw == MISSING_SENTINEL or raw < -32767 or raw > 32767:
+        if not is_encodable_frequency(float(value)):
             raise ValueError(f"Frequency value out of int16 encoding range: {value}")
+        raw = round((float(value) - ENCODING_BASE_HZ) * ENCODING_SCALE)
         encoded.append(raw)
     return encoded
 
@@ -152,10 +174,17 @@ def read_frequency_i16(path: Path) -> array:
     data = array("h")
     with path.open("rb") as handle:
         data.frombytes(handle.read())
+    if sys.byteorder != "little":
+        data.byteswap()
     return data
 
 
 def write_frequency_i16(path: Path, encoded: array) -> None:
+    if encoded.typecode != "h" or encoded.itemsize != 2:
+        raise ValueError("Expected signed 16-bit frequency samples")
+    if sys.byteorder != "little":
+        encoded = encoded[:]
+        encoded.byteswap()
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("wb") as handle:
         handle.write(encoded.tobytes())
@@ -258,11 +287,17 @@ def build_day_package(
     values = [math.nan] * expected
     valid = 0
     for second, frequency in sorted(samples_by_second.items()):
-        if 0 <= second < expected and math.isfinite(frequency):
+        if not 0 <= second < expected:
+            invalid_rows += 1
+        elif not is_encodable_frequency(frequency):
+            invalid_frequency_samples += 1
+        else:
             values[second] = frequency
             valid += 1
 
     encoded = encode_frequency_array(values)
+    # Summaries and the binary must describe exactly the same quantized samples.
+    values = encoded_to_floats(encoded)
     finite = [v for v in values if math.isfinite(v)]
     missing = expected - valid
     score = quality_score(expected, valid, duplicate_samples, invalid_rows, invalid_frequency_samples)
@@ -286,12 +321,7 @@ def build_day_package(
         "duplicateSamples": duplicate_samples,
         "invalidRows": invalid_rows,
         "invalidFrequencySamples": invalid_frequency_samples,
-        "encoding": {
-            "type": "int16-le",
-            "baseHz": ENCODING_BASE_HZ,
-            "scale": ENCODING_SCALE,
-            "missingValue": MISSING_SENTINEL,
-        },
+        "encoding": ENCODING.copy(),
         "minimumHz": None if not finite else minimum,
         "maximumHz": None if not finite else maximum,
         "averageHz": None if not finite else average,
@@ -342,6 +372,13 @@ def parse_teias_row(cols: list[str], fallback_date: str = "") -> tuple[str, int,
         return normalize_date(cols[7]), time_to_second(cols[4]), parse_frequency(cols[6])
     if any("frekans" in c.lower() or "frequency" in c.lower() for c in cols):
         return None
+    # Legacy tabular exports contain time, row ordinal, then frequency. Looking
+    # for a plausible Hz value here mistakes ordinals near 50 for measurements.
+    if len(cols) >= 3 and time_to_second(cols[0]) >= 0 and math.isfinite(parse_frequency(cols[1])):
+        if len(cols[2].strip()) >= 8 and (row_date := normalize_date(cols[2])):
+            return row_date, time_to_second(cols[0]), parse_frequency(cols[1])
+        row_date = next((d for c in cols[3:] if (d := normalize_date(c))), fallback_date)
+        return row_date, time_to_second(cols[0]), parse_frequency(cols[2])
     time_index = next((i for i, c in enumerate(cols) if time_to_second(c) >= 0), -1)
     date_index = next((i for i, c in enumerate(cols) if normalize_date(c)), -1)
     if time_index < 0:
@@ -377,45 +414,8 @@ def parse_teias_csv(
     duplicate_samples = 0
     lines = [line for line in text.splitlines() if line.strip()]
 
-    if fallback_date and lines:
-        header = lines[0].strip().lower()
-        legacy_comma_without_date = "," in lines[0] and ";" not in lines[0] and (
-            "frekans" in header or "frequency" in header
-        )
-        if legacy_comma_without_date:
-            local_date = fallback_date
-            for raw_line in lines[1:]:
-                parsed_rows += 1
-                cols = raw_line.split(",")
-                if len(cols) < 3:
-                    invalid_rows += 1
-                    continue
-                second = time_to_second(cols[0])
-                frequency = parse_frequency(cols[2])
-                if second < 0:
-                    invalid_rows += 1
-                    continue
-                if not math.isfinite(frequency) or not (49.0 <= frequency <= 51.0):
-                    invalid_frequency += 1
-                    continue
-                if second in samples:
-                    duplicate_samples += 1
-                samples[second] = frequency
-            return build_day_package(
-                source="teias",
-                local_date=datetime.strptime(local_date, "%Y-%m-%d").date(),
-                timezone_name=TEIAS_TIMEZONE,
-                samples_by_second=samples,
-                source_url=source_url,
-                sha256=sha256_bytes(data),
-                downloaded_at_utc=downloaded_at_utc or utc_now_iso(),
-                http_status=http_status,
-                source_size=len(data),
-                duplicate_samples=duplicate_samples,
-                parsed_rows=parsed_rows,
-                invalid_rows=invalid_rows,
-                invalid_frequency_samples=invalid_frequency,
-            )
+    if lines and any(name in lines[0].lower() for name in ("frekans", "frequency")):
+        lines = lines[1:]
 
     for raw_line in lines:
         parsed_rows += 1
@@ -434,7 +434,7 @@ def parse_teias_csv(
         if row_date != local_date:
             invalid_rows += 1
             continue
-        if not math.isfinite(frequency) or not (49.0 <= frequency <= 51.0):
+        if not is_encodable_frequency(frequency):
             invalid_frequency += 1
             continue
         if second in samples:
@@ -492,8 +492,10 @@ def rel_data_path(path: Path, data_root: Path) -> str:
     return path.relative_to(data_root).as_posix()
 
 
-def build_source_index(data_root: str | Path, source: str, year: int = 2026) -> dict:
+def build_source_index(data_root: str | Path, source: str, year: int | None = None) -> dict:
     root = Path(data_root)
+    if year is None:
+        year = datetime.now(ZoneInfo(TEIAS_TIMEZONE if source == "teias" else NETZTRANSPARENZ_TIMEZONE)).year
     index: dict[str, object] = {
         "schemaVersion": 1,
         "source": source,
@@ -504,14 +506,15 @@ def build_source_index(data_root: str | Path, source: str, year: int = 2026) -> 
         "days": {},
         "excludedDays": {},
     }
-    for meta_path in iter_meta_files(root, source):
+    for meta_path in sorted((root / source / str(year)).glob("[01][0-9]/*.meta.json")):
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
-        if not str(meta.get("localDate", "")).startswith(str(year)):
-            continue
         local_date = meta["localDate"]
         stem = local_date.replace("-", "")
         month = local_date[5:7]
         base = root / source / str(year) / month
+        if (date.fromisoformat(local_date).year != year or meta["source"] != source
+                or meta_path != base / f"{stem}.meta.json"):
+            raise ValueError(f"Metadata source/date does not match its path: {meta_path}")
         files = {
             "frequency": rel_data_path(base / f"{stem}.frequency.i16", root),
             "minute": rel_data_path(base / f"{stem}.minute.json", root),
@@ -526,10 +529,17 @@ def build_source_index(data_root: str | Path, source: str, year: int = 2026) -> 
             "sha256": meta["sha256"],
             "expectedSamples": meta["expectedSamples"],
             "validSamples": meta["validSamples"],
+            "averageHz": meta["averageHz"],
             "files": files,
         }
         if meta.get("sourceMethod"):
             day_record["sourceMethod"] = meta["sourceMethod"]
+        if (source == "teias" and meta.get("minimumHz") is not None
+                and meta["minimumHz"] <= 49 and meta["maximumHz"] >= 51):
+            with (root / files["frequency"]).open("rb") as binary:
+                marker = legacy_ordinal_start(binary.read(110))
+            if marker is not None:
+                day_record["legacyOrdinalStart"] = marker
         if meta.get("status") not in ACTIVE_STATUSES:
             index["excludedDates"].append(local_date)
             index["excludedDays"][local_date] = {
@@ -553,6 +563,21 @@ def manifest_years(root: Path) -> list[int]:
         except (IndexError, ValueError):
             continue
     return sorted(years)
+
+
+def latest_active_date(root: Path, source: str, fallback: str | None = None) -> str | None:
+    """A rebuilt index is authoritative even when the latest day was excluded."""
+    summary = root / "manifest-summary.json"
+    if summary.exists():
+        info = json.loads(summary.read_text(encoding="utf-8")).get("sources", {}).get(source)
+        if info is not None:
+            return info["latestDate"]
+    indexes = sorted((root / source).glob("20[0-9][0-9]/index.json"), reverse=True)
+    for path in indexes:
+        dates = json.loads(path.read_text(encoding="utf-8"))["availableDates"]
+        if dates:
+            return max(dates)
+    return None if indexes else fallback
 
 
 def source_year_record(source_info: dict, year: int) -> dict:
@@ -628,7 +653,8 @@ def build_manifest(data_root: str | Path = "data") -> dict:
     sources: dict[str, dict] = {}
     years = manifest_years(root)
     for source in sorted({path.parts[-4] for path in iter_meta_files(root)}):
-        source_indexes = [build_source_index(root, source, year) for year in years]
+        source_years = sorted({int(path.parts[-3]) for path in iter_meta_files(root, source)})
+        source_indexes = [build_source_index(root, source, year) for year in source_years]
         dates = sorted({date for index in source_indexes for date in index["availableDates"]})
         excluded_dates = sorted({date for index in source_indexes for date in index.get("excludedDates", [])})
         label = SOURCE_LABELS.get(source, source)

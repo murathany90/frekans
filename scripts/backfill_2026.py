@@ -97,8 +97,9 @@ def main() -> int:
     parser.add_argument("--output-root", default="data")
     parser.add_argument("--request-delay", type=float, default=0.25)
     args = parser.parse_args()
-    print(json.dumps(run_teias_backfill(Path(args.output_root), args.request_delay), ensure_ascii=False, indent=2))
-    return 0
+    report = run_teias_backfill(Path(args.output_root), args.request_delay)
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    return 1 if report["failed"] else 0
 
 
 if __name__ == "__main__":

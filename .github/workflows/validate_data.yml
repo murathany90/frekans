@@ -9,6 +9,7 @@ on:
       - "README.md"
       - "scripts/**"
       - "tests/**"
+      - ".github/workflows/**"
   workflow_dispatch:
 
 permissions:
@@ -29,10 +30,14 @@ jobs:
 
       - name: Validate data and tests
         run: |
+          # Check committed indexes before a rebuild can conceal missing or stale entries.
+          python scripts/validate_frequency.py
           python scripts/build_manifest.py > /tmp/manifest.json
           python scripts/validate_frequency.py
           python -m pytest tests
           node tests/frontend_static_smoke.mjs
+          node tests/workflow_static_smoke.mjs
+          node tests/netztransparenz_workflow_static.mjs
           node tests/frontend_prompt2_static.mjs
           node tests/frontend_prompt3_static.mjs
           node tests/frontend_prompt4_static.mjs

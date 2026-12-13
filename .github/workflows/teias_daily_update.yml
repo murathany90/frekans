@@ -6,7 +6,8 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: teias-frequency-daily-update
+  # All writers share data/status.json, manifests and reports.
+  group: netztransparenz-frequency-update-${{ github.ref }}
   cancel-in-progress: false
 
 permissions:
@@ -19,6 +20,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # Resolve the branch after taking the lock, including queued runs.
+          ref: ${{ github.ref }}
           fetch-depth: 0
 
       - uses: actions/setup-python@v5
@@ -66,33 +69,43 @@ jobs:
             echo "No data changes to commit."
           else
             git commit -m "chore(data): automatic TEIAS frequency update"
-            git push
+            git pull --rebase --autostash origin "$GITHUB_REF_NAME"
+            git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
           fi
 
       - name: Record failed status
-        if: failure()
+        id: failed_status
+        if: failure() && steps.commit.outcome == 'skipped'
         run: |
+          # Never publish dates from a local fetch that did not pass validation.
+          status_root="$(mktemp -d)"
+          git show HEAD:data/status.json > "$status_root/status.json"
           FAILED_STEP="TEIAS daily update"
-          if [ "${{ steps.deps.outcome }}" != "success" ]; then FAILED_STEP="Install Python dependencies"; fi
-          if [ "${{ steps.fetch.outcome }}" != "success" ]; then FAILED_STEP="Fetch last 14 TEIAS days"; fi
-          if [ "${{ steps.manifest.outcome }}" != "success" ]; then FAILED_STEP="Rebuild manifest"; fi
-          if [ "${{ steps.validate.outcome }}" != "success" ]; then FAILED_STEP="Validate data"; fi
-          if [ "${{ steps.tests.outcome }}" != "success" ]; then FAILED_STEP="Run tests"; fi
+          if [ "${{ steps.deps.outcome }}" = "failure" ]; then FAILED_STEP="Install Python dependencies"; fi
+          if [ "${{ steps.fetch.outcome }}" = "failure" ]; then FAILED_STEP="Fetch last 14 TEIAS days"; fi
+          if [ "${{ steps.manifest.outcome }}" = "failure" ]; then FAILED_STEP="Rebuild manifest"; fi
+          if [ "${{ steps.validate.outcome }}" = "failure" ]; then FAILED_STEP="Validate data"; fi
+          if [ "${{ steps.tests.outcome }}" = "failure" ]; then FAILED_STEP="Run tests"; fi
           python scripts/write_teias_status.py \
+            --data-root "$status_root" \
             --result failed \
             --step "$FAILED_STEP" \
             --message "$FAILED_STEP failed. See workflow run." \
-            --attempted-date "$(date -u +%F)" \
-            --retry-count 3
+            --attempted-date "$(TZ=Europe/Istanbul date +%F)" \
+            --retry-count 5
+          cp "$status_root/status.json" data/status.json
 
       - name: Commit failed status
-        if: failure()
+        if: failure() && steps.failed_status.outcome == 'success'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/status.json
-          git commit -m "chore(data): record failed TEIAS update" || true
-          git push || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(data): record failed TEIAS update" -- data/status.json
+            git pull --rebase --autostash origin "$GITHUB_REF_NAME"
+            git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          fi
 
       - name: Comment or open issue on failure
         if: failure()
@@ -135,7 +148,7 @@ jobs:
               ["Rebuild manifest", process.env.MANIFEST_OUTCOME],
               ["Validate data", process.env.VALIDATE_OUTCOME],
               ["Run tests", process.env.TESTS_OUTCOME],
-            ].find(([, outcome]) => outcome && outcome !== "success")?.[0] || status.lastError?.step || "TEIAS daily update";
+            ].find(([, outcome]) => outcome === "failure")?.[0] || status.lastError?.step || "TEIAS daily update";
             const error = status.lastError || {};
             const body = [
               `Workflow çalışma zamanı: ${status.lastRunAt || new Date().toISOString()}`,

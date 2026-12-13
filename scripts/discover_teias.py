@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import time
 from dataclasses import dataclass
+from datetime import date
 from typing import Any
 from urllib.request import Request, urlopen
 
@@ -41,7 +42,10 @@ def entries_from_gallery_payload(payload: dict[str, Any]) -> list[TeiasEntry]:
         slug = str(item.get("slug") or "").strip()
         if not slug:
             continue
-        local_date = f"{date_token[0:4]}-{date_token[4:6]}-{date_token[6:8]}"
+        try:
+            local_date = date.fromisoformat(date_token).isoformat()
+        except ValueError:
+            continue
         entries.append(
             TeiasEntry(
                 local_date=local_date,
