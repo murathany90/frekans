@@ -5,6 +5,7 @@ on:
     paths:
       - "frekans_rapor_v1.html"
       - "README.md"
+      - "README.tr.md"
       - "LICENSE"
       - "assets/**"
       - "site.webmanifest"
@@ -15,6 +16,7 @@ on:
     paths:
       - "frekans_rapor_v1.html"
       - "README.md"
+      - "README.tr.md"
       - "LICENSE"
       - "assets/**"
       - "site.webmanifest"

@@ -501,6 +501,10 @@ Tarihsel veri tamamlama işlemleri günlük kaynak sağlığını korur. Pages y
 
 Silme için her iki kaynağın son 48 saat içinde başarılı kontrol edilmiş olması da gerekir. Tarihsel sorgular ve yalnızca yerel önbellek kontrolleri güncel kaynak sağlığını doğrulamaz. Plan ilk engellenen kaynak/tarihi ve sağlık engellerini bildirir; eksik blok atlanmaz.
 
-### Birleştirme sonrası analiz bakımı (geliştirme dalı)
+### Analiz performansı, bilimsel doğruluk ve sürüm sertleştirmesi
 
-Kaynak-gün önbelleği 64 kayıt ve 32 MiB çözümlenmiş seri bütçesiyle sınırlandırılır; günlük veri istekleri manifest sürümüyle ayrılır. Trend tarih biçimlendiricisi tekrar kullanılır, diferansiyel mod ham farkın yarısıdır. Spektral kapsama ve işaretli RoCoF uç değerleri ayrı raporlanır. Üretim Worker dağıtımı yalnız main dalından yapılır; eksik dağıtım kimlik bilgileri hata olarak bildirilir. Yayından önce CI ve tarayıcı kabulü gereklidir.
+- Analiz Laboratuvarı ile Günlük karşılaştırma bağlamları (`state.dailyCurrent` ve `state.analysis.current`) ayrıştırıldı; yalnızca analiz okumalarında görselleştirme interpolasyonu atlandı.
+- Çözümlenmiş kaynak-gün önbelleği 64 kaynak-gün / 32 MiB bütçesine çıkarıldı; günlük istekler gün bazlı `sha256` özetleriyle sürümlendi, eş zamanlı tekrar istekleri paylaşıldı, tek kaynaklı analizlerde diğer kaynağa ağ isteği gönderilmedi ve Bölge hesaplamalarında önbellek yeniden kullanıldı.
+- RoCoF hesaplamaları kalıcı Web Worker hattına taşındı; `Intl` tarih/sayı biçimlendiricileri önbelleklendi, çift bellek kopyaları azaltıldı, ECharts ve rapor önizlemesi ihtiyaç anında oluşturuldu ve TR/EN dil geçişinde gereksiz veri yeniden indirmesi/hesabı kaldırıldı.
+- On analizin tamamında kaynak semantiği hizalandı: sıfır merkezli `diff` (`TR−CE`) ve yarı genlikli `differential` (`(TR−CE)/2`, `−6,0206 dB` PSD farkı), temel istatistik/Welch PSD/spektrogram/osilasyon/trend/bant ihlali/kalite/RoCoF için örtüşme şartı aramayan bağımsız `both` çift seri desteği, yalnızca çapraz korelasyon ve koherens için eşleştirilmiş veri zorunluluğu.
+- CSV formül enjeksiyon koruması, 23/25 saatlik DST ve takvim boşluğu korunumu, 48 saatlik kaynak sağlık denetimi, Canlı Worker CORS/aralık doğrulaması ve yalnızca `main` odaklı üretim CI dağıtım kuralları doğrulandı.

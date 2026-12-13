@@ -87,6 +87,7 @@ jobs:
           node tests/readme_documentation_static.mjs
           node tests/synthetic_signal_analysis.mjs
           node tests/spectral_methods.mjs
+          node tests/post_merge_analysis_regressions.mjs
 
       - name: Build static site
         if: steps.gate.outputs.publish == 'true'

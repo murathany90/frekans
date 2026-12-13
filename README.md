@@ -216,6 +216,10 @@ Run `python scripts/pages_capacity.py` after building `dist` for measured size a
 
 Retention also requires both sources to have a successful check within the preceding 48 hours. Historical date-range maintenance and local-cache-only checks cannot attest current source recovery. The plan reports the first blocked source/date and health blockers; no later block bypasses a missing day.
 
-### Post-merge analysis maintenance (development branch)
+### Analysis performance, scientific accuracy and release hardening
 
-The bounded source-day LRU allows up to 64 entries and 32 MiB of decoded series; daily requests are versioned by the current manifest. Trend date formatting reuses a single formatter, differential mode uses half the raw difference, and spectral coverage and signed extrema are reported separately. Production Worker deployment is main-only and missing deployment credentials are reported as a failure. These changes require CI and browser acceptance before release.
+- Decoupled Analysis Lab state from Daily Comparison (`state.dailyCurrent` vs `state.analysis.current`) and skipped display interpolation in analysis-only context reads.
+- Increased decoded source-day cache budget to 64 source-days / 32 MiB, added per-day `sha256` cache-key versioning and subscriber-safe in-flight request deduplication, eliminated cross-source downloads on single-source runs, and shared cached series across regional calculations.
+- Moved RoCoF event detection to the persistent Web Worker alongside spectral/trend/damping pipelines, reused cached `Intl` formatters, avoided tuple/matrix duplication, lazily initialized ECharts instances and report previews, and eliminated blocking main-thread recalculation on TR/EN switches.
+- Enforced consistent source semantics across all ten analyses: zero-centered `diff` (`TR−CE`) and half-scale `differential` (`(TR−CE)/2`, `−6.0206 dB` PSD ratio), independent dual-series `both` on statistics, Welch PSD, spectrogram, oscillation candidates, trend, band violations, quality and RoCoF without forcing paired overlap, and paired-only support reserved for cross-correlation and coherence.
+- Hardened CSV formula-injection neutralization, timezone-aware DST/calendar gap preservation, 48-hour source-health checks, Live Worker CORS/bounded-window validation, and main-only CI production deploys.

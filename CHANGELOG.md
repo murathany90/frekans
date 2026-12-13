@@ -41,13 +41,10 @@ Existing capabilities documented at this baseline: browser-based daily frequency
 
 - Require fresh (48-hour) source health before retention, preserve live health during explicit historical ranges and cache-only checks, and report blocked retirement dates.
 
-## Unreleased — targeted post-merge analysis fixes
+## Unreleased — analysis performance, scientific & UI release engineering
 
-- Increased the bounded decoded source-day LRU budget; versioned daily binary/meta HTTP requests and parallelized independent day fetches.
-- Reused the trend date formatter and used measured rather than display-interpolated trend input.
-- Corrected differential-mode scaling, signed RoCoF extrema and negative correlation classification; reused cross spectra for coherence and cross PSD.
-- Selected spectrogram region KPIs numerically, counted significant window centers per hour, and separated raw coverage, accepted-window ratio and accepted-window validity.
-- Used current date and actual successful source-check timestamps for source health; restricted production Worker deployment to main and fail explicitly when credentials are missing.
-- Added targeted regression checks. Full browser/performance acceptance and independent dual-series rendering remain pending.
-
-- Separated lightweight analysis contexts from daily-report summaries; single-source analyses no longer fetch the unrelated archive. Preserved explicit range endpoints and internal gaps in trend presets. Independent quality, violation and RoCoF dual-source selection accepts non-overlapping days. Updated the static coherence contract and added cache/calendar regressions.
+- Increased the bounded decoded source-day LRU budget to 64 entries / 32 MiB; versioned daily binary/meta HTTP requests with per-day `sha256` tokens, parallelized independent fetches, added subscriber-counted in-flight deduplication, and eliminated unrelated source downloads on single-source analyses.
+- Decoupled Analysis Lab state from Daily Comparison (`state.dailyCurrent` vs `state.analysis.current`), skipped display interpolation during analysis-only reads, offloaded RoCoF detection to the persistent Web Worker, reused memoized `Intl` formatters, removed duplicate spectrogram matrix storage and stats tuple allocations, lazily initialized ECharts and report previews, and stopped TR/EN language switches from re-triggering `runAnalysisLab()`.
+- Corrected scientific semantics across all 10 analyses: zero-centered `diff` (`TR−CE`) and half-scale `differential` (`(TR−CE)/2` with exact `−6.0206 dB` PSD ratio), independent non-overlapping dual-series `both` across statistics, Welch PSD, spectrogram, oscillation candidates (including custom hours offset), daily trend, quality, band violations, and RoCoF, signed RoCoF extrema, negative correlation classification, and common cross-spectrum reuse for coherence/cross-PSD.
+- Preserved calendar range endpoints and internal gaps across trend presets and multi-day aggregations, merged midnight-crossing quality/violation events accurately, refined Analysis Lab KPI cards (`<= 4` primary KPIs, collapsed secondary details, uncluttered charts), hardened CSV formula-injection neutralization and export sanitization, updated 48h source-health gating, Live Worker CORS/window validation, and main-only CI deployment guards.
+- Verified with Python pytest, NumPy/SciPy differential checks, Node static/scientific regressions, all 20 Playwright frontend specs, 10-analysis E2E acceptance, 3-version Chromium benchmarks (`c19a38ba` vs `259fcd38` vs release), and Live Worker Vitest/TypeScript checks.
