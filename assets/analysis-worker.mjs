@@ -1,4 +1,4 @@
-import { computePfkSimulation } from "./pfk-simulation.mjs";
+import { computePfkReplay } from "./pfk-simulation.mjs";
 import {
   computeBasicStats,
   computeCrossCorrelation,
@@ -43,7 +43,7 @@ if (workerScope) workerScope.onmessage = event => {
 };
 
 function runAnalysis(type, payload, parameters) {
-  if (type === "pfk") return computePfkSimulation(payload.series, parameters, payload.days);
+  if (type === "pfk") return computePfkReplay(payload.series, parameters, payload.days);
   const series = typed(payload.series);
   const timestamps = typed(payload.timestamps);
   const a = typed(payload.a);

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {computePfkSimulation as run,normalizePfkOptions as norm} from "../assets/pfk-simulation.mjs";
+import {computePfkSimulation as run,normalizePfkOptions as norm,computePfkReplay as replay} from "../assets/pfk-simulation.mjs";
 const opts={mw:50,capacity:100,reserve:20,soc:50};
 const constant=(f,n=3600)=>new Float32Array(n).fill(f);
 const zero=run(constant(50),opts);assert.equal(zero.summary.demand,0);assert.ok(Number.isNaN(zero.summary.reserveRatio));assert.equal(zero.summary.endSoc,50);
@@ -14,3 +14,9 @@ const eff=run(constant(49.8),{...opts,etaCharge:.95,etaDischarge:.95});assert.ok
 const multi=run(constant(49.8,7200),opts,[{date:"a",length:3600,startEpochMs:0},{date:"b",length:3600,startEpochMs:3600000}]);assert.equal(multi.requested[3600],multi.requested[3599]);assert.ok(multi.hours[1].startSoc<50);
 assert.throws(()=>norm({...opts,reserve:51}));assert.throws(()=>norm({...opts,soc:""}));assert.throws(()=>norm({...opts,soc:1}));
 console.log("PFK simulation regressions passed");
+const s=run(constant(49.9),{...opts,summaryOnly:true});assert.equal(s.requested,null);assert.equal(s.delivered,null);assert.equal(s.socSeries,null);assert.equal(s.summary.reserveRatio,1);
+const scan=replay(constant(49.9),{...opts,scan:true});assert.ok(scan.scan.rows.length<=5);assert.ok(scan.scan.bestTestedMw>0);
+const noDemand=replay(constant(50),{...opts,scan:true});assert.equal(noDemand.scan.bestTestedMw,null);
+const missing=replay(gap,{...opts,scan:true});assert.equal(missing.scan.bestTestedMw,null);
+const full=run(constant(50.2),{...opts,soc:95});assert.equal(full.summary.endSoc,95);assert.equal(full.summary.reserveRatio,0);
+console.log("PFK sizing and bound checks passed");

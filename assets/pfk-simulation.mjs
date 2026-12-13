@@ -28,7 +28,8 @@ export function computePfkSimulation(frequency, options={}, days=[]) {
   if(!days.length) days=[{date:"",length:n,startEpochMs:0}];
   if(days.reduce((s,d)=>s+d.length,0)!==n || days.some(d=>!Number.isInteger(d.length)||d.length<=0)) throw new RangeError("Invalid PFK day lengths");
   const bess=p.mode==="bess", alpha=p.tau===0?1:Math.min(1,1/p.tau);
-  const requested=new Float32Array(n).fill(NaN), delivered=new Float32Array(n).fill(NaN), socSeries=bess?new Float32Array(n).fill(NaN):null;
+  const retain=options.summaryOnly!==true;
+  const requested=retain?new Float32Array(n).fill(NaN):null, delivered=retain?new Float32Array(n).fill(NaN):null, socSeries=bess&&retain?new Float32Array(n).fill(NaN):null;
   let reference=0, energy=bess?p.capacity*p.soc/100:0, initialEnergy=energy, known=true, measured=0, simulated=0, demand=0, served=0, upDemand=0, downDemand=0, upServed=0, downServed=0, charge=0, discharge=0, loss=0, limited=0, violations=0, minSoc=bess?p.soc:NaN, maxSoc=minSoc, maxShortfall=0, cursor=0, energyEnough=0, assessedHours=0;
   const hours=[];
   for(const day of days){
@@ -51,14 +52,15 @@ export function computePfkSimulation(frequency, options={}, days=[]) {
         reference=inBand&&bess?0:reference+alpha*(target-reference);
         // The reference replay starts at zero, like the supplied BESS example.
         if(i===0) reference=0;
-        requested[i]=reference;
+        if(retain) requested[i]=reference;
         const requestedEnergy=reference>=0?reference/p.etaDischarge/3600:reference*p.etaCharge/3600;
         w+=requestedEnergy;wMin=Math.min(wMin,w);wMax=Math.max(wMax,w);
         if(!known) continue;
-        const low=bess?Math.max(-p.mw,-(p.capacity*p.socMax/100-energy)*3600/p.etaCharge):p.pmin-p.base;
-        const high=bess?Math.min(p.mw,(energy-p.capacity*p.socMin/100)*3600*p.etaDischarge):p.mw-p.base;
+        const low=bess?Math.min(0,Math.max(-p.mw,-(p.capacity*p.socMax/100-energy)*3600/p.etaCharge)):p.pmin-p.base;
+        const high=bess?Math.max(0,Math.min(p.mw,(energy-p.capacity*p.socMin/100)*3600*p.etaDischarge)):p.mw-p.base;
         const actual=Math.max(low,Math.min(high,reference));
-        delivered[i]=actual;simulated++;hourSim++;
+        if(retain) delivered[i]=actual;
+        simulated++;hourSim++;
         const req=Math.abs(reference)/3600;
         const match=Math.sign(reference)===Math.sign(actual)?Math.min(Math.abs(actual),Math.abs(reference))/3600:0;
         demand+=req;served+=match;hourDemand+=req;hourServed+=match;
@@ -73,7 +75,7 @@ export function computePfkSimulation(frequency, options={}, days=[]) {
         else {charge-=actual/3600;loss+=(-actual)*(1-p.etaCharge)/3600;}
         if(bess){
           energy+=actual>=0?-actual/p.etaDischarge/3600:-actual*p.etaCharge/3600;
-          const s=energy/p.capacity*100;socSeries[i]=s;minSoc=Math.min(minSoc,s);maxSoc=Math.max(maxSoc,s);
+          const s=energy/p.capacity*100;if(socSeries) socSeries[i]=s;minSoc=Math.min(minSoc,s);maxSoc=Math.max(maxSoc,s);
         }
       }
       const minRequired=bess&&hourValid===count?p.socMin+100*wMax/p.capacity:NaN;
@@ -87,4 +89,18 @@ export function computePfkSimulation(frequency, options={}, days=[]) {
   const ratio=(a,b)=>b>1e-12?a/b:NaN;
   return {params:p,days,hours,frequency,requested,delivered,socSeries,summary:{expected:n,measured,simulated,coverage:measured/n,simulationCoverage:simulated/n,reserveRatio:ratio(served,demand),upRatio:ratio(upServed,upDemand),downRatio:ratio(downServed,downDemand),demand,served,upDemand,downDemand,shortfall:Math.max(0,demand-served),charge,discharge,loss,limited,violations,minSoc,maxSoc,endSoc:bess&&known?energy/p.capacity*100:NaN,energyEnough,assessedHours,maxShortfall,energyBalanceError:bess?energy-initialEnergy-charge*p.etaCharge+discharge/p.etaDischarge:NaN,efc:bess?(charge*p.etaCharge+discharge/p.etaDischarge)/(2*p.capacity):NaN,staticEnergyRatio:bess?p.capacity/p.reserve:NaN,upHeadroom:p.mw-p.base,downHeadroom:p.base-p.pmin,complete:simulated===n}};
 }
-if(typeof window!=="undefined") window.GridFreqPfk={normalizePfkOptions,computePfkSimulation};
+// A bounded grid search, not a continuous optimizer or a prequalification test.
+export function computePfkReplay(frequency,options={},days=[]) {
+  const result=computePfkSimulation(frequency,options,days);
+  if(options.scan===true && result.params.mode==="bess"){
+    const p=result.params;
+    const candidates=[...new Set([p.mw*.25,p.mw*.5,p.mw*.75,p.mw,p.reserve].map(x=>Math.round(x*1e6)/1e6))].filter(x=>x>0&&x<=p.mw).sort((a,b)=>a-b);
+    const rows=candidates.map(reserve=>{
+      const s=reserve===p.reserve?result.summary:computePfkSimulation(frequency,{...options,reserve,summaryOnly:true},days).summary;
+      return {reserve,ratio:s.reserveRatio,shortfall:s.shortfall,simulationCoverage:s.simulationCoverage,complete:s.complete,met:s.complete&&Number.isFinite(s.reserveRatio)&&s.shortfall<=1e-8};
+    });
+    result.scan={rows,bestTestedMw:rows.filter(x=>x.met).at(-1)?.reserve??null};
+  }
+  return result;
+}
+if(typeof window!=="undefined") window.GridFreqPfk={normalizePfkOptions,computePfkSimulation,computePfkReplay};
