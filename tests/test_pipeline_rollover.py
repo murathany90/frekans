@@ -198,7 +198,8 @@ def test_january_publication_lag_preserves_december_and_detects_daily_revisions(
         "--from", "2026-12-31", "--source", "zip", "--refresh", "--output-root", str(tmp_path), "--request-delay", "0",
     ])
     result = netz.run(args)
-    assert result["status"] == "success"
+    assert result["status"] == "partial"  # One observed second is not a complete day.
+    assert result["incompleteDates"] == ["2026-12-31"]
     assert result["notYetPublishedDates"] == ["2027-01-01"]
     assert result["requestedTo"] == "2027-01-01"
     assert read_json(tmp_path / "status.json")["lastSuccessfulNetztransparenzDataDate"] == "2026-12-31"
@@ -316,3 +317,20 @@ def test_teias_rejects_less_complete_revision_and_repairs_helpers(monkeypatch, t
     minute.write_text('broken', encoding='utf-8')
     assert fetch_teias.process_entry(entry, tmp_path)['status'] != 'unchanged'
     assert isinstance(read_json(minute), list)
+
+
+def test_incomplete_automatic_day_is_retried(monkeypatch, tmp_path):
+    payload = b"Datum;Zeit;Frequenz\n01.11.2026;00:00:00;50\n"
+    calls = []
+    def download(*args, **kwargs):
+        calls.append(1)
+        return {"data": payload, "sourceUrl": "test", "httpStatus": 200,
+                "sourceSize": len(payload), "latestPublishedDate": "2026-11-01"}
+    monkeypatch.setattr(netz, "download_official_zip", download)
+    args = netz.build_parser().parse_args(["--from", "2026-11-01", "--to", "2026-11-01",
+        "--source", "zip", "--output-root", str(tmp_path), "--request-delay", "0"])
+    assert netz.run(args)["status"] == "partial"
+    payload += b"01.11.2026;00:00:01;50.001\n"
+    assert netz.run(args)["status"] == "partial"
+    assert len(calls) == 2
+    assert read_json(tmp_path / "netztransparenz/2026/11/20261101.meta.json")["validSamples"] == 2

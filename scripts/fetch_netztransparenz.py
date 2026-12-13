@@ -1080,6 +1080,11 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
             summary["lastError"] = {"step": "daily_revision", "category": "validation_failed",
                                     "message": "Rejected invalid or less complete daily data",
                                     "dates": [item["date"] for item in rejected], "httpStatus": None}
+        elif summary["incompleteDates"]:
+            summary["status"] = "partial"
+            summary["lastError"] = {"step": "daily_coverage", "category": "incomplete_data",
+                                    "message": "Incomplete archived days require follow-up",
+                                    "dates": summary["incompleteDates"], "httpStatus": None}
         elif summary["missingDates"] and changed:
             summary["status"] = "partial"
         elif summary["missingDates"]:

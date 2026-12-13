@@ -59,3 +59,12 @@ def test_teias_main_returns_failure_when_fetch_summary_has_failed_entries(monkey
     monkeypatch.setattr(fetch_teias, "run", lambda _args: {"failed": ["2026-07-11: read timeout"]})
 
     assert fetch_teias.main() == 1
+
+
+def test_teias_main_allows_validated_partial_success(monkeypatch):
+    monkeypatch.setattr(fetch_teias, "run", lambda args: {
+        "failed": ["2026-12-01: rejected revision"],
+        "processed": [{"date": "2026-12-02", "status": "complete"}],
+    })
+    monkeypatch.setattr(sys, "argv", ["fetch_teias.py"])
+    assert fetch_teias.main() == 0

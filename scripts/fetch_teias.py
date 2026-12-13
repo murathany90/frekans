@@ -299,7 +299,7 @@ def main() -> int:
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     # A good day must not be discarded because another day failed. The workflow
     # still validates all outputs; status records partial failures for alerts.
-    usable = any(item.get("status") in ACTIVE_STATUSES | {"unchanged"} for item in summary["processed"])
+    usable = any(item.get("status") in ACTIVE_STATUSES | {"unchanged"} for item in summary.get("processed", []))
     return 1 if summary.get("failed") and not usable else 0
 
 

@@ -7,6 +7,8 @@ from __future__ import annotations
 import argparse
 import json
 import subprocess
+import re
+from urllib.request import Request, urlopen
 
 HEARTBEATS = {"updatedAtUtc", "lastRunAt", "lastSuccessfulRunAt", "lastSuccessfulTeiasCheckUtc",
               "lastFailedRunAt", "lastErrorAtUtc"}
@@ -52,9 +54,21 @@ def needs_publish(base: str) -> bool:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--base", required=True)
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--base")
+    group.add_argument("--published", action="store_true")
     args = parser.parse_args()
-    print("publish=true" if needs_publish(args.base) else "publish=false")
+    base = args.base or ""
+    if args.published:
+        try:
+            request = Request("https://gridfreq.com/", headers={"Cache-Control": "no-cache", "User-Agent": "GridFreq-Pages-Capacity/1.0"})
+            with urlopen(request, timeout=15) as response:
+                html = response.read(2_000_000).decode("utf-8", errors="replace")
+            match = re.search(r'<meta\s+name="gridfreq-build-commit"\s+content="([0-9a-f]{40})"', html)
+            base = match[1] if match else ""
+        except (OSError, ValueError):
+            base = ""
+    print("publish=true" if needs_publish(base) else "publish=false")
 
 
 if __name__ == "__main__":
