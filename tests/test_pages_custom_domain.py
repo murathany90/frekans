@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import pytest
@@ -53,6 +54,10 @@ def test_site_build_generates_only_inside_dist(tmp_path, monkeypatch):
     (package / "manifest.json").write_text("{}")
     data = tmp_path / "data"
     (data / "manifest.json").write_text("original")
+    minute = data / "sample.minute.json"
+    summary = {"minutes": [{"meanFrequencyHz": 49.9984, "count": 60}, {"meanFrequencyHz": None, "count": 0}]}
+    pretty = json.dumps(summary, indent=2) + "\n"
+    minute.write_text(pretty, encoding="utf-8")
     def generate(root):
         (root / "generated.txt").write_text("generated")
 
@@ -64,4 +69,7 @@ def test_site_build_generates_only_inside_dist(tmp_path, monkeypatch):
     assert (data / "manifest.json").read_text() == "original"
     assert not (package / "generated.txt").exists()
     assert (dist / "data/manifest.json").read_text() == "new"
+    assert minute.read_text(encoding="utf-8") == pretty
+    compact = (dist / "data/sample.minute.json").read_text(encoding="utf-8")
+    assert json.loads(compact) == summary and len(compact) < len(pretty)
     assert (dist / build_site_module.REPORTS_PACKAGE / "generated.txt").exists()

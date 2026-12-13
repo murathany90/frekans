@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 from datetime import datetime, timezone
+import json
 import shutil
 import subprocess
 from pathlib import Path
@@ -20,14 +21,21 @@ OPTIONAL_DOMAIN_FILES = ("404.html", "LICENSE")
 REPORTS_PACKAGE = Path("docs/raporlar_tr_en/gridfreq_reports_package_12")
 
 
-def copy_tree(src: Path, dst: Path) -> None:
+def copy_tree(src: Path, dst: Path, *, compact_frequency_summaries: bool = False) -> None:
     if not src.exists():
         return
     for path in src.rglob("*"):
         if path.is_file():
             target = dst / path.relative_to(src)
             target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(path, target)
+            if compact_frequency_summaries and path.name.endswith((".minute.json", ".hourly.json")):
+                # Keep the entire published schema and numeric values while omitting
+                # formatting whitespace from thousands of archived daily summaries.
+                payload = json.loads(path.read_text(encoding="utf-8"))
+                target.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":"), allow_nan=False),
+                                  encoding="utf-8", newline="\n")
+            else:
+                shutil.copy2(path, target)
 
 
 def validate_cname(path: Path = Path("CNAME")) -> None:
@@ -103,7 +111,7 @@ def build_site(data_root: Path = Path("data"), dist_root: Path = Path("dist"), r
     if REPORTS_PACKAGE.is_dir():
         generate_reports_pdfs(dist_root / REPORTS_PACKAGE)
     published_data = dist_root / "data"
-    copy_tree(data_root, published_data)
+    copy_tree(data_root, published_data, compact_frequency_summaries=True)
     build_manifest(published_data)
     validation = validate_data_root(published_data)
     total_bytes = sum(path.stat().st_size for path in dist_root.rglob("*") if path.is_file())
