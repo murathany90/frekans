@@ -115,7 +115,7 @@ jobs:
             args+=(--check-inventory)
           fi
           python scripts/fetch_netztransparenz.py "${args[@]}" --source "${SOURCE_INPUT:-auto}"
-          if [ "$DRY_RUN" != "true" ] && [ -n "$(git status --porcelain -- data/status.json)" ]; then
+          if [ "$DRY_RUN" != "true" ] && [ -z "$DATE_FROM" ] && [ -z "$DATE_TO" ] && [ -n "$(git status --porcelain -- data/status.json)" ]; then
             echo "checked=true" >> "$GITHUB_OUTPUT"
             python -c 'import json; print("partial=" + str(json.load(open("data/status.json"))["netztransparenz"]["status"] == "partial").lower())' >> "$GITHUB_OUTPUT"
             if [ "$GITHUB_REF" = "refs/heads/main" ]; then
@@ -220,7 +220,7 @@ jobs:
           fi
 
       - name: Record failed status without publishing unvalidated days
-        if: failure() && steps.commit.outcome == 'skipped' && github.event.inputs.dry_run != 'true'
+        if: failure() && steps.commit.outcome == 'skipped' && github.event.inputs.dry_run != 'true' && !github.event.inputs.date_from && !github.event.inputs.date_to
         run: |
           git show HEAD:data/status.json > data/status.json
           python scripts/record_netz_failure.py
@@ -234,7 +234,7 @@ jobs:
           fi
 
       - name: Comment or open issue on failure
-        if: (failure() || steps.fetch.outputs.partial == 'true') && github.event.inputs.dry_run != 'true'
+        if: (failure() || steps.fetch.outputs.partial == 'true') && github.event.inputs.dry_run != 'true' && !github.event.inputs.date_from && !github.event.inputs.date_to
         env:
           ISSUE_LABEL: automation/netztransparenz-update
           ISSUE_TITLE: Netztransparenz frekans veri güncelleme sorunu

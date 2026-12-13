@@ -228,7 +228,7 @@ def write_status(data_root: Path, summary: dict, *, preserve_health: bool = Fals
     }
     if "netztransparenz" in status:
         status["netztransparenz"] = {**status["netztransparenz"], "lastSuccessfulDataDate": latest_netz}
-    if preserve_health and previous:
+    if preserve_health:
         # Historical maintenance can change availability without attesting
         # that the current daily source has recovered.
         status = {**previous, **{key: status[key] for key in (
@@ -280,7 +280,9 @@ def run(args: argparse.Namespace) -> dict:
         summary["result"] = "not_yet_published"
     if not args.dry_run and attempted_dates:
         build_manifest(data_root)
-        write_status(data_root, summary)
+        # Explicit dates and historical range maintenance do not attest live health.
+        historical = bool(args.date or args.start or args.end or not (args.lookback_days or args.latest))
+        write_status(data_root, summary, preserve_health=historical)
     return summary
 
 

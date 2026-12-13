@@ -38,7 +38,7 @@ def test_teias_run_passes_download_retry_budget(monkeypatch, tmp_path):
 
     monkeypatch.setattr(fetch_teias, "discover_teias_entries", lambda **_: [entry])
     monkeypatch.setattr(fetch_teias, "build_manifest", lambda *_: None)
-    monkeypatch.setattr(fetch_teias, "write_status", lambda *_: None)
+    monkeypatch.setattr(fetch_teias, "write_status", lambda *_, **kwargs: None)
 
     def fake_process_entry(entry_arg, data_root, dry_run=False, download_timeout=60, download_retries=3):
         captured["date"] = entry_arg.local_date

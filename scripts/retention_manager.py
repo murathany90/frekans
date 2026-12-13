@@ -23,6 +23,7 @@ MIN_OBSERVED_RATIO = 0.98
 MIN_QUALITY = 95
 STATE_FILE = "retention.json"
 BLOCK_DAYS = 10
+MAX_HEALTH_AGE = timedelta(hours=48)
 
 
 def load_cutoff(root: Path) -> date:
@@ -142,24 +143,43 @@ def expired_files(root: Path, cutoff: date) -> list[Path]:
     return sorted(files)
 
 
-def source_status_ok(root: Path) -> bool:
+def source_health_blockers(root: Path, now: datetime | None = None) -> list[str]:
+    now = now or datetime.now(timezone.utc)
     try:
         status = json.loads((root / "status.json").read_text(encoding="utf-8"))
         nt = status.get("netztransparenz", {})
-        return (status.get("status") == "success" and not status.get("lastError")
-                and nt.get("status") in ("success", "not_yet_published")
-                and not nt.get("lastError"))
-    except (OSError, ValueError, TypeError):
-        return False
+        checks = (
+            ("teias", status, ("success",), "lastSuccessfulTeiasCheckUtc"),
+            ("netztransparenz", nt, ("success", "not_yet_published"), "lastSuccessfulRunAt"),
+        )
+        blockers = []
+        for source, info, allowed, key in checks:
+            if info.get("status") not in allowed or info.get("lastError"):
+                blockers.append(f"{source}: source status is not healthy")
+                continue
+            try:
+                checked = datetime.fromisoformat(info[key])
+                if checked.tzinfo is None or not timedelta(0) <= now - checked <= MAX_HEALTH_AGE:
+                    raise ValueError("stale or future timestamp")
+            except (KeyError, ValueError, TypeError):
+                blockers.append(f"{source}: no successful source check within 48 hours")
+        return blockers
+    except (OSError, ValueError, TypeError, AttributeError):
+        return ["Source status missing or invalid"]
+
+
+def source_status_ok(root: Path, now: datetime | None = None) -> bool:
+    return not source_health_blockers(root, now)
 
 
 def make_plan(root: Path, as_of: date) -> dict:
     before = load_cutoff(root)
     after, blocker = plan_cutoff(before, as_of, lambda s, d: qualifies(root, s, d))
     paths = expired_files(root, after) if after > before else []
+    health_blockers = source_health_blockers(root)
     return {"schemaVersion": 1, "asOf": as_of.isoformat(), "previousKeepFrom": before.isoformat(),
             "keepFrom": after.isoformat(), "blockedBy": blocker,
-            "sourceStatusOk": source_status_ok(root),
+            "sourceStatusOk": not health_blockers, "sourceHealthBlockers": health_blockers,
             "fileCount": len(paths), "reclaimBytes": sum(p.stat().st_size for p in paths),
             "files": [p.relative_to(root).as_posix() for p in paths]}
 
@@ -235,6 +255,10 @@ def main() -> int:
         parser.error("Cannot apply retention using a future date")
     result = apply_plan(args.data_root, args.as_of) if args.apply else make_plan(args.data_root, args.as_of)
     print(json.dumps(result, indent=2, ensure_ascii=False))
+    if result["blockedBy"]:
+        print(f"::warning::Retention paused at {result['blockedBy']}; older data retained", file=sys.stderr)
+    if result["keepFrom"] != result["previousKeepFrom"] and not result["sourceStatusOk"]:
+        print("::warning::Retention blocked: " + "; ".join(result["sourceHealthBlockers"]), file=sys.stderr)
     return 0
 
 

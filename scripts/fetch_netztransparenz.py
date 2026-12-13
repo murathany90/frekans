@@ -881,7 +881,7 @@ def download_api_range(
     }
 
 
-def update_status(data_root: str | Path, summary: dict[str, Any]) -> None:
+def update_status(data_root: str | Path, summary: dict[str, Any], *, preserve_health: bool = False) -> None:
     root = Path(data_root)
     path = root / "status.json"
     previous: dict[str, Any] = {}
@@ -903,7 +903,7 @@ def update_status(data_root: str | Path, summary: dict[str, Any]) -> None:
     netz = {
         **previous.get("netztransparenz", {}),
         "lastRunAt": now,
-        "lastSuccessfulRunAt": now if status_value in {"success", "partial", "not_yet_published"} else previous.get("netztransparenz", {}).get("lastSuccessfulRunAt"),
+        "lastSuccessfulRunAt": now if status_value in {"success", "not_yet_published"} else previous.get("netztransparenz", {}).get("lastSuccessfulRunAt"),
         "lastFailedRunAt": now if status_value not in {"success", "partial", "not_yet_published"} else previous.get("netztransparenz", {}).get("lastFailedRunAt"),
         "lastSuccessfulDataDate": latest_success,
         "lastAttemptedDataDate": summary.get("requestedTo") or previous.get("netztransparenz", {}).get("lastAttemptedDataDate"),
@@ -922,6 +922,10 @@ def update_status(data_root: str | Path, summary: dict[str, Any]) -> None:
         "lastSuccessfulNetztransparenzDataDate": latest_success,
         "netztransparenz": netz,
     }
+    if preserve_health:
+        # Publish actual archive availability, not a false current recovery.
+        updated = {**previous, "lastSuccessfulNetztransparenzDataDate": latest_success,
+                   "netztransparenz": {**previous.get("netztransparenz", {}), "lastSuccessfulDataDate": latest_success}}
     write_json(path, updated)
 
 
@@ -989,6 +993,8 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         candidate_dates += initial_missing["notYetPublishedDates"]
         candidate_dates.sort()
     candidate_set = set(candidate_dates)
+    historical = bool(args.start or args.end)
+    source_checked = False
 
     try:
         api_available = None
@@ -1013,6 +1019,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
                         continue
                     raise
 
+            source_checked = True
             latest_source_date = parse_iso_date(str(source.get("latestPublishedDate", segment_end.isoformat())))
             summary["sourceMethod"] = source_method
             summary["latestPublishedDate"] = max(str(summary.get("latestPublishedDate") or ""), latest_source_date.isoformat())
@@ -1095,7 +1102,9 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
             summary["status"] = "not_yet_published"
         else:
             summary["status"] = "success"
-        update_status(data_root, summary)
+        # A local cache-only pass is not evidence of a fresh source check.
+        update_status(data_root, summary, preserve_health=historical or (
+            not source_checked and summary["status"] in {"success", "not_yet_published"}))
         return summary
     except Exception as error:  # noqa: BLE001 - CLI records safe status before failing
         category = getattr(error, "category", "download_failed")
@@ -1116,7 +1125,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
             "message": str(error),
             "httpStatus": http_status,
         }
-        update_status(data_root, summary)
+        update_status(data_root, summary, preserve_health=historical)
         raise
 
 

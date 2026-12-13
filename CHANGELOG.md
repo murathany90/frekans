@@ -38,3 +38,5 @@ Existing capabilities documented at this baseline: browser-based daily frequency
 - Add guarded, calendar-based retention plans, persisted cutoff and Pages capacity forecasts without external storage.
 - Skip heartbeat-only Pages builds when the deployed commit can be verified.
 - Preserve daily source failure status during historical maintenance, require fresh recovery evidence before closing alerts, and restrict Pages publication to main.
+
+- Require fresh (48-hour) source health before retention, preserve live health during explicit historical ranges and cache-only checks, and report blocked retirement dates.

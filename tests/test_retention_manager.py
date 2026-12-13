@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, datetime, timezone, timedelta
 from pathlib import Path
 import json
 import subprocess
@@ -53,7 +53,9 @@ def test_dry_run_apply_rollback_and_no_resurrection(tmp_path, monkeypatch):
         for day in (date(2024, 1, 1), date(2024, 1, 11), date(2027, 1, 10)):
             write_day_outputs(package(source, day, {0: 50.0}), root)
     build_manifest(root)
-    (root / "status.json").write_text(json.dumps({"status": "success", "netztransparenz": {"status": "success"}}))
+    now = datetime.now(timezone.utc).isoformat()
+    (root / "status.json").write_text(json.dumps({"status": "success", "lastSuccessfulTeiasCheckUtc": now,
+        "netztransparenz": {"status": "success", "lastSuccessfulRunAt": now}}))
     monkeypatch.setattr(rm, "qualifies", lambda *args: True)
     plan = rm.make_plan(root, date(2027, 1, 11))
     assert plan["fileCount"] == 8 and plan["reclaimBytes"] > 0
@@ -166,3 +168,45 @@ def test_pages_gate_observes_status_only_failures_in_temporary_git_repo(tmp_path
     commit_status({**state, "status": "failed", "lastError": {"step": "fetch"}})
     assert needs_publish(published)
     assert needs_publish("missing")
+
+
+def test_retention_health_requires_recent_checks(tmp_path):
+    now = datetime(2027, 1, 11, 12, tzinfo=timezone.utc)
+    status = {"status": "success", "lastSuccessfulTeiasCheckUtc": now.isoformat(),
+              "netztransparenz": {"status": "not_yet_published", "lastSuccessfulRunAt": now.isoformat()}}
+    path = tmp_path / "status.json"
+    path.write_text(json.dumps(status))
+    assert rm.source_status_ok(tmp_path, now)
+    status["netztransparenz"]["lastSuccessfulRunAt"] = (now - timedelta(hours=49)).isoformat()
+    path.write_text(json.dumps(status))
+    assert not rm.source_status_ok(tmp_path, now)
+    assert "48 hours" in rm.source_health_blockers(tmp_path, now)[0]
+    status["netztransparenz"]["lastSuccessfulRunAt"] = (now + timedelta(minutes=1)).isoformat()
+    path.write_text(json.dumps(status))
+    assert not rm.source_status_ok(tmp_path, now)
+    del status["lastSuccessfulTeiasCheckUtc"]
+    path.write_text(json.dumps(status))
+    assert len(rm.source_health_blockers(tmp_path, now)) == 2
+
+
+def test_netz_historical_status_keeps_live_health(tmp_path):
+    status = {"status": "failed", "netztransparenz": {"status": "failed",
+        "lastError": {"message": "live outage"}, "lastSuccessfulRunAt": "2026-12-10T00:00:00Z"}}
+    path = tmp_path / "status.json"
+    path.write_text(json.dumps(status))
+    fetch_netztransparenz.update_status(tmp_path, {
+        "status": "success", "processed": [{"date": "2026-11-01", "status": "complete"}]},
+        preserve_health=True)
+    updated = json.loads(path.read_text())
+    assert updated["netztransparenz"]["lastSuccessfulDataDate"] == "2026-11-01"
+    for key, value in status["netztransparenz"].items():
+        assert updated["netztransparenz"][key] == value
+    assert updated["status"] == "failed"
+
+
+def test_historical_status_without_prior_health_does_not_attest_recovery(tmp_path):
+    fetch_teias.write_status(tmp_path, {"processed": [{"date": "2026-11-01", "status": "complete"}]},
+                             preserve_health=True)
+    fetch_netztransparenz.update_status(tmp_path, {"processed": [{"date": "2026-11-01", "status": "complete"}]},
+                                       preserve_health=True)
+    assert not rm.source_status_ok(tmp_path)
