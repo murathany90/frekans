@@ -1,12 +1,28 @@
 import { strict as assert } from "node:assert";
 import { calculateElectricalTimeDeviation, formatSignedSeconds, daySeconds, periodDates,
-  maskOrdinalArtifact, summarizeDeviationDays } from "../assets/frequency-regions.mjs";
+  maskOrdinalArtifact, missingRuns, summarizeDeviationDays } from "../assets/frequency-regions.mjs";
 
 assert.equal(daySeconds("2027-03-28", "netztransparenz"), 82800);
 assert.equal(daySeconds("2027-10-31", "netztransparenz"), 90000);
 assert.equal(daySeconds("2027-03-28", "teias"), 86400);
 assert.equal(periodDates("2028-02-29", "latest-month").length, 29);
 assert.equal(calculateElectricalTimeDeviation(new Float32Array(61).fill(NaN)).hasLargeGap, true);
+const nearFull = new Float32Array(86400).fill(50.01);
+nearFull.fill(NaN, 25000, 25061);
+const single = calculateElectricalTimeDeviation(nearFull);
+assert.ok(single.coverageRatio > 0.98);
+assert.equal(single.confidence, "medium");
+assert.deepEqual(missingRuns(nearFull), { leading: 0, trailing: 0, longest: 61 });
+const acrossMidnight = summarizeDeviationDays([
+  { expectedSamples: 86400, validSamples: 86360, averageHz: 50, gaps: { leading: 0, trailing: 40, longest: 40 } },
+  { expectedSamples: 86400, validSamples: 86360, averageHz: 50, gaps: { leading: 40, trailing: 0, longest: 40 } }
+]);
+assert.equal(acrossMidnight.longestGapSeconds, 80);
+assert.equal(acrossMidnight.confidence, "medium");
+const filled = summarizeDeviationDays([{ expectedSamples: 86400, validSamples: 86400, averageHz: 50.01, forwardFilledSeconds: 3 }]);
+assert.equal(filled.imputedSeconds, 3);
+assert.equal(filled.validSamples, 86397);
+assert.equal(filled.confidence, "medium");
 const sparse = summarizeDeviationDays([
   { date: "2027-01-01", expectedSamples: 86400 },
   { date: "2027-01-02", expectedSamples: 86400, validSamples: 43200, averageHz: 50.01 }

@@ -4,6 +4,9 @@ This log begins with a documented baseline; it does not imply earlier version ta
 
 ## Unreleased — analysis and data integrity
 
+- Hardened TEİAŞ CSV schema recognition and kept existing days when a new source revision contains fewer measurements.
+- Isolated Netztransparenz validation by day. Routine runs consult the official inventory before downloading ZIPs, with periodic and manual revision checks.
+- Validated live-series parameters and bounded GridRadar delta queries. Electrical time deviation now lowers confidence for long gaps and separates imputed seconds from measured coverage.
 - Added four independent damping estimators, support checks for paired statistics and a consistent phase convention. Multi-day Welch PSD and spectrogram calculations preserve calendar gaps.
 - Repaired 361 TEİAŞ days from hash-matched originals. Replaced 1,083 erroneous samples and restored 2,167 missing measurements, including a verified 48.959 Hz excursion.
 - Preserved the 23-hour and 25-hour Berlin days during UTC alignment, counted missing days in monthly coverage, and made archive indexes and status work across year boundaries.

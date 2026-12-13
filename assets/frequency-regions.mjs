@@ -27,9 +27,11 @@ function normalizeSample(sample, fallbackDurationSeconds) {
   };
 }
 
-function confidenceForCoverage(coverageRatio, validDurationSeconds) {
+const LARGE_GAP_SECONDS = 60;
+
+function confidenceForCoverage(coverageRatio, validDurationSeconds, hasLargeGap, includesImputation = false) {
   if (!validDurationSeconds) return "none";
-  if (coverageRatio >= 0.98) return "high";
+  if (coverageRatio >= 0.98 && !hasLargeGap && !includesImputation) return "high";
   if (coverageRatio >= 0.8) return "medium";
   return "low";
 }
@@ -43,7 +45,7 @@ export function calculateElectricalTimeDeviation(samples, options = {}) {
     0,
     finiteNumber(options.sampleIntervalSeconds) ?? DEFAULT_SAMPLE_INTERVAL_SECONDS
   );
-  const gapThresholdSeconds = Math.max(0, finiteNumber(options.gapThresholdSeconds) ?? 60);
+  const gapThresholdSeconds = Math.max(0, finiteNumber(options.gapThresholdSeconds) ?? LARGE_GAP_SECONDS);
 
   let seconds = 0;
   let validSamples = 0;
@@ -78,7 +80,7 @@ export function calculateElectricalTimeDeviation(samples, options = {}) {
     totalDurationSeconds,
     coverageRatio,
     hasLargeGap,
-    confidence: confidenceForCoverage(coverageRatio, validDurationSeconds)
+    confidence: confidenceForCoverage(coverageRatio, validDurationSeconds, hasLargeGap)
   };
 }
 
@@ -106,27 +108,55 @@ export function periodDates(latestDate, period) {
     (_, i) => latestDate.slice(0, 8) + String(i + 1).padStart(2, "0"));
 }
 
-// Sum daily deviations using the actual number of valid one-second samples.
-// A missing file contributes its entire civil day to the denominator.
+export function missingRuns(series) {
+  let leading = 0, trailing = 0, longest = 0;
+  let seenValid = false;
+  for (const value of series) {
+    if (Number.isFinite(value)) {
+      seenValid = true;
+      trailing = 0;
+    } else {
+      if (!seenValid) leading++;
+      trailing++;
+      longest = Math.max(longest, trailing);
+    }
+  }
+  return { leading, trailing, longest };
+}
+
+// Daily metadata describes every archived value. Older sources may include hold
+// values without recording their positions. Keep those sums visible as estimates
+// and count only observed seconds toward measurement coverage.
 export function summarizeDeviationDays(days, nominalHz = 50) {
-  let valid = 0, total = 0, deviation = 0, gap = false;
-  const rows = days.map(({ date, expectedSamples, validSamples = 0, averageHz, legacyOrdinalStart }) => {
+  let valid = 0, total = 0, deviation = 0, imputedSeconds = 0;
+  let longestGapSeconds = 0, openGap = 0, sumHasData = false;
+  const rows = days.map(({ date, expectedSamples, validSamples = 0, averageHz, legacyOrdinalStart, forwardFilledSeconds, gaps }) => {
     const masked = Number.isInteger(legacyOrdinalStart) ? 3 : 0;
     const n = Number.isInteger(validSamples) && validSamples <= expectedSamples && Number.isFinite(averageHz)
       ? Math.max(0, validSamples - masked) : 0;
+    const filled = Math.min(n, Math.max(0, Math.trunc(finiteNumber(forwardFilledSeconds) ?? 0)));
     // The three known ordinal artifacts sum to 150 Hz. Never replace them with 50 Hz.
     const seconds = n ? ((averageHz - nominalHz) * validSamples - masked * (50 - nominalHz)) / nominalHz : null;
     total += expectedSamples;
-    valid += n;
+    valid += n - filled;
+    imputedSeconds += filled;
+    sumHasData ||= n > 0;
     deviation += seconds ?? 0;
-    if (!n) gap = true;
-    return { date, expectedSamples, validSamples: n, seconds, masked };
+    if (!n) {
+      openGap += expectedSamples;
+      longestGapSeconds = Math.max(longestGapSeconds, openGap);
+    } else {
+      longestGapSeconds = Math.max(longestGapSeconds, gaps?.longest || 0, openGap + (gaps?.leading || 0));
+      openGap = gaps?.trailing || 0;
+    }
+    return { date, expectedSamples, validSamples: n - filled, seconds, masked, imputedSeconds: filled };
   });
   const coverageRatio = total ? valid / total : 0;
+  const hasLargeGap = longestGapSeconds > LARGE_GAP_SECONDS;
   return {
-    rows, seconds: valid ? deviation : null, validSamples: valid, skippedSamples: total - valid,
-    validDurationSeconds: valid, totalDurationSeconds: total, coverageRatio, hasLargeGap: gap,
-    confidence: confidenceForCoverage(coverageRatio, valid)
+    rows, seconds: sumHasData ? deviation : null, validSamples: valid, skippedSamples: total - valid,
+    validDurationSeconds: valid, totalDurationSeconds: total, coverageRatio, hasLargeGap, longestGapSeconds, imputedSeconds,
+    confidence: confidenceForCoverage(coverageRatio, valid, hasLargeGap, imputedSeconds > 0)
   };
 }
 
@@ -151,6 +181,7 @@ export function formatSignedSeconds(value, digits = 3) {
 if (typeof window !== "undefined") {
   window.GridFreqRegions = {
     periodDates, daySeconds, berlinMidnightOffset, summarizeDeviationDays, maskOrdinalArtifact,
+    missingRuns,
     calculateElectricalTimeDeviation,
     formatSignedSeconds
   };

@@ -11,6 +11,32 @@ page.on("console", message => { if (message.type() === "error") errors.push(mess
 
 try {
   await page.goto(base + "#/regions?country=TR", {waitUntil:"networkidle"});
+  const manual = await page.evaluate(async () => {
+    const data = [
+      "Tarih;Saat;Sayaç;Sistem Frekansı\n08.12.2026;00:00:49;50;48,959",
+      "00:00:49\t50,000\t48,959",
+      "unknown;00:00:49;50;48,959;08.12.2026"
+    ];
+    const url = URL.createObjectURL(new Blob([document.getElementById("parserWorkerSource").textContent],
+      { type: "text/javascript" }));
+    try {
+      return await Promise.all(data.map(text => new Promise((resolve, reject) => {
+        const worker = new Worker(url);
+        worker.onerror = event => { worker.terminate(); reject(new Error(event.message)); };
+        worker.onmessage = ({ data: result }) => {
+          if (result.type === "progress") return;
+          worker.terminate();
+          if (result.type === "error") return reject(new Error(result.message));
+          resolve(result.days.map(day => [day.date, Math.round(new Float32Array(day.buffer)[49] * 1000)]));
+        };
+        worker.postMessage({ cmd: "parse", source: "tr", files: [new File([text], "20261208.csv")] });
+      })));
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  });
+  assert.deepEqual(manual, [[["2026-12-08", 48959]], [["2026-12-08", 48959]], []]);
+
   const alignment = await page.evaluate(() => {
     const probes = [];
     for (const [date, size, start] of [["2027-03-28", 82800, 7200], ["2027-10-31", 90000, 3600]]) {

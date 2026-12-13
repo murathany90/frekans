@@ -2644,7 +2644,7 @@
           <div class="section-title" style="margin-bottom:0">
             <div>
               <h3 data-i18n="regionsTimeDeviationTitle">Elektriksel zaman sapması</h3>
-              <p data-i18n="regionsTimeDeviationDesc">Sapma, ∫(f − 50 Hz) / 50 Hz dt yaklaşımıyla hesaplanır; eksik örnekler gerçek veri gibi doldurulmaz.</p>
+              <p data-i18n="regionsTimeDeviationDesc">Sapma, ∫(f − 50 Hz) / 50 Hz dt yaklaşımıyla hesaplanır. Arşivdeki doldurulmuş saniyeler tahminde belirtilir ve ölçüm kapsamına katılmaz.</p>
             </div>
             <div class="regions-periods" role="group" aria-label="Zaman sapması dönemi" data-i18n-aria="deviationPeriod">
               <button class="btn btn-secondary active" type="button" data-region-period="latest-day" data-i18n="regionsPeriodLatest">Son gün</button>
@@ -3533,12 +3533,26 @@
       let carry = '';
       let processedBytes = 0;
       let rows = 0;
+      let delimiter = ';';
+      let teiasSchema = null;
+      const filenameDate = source === 'tr' ? file.name.match(/^(\d{4})(\d{2})(\d{2})\./) : null;
+      const fallbackDate = filenameDate ? filenameDate.slice(1).join('-') : '';
 
       const handleLine = (line) => {
         if (!line || !line.trim()) return;
         rows += 1;
-        const cols = splitSemicolon(line);
-        const parsed = parseKnownRow(cols, source);
+        if (rows === 1) delimiter = line.includes('\t') ? '\t' : line.includes(';') ? ';' : ',';
+        const cols = splitSemicolon(line, delimiter);
+        if (rows === 1 && source === 'tr' && cols.some(cell => /frekans|frequency/i.test(cell))) {
+          const byName = pattern => cols.flatMap((cell, index) => pattern.test(cell) ? [index] : []);
+          const clock = byName(/saat|zaman|time/i);
+          const frequency = byName(/frekans|frequency/i);
+          const date = byName(/tarih|date/i);
+          if (clock.length !== 1 || frequency.length !== 1 || date.length > 1) throw new Error('Unsupported TEİAŞ CSV header');
+          teiasSchema = { clock: clock[0], frequency: frequency[0], date: date[0] };
+          return;
+        }
+        const parsed = parseKnownRow(cols, source, teiasSchema, fallbackDate);
         if (!parsed) return;
 
         const { date, second, frequency } = parsed;
@@ -3605,7 +3619,7 @@
       return days.get(date);
     }
 
-    function splitSemicolon(line) {
+    function splitSemicolon(line, delimiter = ';') {
       // Kaynak dosyalarda tırnaklı alan beklenmemektedir; yine de basit tırnak desteği korunur.
       const out = [];
       let cell = '';
@@ -3615,7 +3629,7 @@
         if (ch === '"') {
           if (quoted && line[i + 1] === '"') { cell += '"'; i += 1; }
           else quoted = !quoted;
-        } else if (ch === ';' && !quoted) {
+        } else if (ch === delimiter && !quoted) {
           out.push(cell);
           cell = '';
         } else {
@@ -3626,7 +3640,7 @@
       return out;
     }
 
-    function parseKnownRow(cols, source) {
+    function parseKnownRow(cols, source, schema, fallbackDate = '') {
       if (source === 'de') {
         // Netztransparenz: DATE;TIME;FREQUENCY_[HZ]
         if (!cols[0] || /date/i.test(cols[0])) return null;
@@ -3636,37 +3650,29 @@
         return { date, second, frequency };
       }
 
-      // TEİAŞ örnek formatı: ;;;;HH:MM:SS;second;frequency;DD.MM.YYYY;
-      if (cols.length >= 8 && /^\d{1,2}:\d{2}:\d{2}/.test((cols[4] || '').trim())) {
+      if (schema) {
+        const timestamp = (cols[schema.clock] || '').trim();
+        const [day, clock] = timestamp.includes(' ') ? timestamp.split(/\s+/, 2) : ['', timestamp];
         return {
-          date: normalizeDate(cols[7]),
-          second: timeToSecond(cols[4]),
-          frequency: parseFrequency(cols[6])
+          date: normalizeDate(cols[schema.date]) || normalizeDate(day) || fallbackDate,
+          second: timeToSecond(clock),
+          frequency: parseFrequency(cols[schema.frequency])
         };
       }
-
-      // Başlıklı alternatif TEİAŞ CSV'leri için alan adlarını kaba biçimde algıla.
-      if (cols.some(c => /frekans|frequency/i.test(c))) return null;
-      const timeIndex = cols.findIndex(c => /^\d{1,2}:\d{2}:\d{2}/.test((c || '').trim()));
-      const dateIndex = cols.findIndex(c => /^(\d{2}[.\/-]\d{2}[.\/-]\d{4}|\d{4}-\d{2}-\d{2})$/.test((c || '').trim()));
-      if (timeIndex < 0 || dateIndex < 0) return null;
-
-      // In the older time/ordinal/Hz schema the ordinal itself can be 46–54.
-      if (dateIndex === timeIndex + 3 && /^\d+$/.test((cols[timeIndex + 1] || '').trim())) {
-        return { date: normalizeDate(cols[dateIndex]), second: timeToSecond(cols[timeIndex]), frequency: parseFrequency(cols[timeIndex + 2]) };
+      if (cols.length >= 8 && timeToSecond(cols[4]) >= 0) {
+        return { date: normalizeDate(cols[7]), second: timeToSecond(cols[4]), frequency: parseFrequency(cols[6]) };
       }
-      let freqIndex = -1;
-      for (let i = 0; i < cols.length; i++) {
-        if (i === timeIndex || i === dateIndex) continue;
-        const n = parseFrequency(cols[i]);
-        if (n > 45 && n < 55) { freqIndex = i; break; }
+      const second = timeToSecond(cols[0]);
+      if (second < 0) return null;
+      if (cols.length === 3 && normalizeDate(cols[2])) {
+        return { date: normalizeDate(cols[2]), second, frequency: parseFrequency(cols[1]) };
       }
-      if (freqIndex < 0) return null;
-      return {
-        date: normalizeDate(cols[dateIndex]),
-        second: timeToSecond(cols[timeIndex]),
-        frequency: parseFrequency(cols[freqIndex])
-      };
+      const counter = parseFrequency(cols[1]);
+      if ((cols.length === 3 || cols.length === 4) && Number.isInteger(counter) && counter >= 0 && counter <= 86400) {
+        const date = cols.length === 4 ? normalizeDate(cols[3]) : fallbackDate;
+        if (date) return { date, second, frequency: parseFrequency(cols[2]) };
+      }
+      return null;
     }
 
     function parseFrequency(raw) {
@@ -6348,7 +6354,7 @@
     }
 
     async function loadRegionsSeriesForPeriod(sourceId, latestDate, period, nominalHz) {
-      const { periodDates, daySeconds, summarizeDeviationDays } = window.GridFreqRegions;
+      const { periodDates, daySeconds, summarizeDeviationDays, missingRuns, maskOrdinalArtifact } = window.GridFreqRegions;
       const dates = periodDates(latestDate, period);
       await ensureManifestYearLoaded(dateToYear(latestDate));
       const source = state.auto.manifest?.sources?.[sourceId];
@@ -6357,11 +6363,25 @@
         const expectedSamples = daySeconds(date, sourceId);
         if (!available.has(date)) return { date, expectedSamples };
         const day = source.days?.[date];
-        // Older shards do not have a daily mean. Fetch only metadata in that case.
-        const info = Number.isFinite(day?.averageHz) ? day : await fetchJson(day?.files?.meta || source.files[date].meta);
+        const files = day?.files || source.files[date];
+        // Older shards may lack the mean or forward-fill counts.
+        const completeMetadata = Number.isFinite(day?.averageHz)
+          && (sourceId !== 'netztransparenz' || Number.isInteger(day.forwardFilledSeconds));
+        const info = completeMetadata ? day : { ...day, ...await fetchJson(files.meta) };
         if (info.expectedSamples !== expectedSamples || info.validSamples > expectedSamples ||
             (info.validSamples && !Number.isFinite(info.averageHz))) throw new Error(date);
-        return { ...info, date, expectedSamples };
+        let legacyOrdinalStart = info.legacyOrdinalStart;
+        let gaps;
+        // A daily count alone cannot distinguish scattered holes from a long outage.
+        // Complete days still use just their manifest values.
+        if (info.validSamples > 0 && (info.validSamples < expectedSamples || Number.isInteger(legacyOrdinalStart))) {
+          const response = await fetch(autoDataUrl(files.frequency), { cache: 'no-store' });
+          if (!response.ok) throw new Error(`${files.frequency} HTTP ${response.status}`);
+          const series = decodeFrequencyBinary(await response.arrayBuffer(), info);
+          if (sourceId === 'teias') legacyOrdinalStart = maskOrdinalArtifact(series) ?? legacyOrdinalStart;
+          gaps = missingRuns(series);
+        }
+        return { ...info, date, expectedSamples, legacyOrdinalStart, gaps };
       });
       return { dates, result: summarizeDeviationDays(days, nominalHz), sourceId };
     }
@@ -6429,6 +6449,8 @@
         coverage,
         source: getSourceLabel(payload.sourceId, 'standard')
       });
+      if (result?.hasLargeGap) status.textContent += ' · ' + t('regionsDeviationLongGap', { seconds: numberText(result.longestGapSeconds) });
+      if (result?.imputedSeconds) status.textContent += ' · ' + t('regionsDeviationImputed', { seconds: numberText(result.imputedSeconds) });
     }
 
     function openSelectedRegionDaily() {
@@ -20065,7 +20087,7 @@
       regionsTechTitle: 'Teknik özet',
       regionsTechDesc: 'Nominal frekans, izleme bandı, elektriksel zaman sapması ve kaynak durumu seçili bölgeye göre güncellenir.',
       regionsTimeDeviationTitle: 'Elektriksel zaman sapması',
-      regionsTimeDeviationDesc: 'Sapma, ∫(f − 50 Hz) / 50 Hz dt yaklaşımıyla hesaplanır; eksik örnekler gerçek veri gibi doldurulmaz.',
+      regionsTimeDeviationDesc: 'Sapma, ∫(f − 50 Hz) / 50 Hz dt yaklaşımıyla hesaplanır. Arşivdeki doldurulmuş saniyeler tahminde belirtilir ve ölçüm kapsamına katılmaz.',
       regionsPeriodLatest: 'Son gün',
       regionsPeriodMonth: 'Ay başından beri',
       regionsDailySummary: 'Günlük kapsama ve sapma',
@@ -20097,6 +20119,8 @@
       regionsTimeDeviationNoData: 'Bu bölge için hesaplanabilir frekans verisi yok.',
       regionsCustomPeriodHint: 'Özel dönem hesabı için Analiz sekmesindeki tarih aralığı araçlarını kullanın.',
       regionsTimeDeviationError: 'Zaman sapması hesaplanamadı: {error}',
+      regionsDeviationLongGap: 'en uzun veri boşluğu {seconds} s',
+      regionsDeviationImputed: 'tahminde son değerle doldurulmuş {seconds} s',
       regionsTimeDeviationResult: '{source} · {range} · elektriksel zaman sapması {value} · kapsama {coverage}'
     });
 
@@ -20116,7 +20140,7 @@
       regionsTechTitle: 'Technical summary',
       regionsTechDesc: 'Nominal frequency, monitoring band, electrical time deviation, and source status update with the selected region.',
       regionsTimeDeviationTitle: 'Electrical time deviation',
-      regionsTimeDeviationDesc: 'Deviation is calculated with the ∫(f − 50 Hz) / 50 Hz dt approximation; missing samples are not invented as real data.',
+      regionsTimeDeviationDesc: 'Deviation is calculated with the ∫(f − 50 Hz) / 50 Hz dt approximation. Archived imputed seconds are flagged in the estimate and excluded from measured coverage.',
       regionsPeriodLatest: 'Latest day',
       regionsPeriodMonth: 'Month to date',
       regionsDailySummary: 'Daily coverage and deviation',
@@ -20148,6 +20172,8 @@
       regionsTimeDeviationNoData: 'No frequency data is available for this region.',
       regionsCustomPeriodHint: 'Use the Analysis tab date-range tools for custom-period calculations.',
       regionsTimeDeviationError: 'Time deviation could not be calculated: {error}',
+      regionsDeviationLongGap: 'longest data gap {seconds} s',
+      regionsDeviationImputed: 'estimate includes {seconds} s carried forward',
       regionsTimeDeviationResult: '{source} · {range} · electrical time deviation {value} · coverage {coverage}'
     });
 
