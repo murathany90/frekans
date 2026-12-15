@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "source": "teias",
   "year": 2026,
-  "updatedAtUtc": "2026-12-13T22:59:06Z",
+  "updatedAtUtc": "2026-12-15T03:39:12Z",
   "availableDates": [
     "2026-01-01",
     "2026-01-02",
@@ -342,7 +342,10 @@
     "2026-12-05",
     "2026-12-06",
     "2026-12-07",
-    "2026-12-08"
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11"
   ],
   "excludedDates": [
     "2026-05-08",
@@ -5772,6 +5775,54 @@
         "minute": "teias/2026/12/20261208.minute.json",
         "hourly": "teias/2026/12/20261208.hourly.json",
         "meta": "teias/2026/12/20261208.meta.json"
+      }
+    },
+    "2026-12-09": {
+      "date": "2026-12-09",
+      "timezone": "Europe/Istanbul",
+      "status": "complete",
+      "qualityScore": 100,
+      "sha256": "c2e01c520ae2aa17b1d469f652753bf2ba110cc317a89791c8104090ee834ba4",
+      "expectedSamples": 86400,
+      "validSamples": 86400,
+      "averageHz": 50.00697658564815,
+      "files": {
+        "frequency": "teias/2026/12/20261209.frequency.i16",
+        "minute": "teias/2026/12/20261209.minute.json",
+        "hourly": "teias/2026/12/20261209.hourly.json",
+        "meta": "teias/2026/12/20261209.meta.json"
+      }
+    },
+    "2026-12-10": {
+      "date": "2026-12-10",
+      "timezone": "Europe/Istanbul",
+      "status": "complete",
+      "qualityScore": 100,
+      "sha256": "45ff030a19fa8215bcdee11d755c747a2c2d112654519e3aec2d5ea882c83551",
+      "expectedSamples": 86400,
+      "validSamples": 86400,
+      "averageHz": 50.00634762731481,
+      "files": {
+        "frequency": "teias/2026/12/20261210.frequency.i16",
+        "minute": "teias/2026/12/20261210.minute.json",
+        "hourly": "teias/2026/12/20261210.hourly.json",
+        "meta": "teias/2026/12/20261210.meta.json"
+      }
+    },
+    "2026-12-11": {
+      "date": "2026-12-11",
+      "timezone": "Europe/Istanbul",
+      "status": "complete",
+      "qualityScore": 100,
+      "sha256": "430cd304d9f16405175054525c2cd59514506c2cf93e26b20eb4335c5619932c",
+      "expectedSamples": 86400,
+      "validSamples": 86400,
+      "averageHz": 49.99841733796297,
+      "files": {
+        "frequency": "teias/2026/12/20261211.frequency.i16",
+        "minute": "teias/2026/12/20261211.minute.json",
+        "hourly": "teias/2026/12/20261211.hourly.json",
+        "meta": "teias/2026/12/20261211.meta.json"
       }
     }
   },
