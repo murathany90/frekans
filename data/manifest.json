@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAtUtc": "2026-12-16T17:58:56Z",
+  "updatedAtUtc": "2026-12-16T18:10:18Z",
   "storage": {
     "type": "github-pages",
     "baseUrl": "./data"
@@ -10,7 +10,7 @@
       "label": "Netztransparenz",
       "timezone": "Europe/Berlin",
       "firstDate": "2024-01-01",
-      "latestDate": "2026-12-14",
+      "latestDate": "2026-12-15",
       "availableDates": [
         "2024-01-01",
         "2024-01-02",
@@ -1090,7 +1090,8 @@
         "2026-12-11",
         "2026-12-12",
         "2026-12-13",
-        "2026-12-14"
+        "2026-12-14",
+        "2026-12-15"
       ],
       "excludedDates": [],
       "days": {
@@ -20365,6 +20366,24 @@
           },
           "sourceMethod": "official_zip",
           "forwardFilledSeconds": 0
+        },
+        "2026-12-15": {
+          "date": "2026-12-15",
+          "timezone": "Europe/Berlin",
+          "status": "complete",
+          "qualityScore": 100,
+          "sha256": "02a82839de65cb213cf98af57132f25cf4b2dba14fc30e7d16df051a7f6523c2",
+          "expectedSamples": 86400,
+          "validSamples": 86400,
+          "averageHz": 50.00870047453704,
+          "files": {
+            "frequency": "netztransparenz/2026/12/20261215.frequency.i16",
+            "minute": "netztransparenz/2026/12/20261215.minute.json",
+            "hourly": "netztransparenz/2026/12/20261215.hourly.json",
+            "meta": "netztransparenz/2026/12/20261215.meta.json"
+          },
+          "sourceMethod": "official_zip",
+          "forwardFilledSeconds": 0
         }
       },
       "status": "automatic_update",
@@ -26842,6 +26861,12 @@
           "minute": "netztransparenz/2026/12/20261214.minute.json",
           "hourly": "netztransparenz/2026/12/20261214.hourly.json",
           "meta": "netztransparenz/2026/12/20261214.meta.json"
+        },
+        "2026-12-15": {
+          "frequency": "netztransparenz/2026/12/20261215.frequency.i16",
+          "minute": "netztransparenz/2026/12/20261215.minute.json",
+          "hourly": "netztransparenz/2026/12/20261215.hourly.json",
+          "meta": "netztransparenz/2026/12/20261215.meta.json"
         }
       }
     },

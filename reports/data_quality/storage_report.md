@@ -1,7 +1,7 @@
 # Storage Report
 
-- Data bytes: 812251310
-- Data MiB: 774.62
+- Data bytes: 812628327
+- Data MiB: 774.98
 - Issue count: 0
 - Warning count: 3
 
