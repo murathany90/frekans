@@ -1,13 +1,13 @@
 {
-  "updatedAtUtc": "2026-12-15T03:54:19Z",
+  "updatedAtUtc": "2026-12-16T02:57:00Z",
   "lastWorkflowResult": "success",
-  "lastSuccessfulTeiasCheckUtc": "2026-12-15T03:38:16Z",
-  "lastSuccessfulTeiasDataDate": "2026-12-11",
+  "lastSuccessfulTeiasCheckUtc": "2026-12-16T02:57:00Z",
+  "lastSuccessfulTeiasDataDate": "2026-12-12",
   "lastTeiasLookback": [
-    "2026-12-12",
     "2026-12-13",
     "2026-12-14",
-    "2026-12-15"
+    "2026-12-15",
+    "2026-12-16"
   ],
   "missingDayCount": 4,
   "qualityWarnings": [],
@@ -16,17 +16,17 @@
   "lastSuccessfulNetztransparenzDataDate": "2026-12-13",
   "teiasDataDelayDays": 4,
   "revisionDates": [],
-  "lastRunAt": "2026-12-15T03:38:16Z",
-  "lastSuccessfulRunAt": "2026-12-15T03:38:16Z",
+  "lastRunAt": "2026-12-16T02:57:00Z",
+  "lastSuccessfulRunAt": "2026-12-16T02:57:00Z",
   "lastFailedRunAt": "2026-08-26T08:00:54Z",
-  "lastSuccessfulDataDate": "2026-12-11",
-  "lastAttemptedDataDate": "2026-12-15",
+  "lastSuccessfulDataDate": "2026-12-12",
+  "lastAttemptedDataDate": "2026-12-16",
   "status": "success",
   "missingDates": [
-    "2026-12-12",
     "2026-12-13",
     "2026-12-14",
-    "2026-12-15"
+    "2026-12-15",
+    "2026-12-16"
   ],
   "lastError": null,
   "netztransparenz": {
