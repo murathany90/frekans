@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "source": "teias",
   "year": 2026,
-  "updatedAtUtc": "2026-12-16T03:01:53Z",
+  "updatedAtUtc": "2026-12-16T17:58:56Z",
   "availableDates": [
     "2026-01-01",
     "2026-01-02",
@@ -346,7 +346,8 @@
     "2026-12-09",
     "2026-12-10",
     "2026-12-11",
-    "2026-12-12"
+    "2026-12-12",
+    "2026-12-13"
   ],
   "excludedDates": [
     "2026-05-08",
@@ -5840,6 +5841,22 @@
         "minute": "teias/2026/12/20261212.minute.json",
         "hourly": "teias/2026/12/20261212.hourly.json",
         "meta": "teias/2026/12/20261212.meta.json"
+      }
+    },
+    "2026-12-13": {
+      "date": "2026-12-13",
+      "timezone": "Europe/Istanbul",
+      "status": "complete",
+      "qualityScore": 100,
+      "sha256": "5dba300c44c849262deab44dd7c4af16b4e6ed74735a0fed302193926374c4bd",
+      "expectedSamples": 86400,
+      "validSamples": 86400,
+      "averageHz": 49.99739625,
+      "files": {
+        "frequency": "teias/2026/12/20261213.frequency.i16",
+        "minute": "teias/2026/12/20261213.minute.json",
+        "hourly": "teias/2026/12/20261213.hourly.json",
+        "meta": "teias/2026/12/20261213.meta.json"
       }
     }
   },
