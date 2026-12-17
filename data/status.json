@@ -1,5 +1,5 @@
 {
-  "updatedAtUtc": "2026-12-17T14:30:39Z",
+  "updatedAtUtc": "2026-12-17T14:31:04Z",
   "lastWorkflowResult": "failed",
   "lastSuccessfulTeiasCheckUtc": "2026-12-16T17:58:05Z",
   "lastSuccessfulTeiasDataDate": "2026-12-13",
@@ -10,7 +10,7 @@
   "qualityWarnings": [],
   "lastErrorMessage": "Fetch last 14 TEIAS days failed. See workflow run.",
   "lastErrorAtUtc": "2026-12-17T14:30:39Z",
-  "lastSuccessfulNetztransparenzDataDate": "2026-12-15",
+  "lastSuccessfulNetztransparenzDataDate": "2026-12-16",
   "teiasDataDelayDays": 4,
   "revisionDates": [],
   "lastRunAt": "2026-12-17T14:30:39Z",
@@ -29,17 +29,17 @@
     "retryCount": 5
   },
   "netztransparenz": {
-    "lastRunAt": "2026-12-16T18:09:49Z",
-    "lastSuccessfulRunAt": "2026-12-16T18:09:49Z",
+    "lastRunAt": "2026-12-17T14:31:04Z",
+    "lastSuccessfulRunAt": "2026-12-17T14:31:04Z",
     "lastFailedRunAt": null,
-    "lastSuccessfulDataDate": "2026-12-15",
-    "lastAttemptedDataDate": "2026-12-16",
-    "latestPublishedDate": "2026-12-15",
+    "lastSuccessfulDataDate": "2026-12-16",
+    "lastAttemptedDataDate": "2026-12-17",
+    "latestPublishedDate": "2026-12-16",
     "status": "success",
     "sourceMethod": "official_zip",
     "missingDates": [],
     "notYetPublishedDates": [
-      "2026-12-16"
+      "2026-12-17"
     ],
     "invalidDates": [],
     "lastError": null,
