@@ -1,5 +1,5 @@
 {
-  "updatedAtUtc": "2026-12-21T17:00:41Z",
+  "updatedAtUtc": "2026-12-21T17:01:17Z",
   "lastWorkflowResult": "failed",
   "lastSuccessfulTeiasCheckUtc": "2026-12-16T17:58:05Z",
   "lastSuccessfulTeiasDataDate": "2026-12-13",
@@ -29,20 +29,25 @@
     "retryCount": 5
   },
   "netztransparenz": {
-    "lastRunAt": "2026-12-17T14:31:04Z",
+    "lastRunAt": "2026-12-21T17:01:17Z",
     "lastSuccessfulRunAt": "2026-12-17T14:31:04Z",
-    "lastFailedRunAt": null,
+    "lastFailedRunAt": "2026-12-21T17:01:17Z",
     "lastSuccessfulDataDate": "2026-12-16",
     "lastAttemptedDataDate": "2026-12-17",
     "latestPublishedDate": "2026-12-16",
-    "status": "success",
+    "status": "failed",
     "sourceMethod": "official_zip",
     "missingDates": [],
     "notYetPublishedDates": [
       "2026-12-17"
     ],
     "invalidDates": [],
-    "lastError": null,
+    "lastError": {
+      "step": "daily_update",
+      "category": "workflow_failed",
+      "message": "Automatic update failed; previously committed archive retained.",
+      "httpStatus": null
+    },
     "incompleteDates": []
   }
 }
