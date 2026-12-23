@@ -1,0 +1,218 @@
+[
+  {
+    "hour": 0,
+    "validSamples": 3600,
+    "averageHz": 50.00553722222222,
+    "minimumHz": 49.942,
+    "maximumHz": 50.05,
+    "standardDeviationHz": 0.020705910403005533,
+    "meanAbsoluteDeviationFrom50Mhz": 18.997222222222597
+  },
+  {
+    "hour": 1,
+    "validSamples": 3600,
+    "averageHz": 50.017627777777776,
+    "minimumHz": 49.944,
+    "maximumHz": 50.059,
+    "standardDeviationHz": 0.021228657401298996,
+    "meanAbsoluteDeviationFrom50Mhz": 24.76333333333355
+  },
+  {
+    "hour": 2,
+    "validSamples": 3600,
+    "averageHz": 50.00131361111111,
+    "minimumHz": 49.948,
+    "maximumHz": 50.05,
+    "standardDeviationHz": 0.017216779065909286,
+    "meanAbsoluteDeviationFrom50Mhz": 14.35472222222257
+  },
+  {
+    "hour": 3,
+    "validSamples": 3600,
+    "averageHz": 49.99807527777778,
+    "minimumHz": 49.955,
+    "maximumHz": 50.04,
+    "standardDeviationHz": 0.015862469680579153,
+    "meanAbsoluteDeviationFrom50Mhz": 12.978611111111395
+  },
+  {
+    "hour": 4,
+    "validSamples": 3600,
+    "averageHz": 49.99430111111111,
+    "minimumHz": 49.945,
+    "maximumHz": 50.032,
+    "standardDeviationHz": 0.014838478466806576,
+    "meanAbsoluteDeviationFrom50Mhz": 12.641111111111346
+  },
+  {
+    "hour": 5,
+    "validSamples": 3600,
+    "averageHz": 49.98825166666667,
+    "minimumHz": 49.942,
+    "maximumHz": 50.028,
+    "standardDeviationHz": 0.01370861438415048,
+    "meanAbsoluteDeviationFrom50Mhz": 14.698333333333661
+  },
+  {
+    "hour": 6,
+    "validSamples": 3600,
+    "averageHz": 49.98619388888889,
+    "minimumHz": 49.945,
+    "maximumHz": 50.031,
+    "standardDeviationHz": 0.014510826088318881,
+    "meanAbsoluteDeviationFrom50Mhz": 16.965000000000433
+  },
+  {
+    "hour": 7,
+    "validSamples": 3600,
+    "averageHz": 49.98827333333333,
+    "minimumHz": 49.937,
+    "maximumHz": 50.037,
+    "standardDeviationHz": 0.018202526076222494,
+    "meanAbsoluteDeviationFrom50Mhz": 18.626666666667
+  },
+  {
+    "hour": 8,
+    "validSamples": 3600,
+    "averageHz": 49.98848111111111,
+    "minimumHz": 49.918,
+    "maximumHz": 50.102,
+    "standardDeviationHz": 0.03129001755776806,
+    "meanAbsoluteDeviationFrom50Mhz": 26.985555555555713
+  },
+  {
+    "hour": 9,
+    "validSamples": 3600,
+    "averageHz": 49.978342222222224,
+    "minimumHz": 49.937,
+    "maximumHz": 50.038,
+    "standardDeviationHz": 0.01620766607214529,
+    "meanAbsoluteDeviationFrom50Mhz": 24.024444444444576
+  },
+  {
+    "hour": 10,
+    "validSamples": 3600,
+    "averageHz": 49.98683944444444,
+    "minimumHz": 49.932,
+    "maximumHz": 50.044,
+    "standardDeviationHz": 0.017147426101709235,
+    "meanAbsoluteDeviationFrom50Mhz": 18.11055555555576
+  },
+  {
+    "hour": 11,
+    "validSamples": 3600,
+    "averageHz": 50.003976111111115,
+    "minimumHz": 49.951,
+    "maximumHz": 50.054,
+    "standardDeviationHz": 0.022001388501357425,
+    "meanAbsoluteDeviationFrom50Mhz": 19.467222222222595
+  },
+  {
+    "hour": 12,
+    "validSamples": 3600,
+    "averageHz": 50.013269722222226,
+    "minimumHz": 49.951,
+    "maximumHz": 50.067,
+    "standardDeviationHz": 0.024740919207987662,
+    "meanAbsoluteDeviationFrom50Mhz": 23.324166666666855
+  },
+  {
+    "hour": 13,
+    "validSamples": 3600,
+    "averageHz": 49.998576944444444,
+    "minimumHz": 49.954,
+    "maximumHz": 50.047,
+    "standardDeviationHz": 0.016813277544092977,
+    "meanAbsoluteDeviationFrom50Mhz": 14.181388888889192
+  },
+  {
+    "hour": 14,
+    "validSamples": 3600,
+    "averageHz": 50.00212944444444,
+    "minimumHz": 49.964,
+    "maximumHz": 50.057,
+    "standardDeviationHz": 0.01568652711803047,
+    "meanAbsoluteDeviationFrom50Mhz": 12.637777777778156
+  },
+  {
+    "hour": 15,
+    "validSamples": 3600,
+    "averageHz": 49.99532055555556,
+    "minimumHz": 49.956,
+    "maximumHz": 50.05,
+    "standardDeviationHz": 0.01788295338901246,
+    "meanAbsoluteDeviationFrom50Mhz": 15.72055555555588
+  },
+  {
+    "hour": 16,
+    "validSamples": 3600,
+    "averageHz": 49.99899111111111,
+    "minimumHz": 49.956,
+    "maximumHz": 50.04,
+    "standardDeviationHz": 0.016588480905901128,
+    "meanAbsoluteDeviationFrom50Mhz": 13.887777777778194
+  },
+  {
+    "hour": 17,
+    "validSamples": 3600,
+    "averageHz": 49.99437305555555,
+    "minimumHz": 49.951,
+    "maximumHz": 50.049,
+    "standardDeviationHz": 0.019279292189555573,
+    "meanAbsoluteDeviationFrom50Mhz": 17.285833333333727
+  },
+  {
+    "hour": 18,
+    "validSamples": 3600,
+    "averageHz": 49.99373333333333,
+    "minimumHz": 49.953,
+    "maximumHz": 50.053,
+    "standardDeviationHz": 0.019309842050105084,
+    "meanAbsoluteDeviationFrom50Mhz": 17.5377777777781
+  },
+  {
+    "hour": 19,
+    "validSamples": 3600,
+    "averageHz": 49.99644,
+    "minimumHz": 49.961,
+    "maximumHz": 50.035,
+    "standardDeviationHz": 0.014162225186115183,
+    "meanAbsoluteDeviationFrom50Mhz": 12.064444444444783
+  },
+  {
+    "hour": 20,
+    "validSamples": 3600,
+    "averageHz": 49.993877222222224,
+    "minimumHz": 49.953,
+    "maximumHz": 50.034,
+    "standardDeviationHz": 0.015577153250676795,
+    "meanAbsoluteDeviationFrom50Mhz": 13.936111111111467
+  },
+  {
+    "hour": 21,
+    "validSamples": 3600,
+    "averageHz": 49.98967611111111,
+    "minimumHz": 49.95,
+    "maximumHz": 50.035,
+    "standardDeviationHz": 0.01662678850492964,
+    "meanAbsoluteDeviationFrom50Mhz": 16.441666666666976
+  },
+  {
+    "hour": 22,
+    "validSamples": 3600,
+    "averageHz": 49.99624111111111,
+    "minimumHz": 49.946,
+    "maximumHz": 50.034,
+    "standardDeviationHz": 0.019038460456224274,
+    "meanAbsoluteDeviationFrom50Mhz": 16.047777777777977
+  },
+  {
+    "hour": 23,
+    "validSamples": 3600,
+    "averageHz": 50.00033777777778,
+    "minimumHz": 49.944,
+    "maximumHz": 50.047,
+    "standardDeviationHz": 0.02474556785355842,
+    "meanAbsoluteDeviationFrom50Mhz": 21.540000000000187
+  }
+]

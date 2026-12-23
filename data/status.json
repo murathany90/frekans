@@ -1,33 +1,32 @@
 {
-  "updatedAtUtc": "2026-12-22T21:00:28Z",
-  "lastWorkflowResult": "failed",
-  "lastSuccessfulTeiasCheckUtc": "2026-12-16T17:58:05Z",
-  "lastSuccessfulTeiasDataDate": "2026-12-13",
+  "updatedAtUtc": "2026-12-23T14:53:42Z",
+  "lastWorkflowResult": "success",
+  "lastSuccessfulTeiasCheckUtc": "2026-12-23T14:53:42Z",
+  "lastSuccessfulTeiasDataDate": "2026-12-20",
   "lastTeiasLookback": [
-    "2026-12-22"
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23"
   ],
-  "missingDayCount": 1,
+  "missingDayCount": 3,
   "qualityWarnings": [],
-  "lastErrorMessage": "Fetch last 14 TEIAS days failed. See workflow run.",
-  "lastErrorAtUtc": "2026-12-22T20:59:53Z",
+  "lastErrorMessage": null,
+  "lastErrorAtUtc": null,
   "lastSuccessfulNetztransparenzDataDate": "2026-12-16",
-  "teiasDataDelayDays": 9,
+  "teiasDataDelayDays": 3,
   "revisionDates": [],
-  "lastRunAt": "2026-12-22T20:59:53Z",
-  "lastSuccessfulRunAt": "2026-12-16T17:58:05Z",
+  "lastRunAt": "2026-12-23T14:53:42Z",
+  "lastSuccessfulRunAt": "2026-12-23T14:53:42Z",
   "lastFailedRunAt": "2026-12-22T20:59:53Z",
-  "lastSuccessfulDataDate": "2026-12-13",
-  "lastAttemptedDataDate": "2026-12-22",
-  "status": "failed",
+  "lastSuccessfulDataDate": "2026-12-20",
+  "lastAttemptedDataDate": "2026-12-23",
+  "status": "success",
   "missingDates": [
-    "2026-12-22"
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23"
   ],
-  "lastError": {
-    "step": "Fetch last 14 TEIAS days",
-    "message": "Fetch last 14 TEIAS days failed. See workflow run.",
-    "httpStatus": null,
-    "retryCount": 5
-  },
+  "lastError": null,
   "netztransparenz": {
     "lastRunAt": "2026-12-22T21:00:28Z",
     "lastSuccessfulRunAt": "2026-12-17T14:31:04Z",
