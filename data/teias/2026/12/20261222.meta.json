@@ -1,0 +1,31 @@
+{
+  "source": "teias",
+  "sourceLabel": "TEİAŞ",
+  "localDate": "2026-12-22",
+  "timezone": "Europe/Istanbul",
+  "startUtc": "2026-12-21T21:00:00Z",
+  "sampleIntervalSeconds": 1,
+  "expectedSamples": 86400,
+  "validSamples": 86400,
+  "missingSamples": 0,
+  "duplicateSamples": 0,
+  "invalidRows": 0,
+  "invalidFrequencySamples": 0,
+  "encoding": {
+    "type": "int16-le",
+    "baseHz": 50.0,
+    "scale": 10000,
+    "missingValue": -32768
+  },
+  "minimumHz": 49.93,
+  "maximumHz": 50.058,
+  "averageHz": 49.99997202546296,
+  "sha256": "eff97aa665966793ef8bdcc57407b06780c192265ee5a2638b806bd88a6ab6cd",
+  "sourceUrl": "https://webim.teias.gov.tr/file/013bab5c-2889-49a3-9032-4cacead21de6?download",
+  "downloadedAtUtc": "2026-12-25T14:47:47Z",
+  "httpStatus": 200,
+  "sourceSize": 3272090,
+  "parsedRows": 86400,
+  "qualityScore": 100,
+  "status": "complete"
+}
