@@ -1,5 +1,5 @@
 {
-  "updatedAtUtc": "2026-12-28T17:49:52Z",
+  "updatedAtUtc": "2026-12-28T17:59:12Z",
   "lastWorkflowResult": "success",
   "lastSuccessfulTeiasCheckUtc": "2026-12-28T17:49:52Z",
   "lastSuccessfulTeiasDataDate": "2026-12-25",
@@ -12,7 +12,7 @@
   "qualityWarnings": [],
   "lastErrorMessage": null,
   "lastErrorAtUtc": null,
-  "lastSuccessfulNetztransparenzDataDate": "2026-12-16",
+  "lastSuccessfulNetztransparenzDataDate": "2026-12-27",
   "teiasDataDelayDays": 3,
   "revisionDates": [],
   "lastRunAt": "2026-12-28T17:49:52Z",
@@ -28,25 +28,20 @@
   ],
   "lastError": null,
   "netztransparenz": {
-    "lastRunAt": "2026-12-27T19:54:35Z",
-    "lastSuccessfulRunAt": "2026-12-17T14:31:04Z",
+    "lastRunAt": "2026-12-28T17:59:12Z",
+    "lastSuccessfulRunAt": "2026-12-28T17:59:12Z",
     "lastFailedRunAt": "2026-12-27T19:54:35Z",
-    "lastSuccessfulDataDate": "2026-12-16",
-    "lastAttemptedDataDate": "2026-12-17",
-    "latestPublishedDate": "2026-12-16",
-    "status": "failed",
+    "lastSuccessfulDataDate": "2026-12-27",
+    "lastAttemptedDataDate": "2026-12-28",
+    "latestPublishedDate": "2026-12-27",
+    "status": "success",
     "sourceMethod": "official_zip",
     "missingDates": [],
     "notYetPublishedDates": [
-      "2026-12-17"
+      "2026-12-28"
     ],
     "invalidDates": [],
-    "lastError": {
-      "step": "daily_update",
-      "category": "workflow_failed",
-      "message": "Automatic update failed; previously committed archive retained.",
-      "httpStatus": null
-    },
+    "lastError": null,
     "incompleteDates": []
   }
 }

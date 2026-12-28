@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "source": "netztransparenz",
   "year": 2026,
-  "updatedAtUtc": "2026-12-28T17:50:35Z",
+  "updatedAtUtc": "2026-12-28T17:59:50Z",
   "availableDates": [
     "2026-01-01",
     "2026-01-02",
@@ -353,7 +353,18 @@
     "2026-12-13",
     "2026-12-14",
     "2026-12-15",
-    "2026-12-16"
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-26",
+    "2026-12-27"
   ],
   "excludedDates": [],
   "days": {
@@ -6503,6 +6514,204 @@
         "minute": "netztransparenz/2026/12/20261216.minute.json",
         "hourly": "netztransparenz/2026/12/20261216.hourly.json",
         "meta": "netztransparenz/2026/12/20261216.meta.json"
+      },
+      "sourceMethod": "official_zip",
+      "forwardFilledSeconds": 0
+    },
+    "2026-12-17": {
+      "date": "2026-12-17",
+      "timezone": "Europe/Berlin",
+      "status": "complete",
+      "qualityScore": 100,
+      "sha256": "a46b028b4a49fe157d7ca0e378a1d4a89d9c4247ffd830eb20888a58d9bd69cc",
+      "expectedSamples": 86400,
+      "validSamples": 86400,
+      "averageHz": 49.99744131944444,
+      "files": {
+        "frequency": "netztransparenz/2026/12/20261217.frequency.i16",
+        "minute": "netztransparenz/2026/12/20261217.minute.json",
+        "hourly": "netztransparenz/2026/12/20261217.hourly.json",
+        "meta": "netztransparenz/2026/12/20261217.meta.json"
+      },
+      "sourceMethod": "official_zip",
+      "forwardFilledSeconds": 0
+    },
+    "2026-12-18": {
+      "date": "2026-12-18",
+      "timezone": "Europe/Berlin",
+      "status": "complete",
+      "qualityScore": 100,
+      "sha256": "a46b028b4a49fe157d7ca0e378a1d4a89d9c4247ffd830eb20888a58d9bd69cc",
+      "expectedSamples": 86400,
+      "validSamples": 86400,
+      "averageHz": 49.99933729166666,
+      "files": {
+        "frequency": "netztransparenz/2026/12/20261218.frequency.i16",
+        "minute": "netztransparenz/2026/12/20261218.minute.json",
+        "hourly": "netztransparenz/2026/12/20261218.hourly.json",
+        "meta": "netztransparenz/2026/12/20261218.meta.json"
+      },
+      "sourceMethod": "official_zip",
+      "forwardFilledSeconds": 0
+    },
+    "2026-12-19": {
+      "date": "2026-12-19",
+      "timezone": "Europe/Berlin",
+      "status": "complete",
+      "qualityScore": 100,
+      "sha256": "a46b028b4a49fe157d7ca0e378a1d4a89d9c4247ffd830eb20888a58d9bd69cc",
+      "expectedSamples": 86400,
+      "validSamples": 86400,
+      "averageHz": 50.009621134259255,
+      "files": {
+        "frequency": "netztransparenz/2026/12/20261219.frequency.i16",
+        "minute": "netztransparenz/2026/12/20261219.minute.json",
+        "hourly": "netztransparenz/2026/12/20261219.hourly.json",
+        "meta": "netztransparenz/2026/12/20261219.meta.json"
+      },
+      "sourceMethod": "official_zip",
+      "forwardFilledSeconds": 0
+    },
+    "2026-12-20": {
+      "date": "2026-12-20",
+      "timezone": "Europe/Berlin",
+      "status": "complete",
+      "qualityScore": 100,
+      "sha256": "a46b028b4a49fe157d7ca0e378a1d4a89d9c4247ffd830eb20888a58d9bd69cc",
+      "expectedSamples": 86400,
+      "validSamples": 86400,
+      "averageHz": 50.00302400462963,
+      "files": {
+        "frequency": "netztransparenz/2026/12/20261220.frequency.i16",
+        "minute": "netztransparenz/2026/12/20261220.minute.json",
+        "hourly": "netztransparenz/2026/12/20261220.hourly.json",
+        "meta": "netztransparenz/2026/12/20261220.meta.json"
+      },
+      "sourceMethod": "official_zip",
+      "forwardFilledSeconds": 0
+    },
+    "2026-12-21": {
+      "date": "2026-12-21",
+      "timezone": "Europe/Berlin",
+      "status": "complete",
+      "qualityScore": 100,
+      "sha256": "a46b028b4a49fe157d7ca0e378a1d4a89d9c4247ffd830eb20888a58d9bd69cc",
+      "expectedSamples": 86400,
+      "validSamples": 86400,
+      "averageHz": 50.0032400462963,
+      "files": {
+        "frequency": "netztransparenz/2026/12/20261221.frequency.i16",
+        "minute": "netztransparenz/2026/12/20261221.minute.json",
+        "hourly": "netztransparenz/2026/12/20261221.hourly.json",
+        "meta": "netztransparenz/2026/12/20261221.meta.json"
+      },
+      "sourceMethod": "official_zip",
+      "forwardFilledSeconds": 0
+    },
+    "2026-12-22": {
+      "date": "2026-12-22",
+      "timezone": "Europe/Berlin",
+      "status": "complete",
+      "qualityScore": 100,
+      "sha256": "a46b028b4a49fe157d7ca0e378a1d4a89d9c4247ffd830eb20888a58d9bd69cc",
+      "expectedSamples": 86400,
+      "validSamples": 86400,
+      "averageHz": 50.00153391203704,
+      "files": {
+        "frequency": "netztransparenz/2026/12/20261222.frequency.i16",
+        "minute": "netztransparenz/2026/12/20261222.minute.json",
+        "hourly": "netztransparenz/2026/12/20261222.hourly.json",
+        "meta": "netztransparenz/2026/12/20261222.meta.json"
+      },
+      "sourceMethod": "official_zip",
+      "forwardFilledSeconds": 0
+    },
+    "2026-12-23": {
+      "date": "2026-12-23",
+      "timezone": "Europe/Berlin",
+      "status": "complete",
+      "qualityScore": 100,
+      "sha256": "a46b028b4a49fe157d7ca0e378a1d4a89d9c4247ffd830eb20888a58d9bd69cc",
+      "expectedSamples": 86400,
+      "validSamples": 86400,
+      "averageHz": 49.99626356481482,
+      "files": {
+        "frequency": "netztransparenz/2026/12/20261223.frequency.i16",
+        "minute": "netztransparenz/2026/12/20261223.minute.json",
+        "hourly": "netztransparenz/2026/12/20261223.hourly.json",
+        "meta": "netztransparenz/2026/12/20261223.meta.json"
+      },
+      "sourceMethod": "official_zip",
+      "forwardFilledSeconds": 0
+    },
+    "2026-12-24": {
+      "date": "2026-12-24",
+      "timezone": "Europe/Berlin",
+      "status": "complete",
+      "qualityScore": 100,
+      "sha256": "a46b028b4a49fe157d7ca0e378a1d4a89d9c4247ffd830eb20888a58d9bd69cc",
+      "expectedSamples": 86400,
+      "validSamples": 86400,
+      "averageHz": 50.002884027777775,
+      "files": {
+        "frequency": "netztransparenz/2026/12/20261224.frequency.i16",
+        "minute": "netztransparenz/2026/12/20261224.minute.json",
+        "hourly": "netztransparenz/2026/12/20261224.hourly.json",
+        "meta": "netztransparenz/2026/12/20261224.meta.json"
+      },
+      "sourceMethod": "official_zip",
+      "forwardFilledSeconds": 0
+    },
+    "2026-12-25": {
+      "date": "2026-12-25",
+      "timezone": "Europe/Berlin",
+      "status": "complete",
+      "qualityScore": 100,
+      "sha256": "a46b028b4a49fe157d7ca0e378a1d4a89d9c4247ffd830eb20888a58d9bd69cc",
+      "expectedSamples": 86400,
+      "validSamples": 86400,
+      "averageHz": 49.999903217592596,
+      "files": {
+        "frequency": "netztransparenz/2026/12/20261225.frequency.i16",
+        "minute": "netztransparenz/2026/12/20261225.minute.json",
+        "hourly": "netztransparenz/2026/12/20261225.hourly.json",
+        "meta": "netztransparenz/2026/12/20261225.meta.json"
+      },
+      "sourceMethod": "official_zip",
+      "forwardFilledSeconds": 0
+    },
+    "2026-12-26": {
+      "date": "2026-12-26",
+      "timezone": "Europe/Berlin",
+      "status": "complete",
+      "qualityScore": 100,
+      "sha256": "a46b028b4a49fe157d7ca0e378a1d4a89d9c4247ffd830eb20888a58d9bd69cc",
+      "expectedSamples": 86400,
+      "validSamples": 86400,
+      "averageHz": 50.00238303240741,
+      "files": {
+        "frequency": "netztransparenz/2026/12/20261226.frequency.i16",
+        "minute": "netztransparenz/2026/12/20261226.minute.json",
+        "hourly": "netztransparenz/2026/12/20261226.hourly.json",
+        "meta": "netztransparenz/2026/12/20261226.meta.json"
+      },
+      "sourceMethod": "official_zip",
+      "forwardFilledSeconds": 0
+    },
+    "2026-12-27": {
+      "date": "2026-12-27",
+      "timezone": "Europe/Berlin",
+      "status": "complete",
+      "qualityScore": 100,
+      "sha256": "a46b028b4a49fe157d7ca0e378a1d4a89d9c4247ffd830eb20888a58d9bd69cc",
+      "expectedSamples": 86400,
+      "validSamples": 86400,
+      "averageHz": 49.998363032407404,
+      "files": {
+        "frequency": "netztransparenz/2026/12/20261227.frequency.i16",
+        "minute": "netztransparenz/2026/12/20261227.minute.json",
+        "hourly": "netztransparenz/2026/12/20261227.hourly.json",
+        "meta": "netztransparenz/2026/12/20261227.meta.json"
       },
       "sourceMethod": "official_zip",
       "forwardFilledSeconds": 0
