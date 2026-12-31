@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAtUtc": "2026-12-30T21:26:20Z",
+  "updatedAtUtc": "2026-12-31T15:18:59Z",
   "storage": {
     "type": "github-pages",
     "baseUrl": "./data"
@@ -27174,7 +27174,7 @@
       "label": "TEİAŞ",
       "timezone": "Europe/Istanbul",
       "firstDate": "2024-01-01",
-      "latestDate": "2026-12-27",
+      "latestDate": "2026-12-28",
       "availableDates": [
         "2024-01-01",
         "2024-01-02",
@@ -28264,7 +28264,8 @@
         "2026-12-24",
         "2026-12-25",
         "2026-12-26",
-        "2026-12-27"
+        "2026-12-27",
+        "2026-12-28"
       ],
       "excludedDates": [
         "2026-05-08",
@@ -45695,6 +45696,22 @@
             "hourly": "teias/2026/12/20261227.hourly.json",
             "meta": "teias/2026/12/20261227.meta.json"
           }
+        },
+        "2026-12-28": {
+          "date": "2026-12-28",
+          "timezone": "Europe/Istanbul",
+          "status": "complete",
+          "qualityScore": 100,
+          "sha256": "f4c6aaa9590d4b94dfef2b1f65189881df0ac8a3f2120c03e49801de6ebc831e",
+          "expectedSamples": 86400,
+          "validSamples": 86400,
+          "averageHz": 49.99236997685185,
+          "files": {
+            "frequency": "teias/2026/12/20261228.frequency.i16",
+            "minute": "teias/2026/12/20261228.minute.json",
+            "hourly": "teias/2026/12/20261228.hourly.json",
+            "meta": "teias/2026/12/20261228.meta.json"
+          }
         }
       },
       "status": "active",
@@ -52232,6 +52249,12 @@
           "minute": "teias/2026/12/20261227.minute.json",
           "hourly": "teias/2026/12/20261227.hourly.json",
           "meta": "teias/2026/12/20261227.meta.json"
+        },
+        "2026-12-28": {
+          "frequency": "teias/2026/12/20261228.frequency.i16",
+          "minute": "teias/2026/12/20261228.minute.json",
+          "hourly": "teias/2026/12/20261228.hourly.json",
+          "meta": "teias/2026/12/20261228.meta.json"
         }
       }
     }
